@@ -66,11 +66,6 @@
 			"email": "Email",
 			"whatsapp": "WhatsApp",
 			"visible": "Tizimga kirganingiz uchun koʻrinadi."
-		},
-		"creatorHint": {
-			"title": "Mos agentingiz bormi?",
-			"text": "Izohlarda eʼloningiz havolasini qoldiring, keyin muallif bilan bogʻlaning.",
-			"action": "Mening agentlarimga oʻtish"
 		}
 	},
 	"mine": {
@@ -228,6 +223,7 @@
 			"OPEN_TO_OFFERS": "Takliflar uchun ochiq"
 		},
 		"sort": {
+			"best": "Eng mosi",
 			"newest": "Eng yangi",
 			"budget": "Eng katta budjet",
 			"deadline": "Muddati eng yaqin",

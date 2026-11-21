@@ -7,6 +7,8 @@ import { useTranslation } from 'next-i18next';
 import { useAuth } from '@/auth';
 import type { Me } from '@/auth';
 import { Avatar } from '@/shared/ui/Avatar';
+// direct, not the feature's barrel: the page and its list stay out of every page's bundle
+import { NotificationBell } from '@/features/notifications/components/NotificationBell';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Logo } from './Logo';
 import { NavLinks } from './NavLinks';
@@ -44,6 +46,9 @@ const AccountMenu = ({ me }: { me: Me }) => {
 	);
 };
 
+/** D-50: notifications are for USER and CREATOR; an admin has none. */
+const hasNotifications = (me: Me | null | undefined): boolean => !!me && me.memberType !== 'ADMIN';
+
 /** Right side of the desktop header, by auth status. */
 const AuthActions = () => {
 	const { t } = useTranslation('common');
@@ -55,6 +60,7 @@ const AuthActions = () => {
 	if (status === 'member' && me) {
 		return (
 			<Stack direction="row" spacing={3} alignItems="center">
+				{hasNotifications(me) && <NotificationBell />}
 				<Button component={NextLink} href={dashboardHref(me.memberType)} variant="outlined" sx={{ height: 40 }}>
 					{t('common:header.dashboard')}
 				</Button>
@@ -78,12 +84,14 @@ const AuthActions = () => {
 /** < md: the menu button; the drawer itself is loaded on the first open. */
 const MobileMenu = () => {
 	const { t } = useTranslation('common');
+	const { status, me } = useAuth();
 	const [open, setOpen] = useState(false);
 	const [loaded, setLoaded] = useState(false);
 	const drawerId = useId();
 
 	return (
-		<Box sx={{ display: { xs: 'flex', md: 'none' }, ml: 'auto' }}>
+		<Box sx={{ display: { xs: 'flex', md: 'none' }, ml: 'auto', alignItems: 'center', gap: 1 }}>
+			{status === 'member' && hasNotifications(me) && <NotificationBell />}
 			<IconButton
 				aria-label={t('common:nav.openMenu')}
 				aria-expanded={open}

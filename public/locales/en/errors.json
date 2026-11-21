@@ -1,7 +1,8 @@
 {
 	"login": {
 		"invalid": "Wrong member nick or password.",
-		"blocked": "Your account has been blocked."
+		"blocked": "Your account has been blocked.",
+		"tooMany": "Too many failed tries. Wait a few minutes, then try again."
 	},
 	"signup": {
 		"conflict": "This nickname or phone number is already used. Try another one, or log in."

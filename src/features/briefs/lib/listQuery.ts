@@ -35,16 +35,29 @@ export const BRIEF_BUDGET_TYPES: readonly BriefBudgetType[] = [BriefBudgetType.F
 export const BRIEF_TABS = ['open', 'closed'] as const;
 export type BriefTab = (typeof BRIEF_TABS)[number];
 
-/** The design's sort menu, default first. */
-export const BRIEF_SORTS = ['newest', 'budget', 'deadline', 'discussed'] as const;
+/** The design's sort menu, defaults first. "Best match" (D-52) is only offered while searching. */
+export const BRIEF_SORTS = ['best', 'newest', 'budget', 'deadline', 'discussed'] as const;
 export type BriefSort = (typeof BRIEF_SORTS)[number];
 export const DEFAULT_BRIEF_SORT: BriefSort = 'newest';
+export const BRIEF_SEARCH_SORT: BriefSort = 'best';
+
+/** The default sort for a search text: the best match while searching, the newest otherwise. */
+export const defaultBriefSort = (text: string): BriefSort => (text.trim() ? BRIEF_SEARCH_SORT : DEFAULT_BRIEF_SORT);
+
+/** The sort after the search text changes: a picked sort stays; the default one follows the text. */
+export const briefSortForText = (current: { text: string; sort: BriefSort }, nextText: string): BriefSort =>
+	current.sort === defaultBriefSort(current.text) ? defaultBriefSort(nextText) : current.sort;
+
+/** The sort menu for a search text. */
+export const briefSortMenuFor = (text: string): BriefSort[] =>
+	BRIEF_SORTS.filter((sort) => sort !== BRIEF_SEARCH_SORT || Boolean(text));
 
 /**
  * FRONTEND_MIGRATION §2.5, D-44. Briefs without a budget / deadline are listed last; "deadline" lists upcoming,
  * then passed, then none; "discussed" is comments, then views.
  */
 const SORT_TO_API: Record<BriefSort, { sort: string; direction: Direction }> = {
+	best: { sort: 'relevance', direction: Direction.Desc },
 	newest: { sort: 'createdAt', direction: Direction.Desc },
 	budget: { sort: 'briefBudget', direction: Direction.Desc },
 	deadline: { sort: 'briefDeadline', direction: Direction.Asc },
@@ -57,7 +70,7 @@ export type BriefFilters = {
 	categories: AgentCategory[];
 	/** Multi-select; [] (or both) = all. */
 	budgetTypes: BriefBudgetType[];
-	/** Title search, trimmed; '' = none. */
+	/** Search by meaning and title (D-52), trimmed; '' = none. */
 	text: string;
 	/** Open tab only: leave out briefs past their deadline (on by default, D-44). */
 	hidePast: boolean;
@@ -93,10 +106,15 @@ const listOf = <T extends string>(value: string | string[] | undefined, toValue:
 };
 
 const tabSchema = z.catch(z.enum(BRIEF_TABS), 'open');
-const sortSchema = z.catch(z.enum(BRIEF_SORTS), DEFAULT_BRIEF_SORT);
+const sortSchema = z.enum(BRIEF_SORTS);
 const pageSchema = z.catch(z.coerce.number().check(z.int(), z.minimum(1)), 1);
 
-export const parseBriefFilters = (query: ParsedUrlQuery): BriefFilters => ({
+export const parseBriefFilters = (query: ParsedUrlQuery): BriefFilters => {
+	const text = (first(query.q) ?? '').trim().slice(0, BRIEF_SEARCH_MAX);
+	// No (or an unknown) sort: the default for this text; "Best match" without a search has nothing to rank by.
+	const parsed = sortSchema.safeParse(first(query.sort));
+	const sort = parsed.success && (parsed.data !== BRIEF_SEARCH_SORT || text) ? parsed.data : defaultBriefSort(text);
+	return {
 	tab: tabSchema.parse(first(query.status)),
 	categories: listOf(query.category, slugToEnum, BRIEF_CATEGORIES),
 	budgetTypes: listOf(
@@ -104,11 +122,12 @@ export const parseBriefFilters = (query: ParsedUrlQuery): BriefFilters => ({
 		(slug) => BRIEF_BUDGET_TYPES.find((type) => BUDGET_SLUGS[type] === slug.trim().toLowerCase()),
 		BRIEF_BUDGET_TYPES,
 	),
-	text: (first(query.q) ?? '').trim().slice(0, BRIEF_SEARCH_MAX),
+	text,
 	hidePast: first(query.past) !== 'show',
-	sort: sortSchema.parse(first(query.sort)),
+	sort,
 	page: pageSchema.parse(first(query.page)),
-});
+	};
+};
 
 export type BriefsUrlQuery = Partial<Record<'status' | 'category' | 'budget' | 'q' | 'past' | 'sort' | 'page', string>>;
 
@@ -120,7 +139,8 @@ export const toBriefsUrlQuery = (filters: BriefFilters): BriefsUrlQuery => {
 	if (filters.budgetTypes.length) query.budget = filters.budgetTypes.map((type) => BUDGET_SLUGS[type]).join(',');
 	if (filters.text) query.q = filters.text;
 	if (!filters.hidePast) query.past = 'show';
-	if (filters.sort !== DEFAULT_BRIEF_SORT) query.sort = filters.sort;
+	const sort = filters.sort === BRIEF_SEARCH_SORT && !filters.text ? DEFAULT_BRIEF_SORT : filters.sort;
+	if (sort !== defaultBriefSort(filters.text)) query.sort = sort;
 	if (filters.page > 1) query.page = String(filters.page);
 	return query;
 };
@@ -151,7 +171,7 @@ export const toBriefSearch = (filters: BriefFilters): BiSearch => {
 
 /** getBriefs variables. */
 export const toBriefsInquiry = (filters: BriefFilters): BriefsInquiry => {
-	const { sort, direction } = SORT_TO_API[filters.sort];
+	const { sort, direction } = SORT_TO_API[filters.sort === BRIEF_SEARCH_SORT && !filters.text ? DEFAULT_BRIEF_SORT : filters.sort];
 	return { page: filters.page, limit: BRIEFS_PAGE_SIZE, sort, direction, search: toBriefSearch(filters) };
 };
 

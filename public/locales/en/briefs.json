@@ -66,11 +66,6 @@
 			"email": "Email",
 			"whatsapp": "WhatsApp",
 			"visible": "Visible because you are signed in."
-		},
-		"creatorHint": {
-			"title": "Have an agent that fits?",
-			"text": "Share a link to your listing in the comments, then contact the author.",
-			"action": "Go to my agents"
 		}
 	},
 	"mine": {
@@ -228,6 +223,7 @@
 			"OPEN_TO_OFFERS": "Open to offers"
 		},
 		"sort": {
+			"best": "Best match",
 			"newest": "Newest",
 			"budget": "Highest budget",
 			"deadline": "Deadline soonest",

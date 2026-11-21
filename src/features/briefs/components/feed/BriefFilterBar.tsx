@@ -14,7 +14,7 @@ import {
 } from '@/shared/ui/catalog';
 import { colors, home } from '@/theme/tokens';
 import type { BriefFilterPatch } from '../../hooks/useBriefFilters';
-import { BRIEF_BUDGET_TYPES, BRIEF_SORTS, BRIEF_TABS, type BriefFilters, type BriefTab } from '../../lib/listQuery';
+import { BRIEF_BUDGET_TYPES, briefSortMenuFor, BRIEF_TABS, type BriefFilters, type BriefTab } from '../../lib/listQuery';
 
 /** null = counts not loaded yet (or failed): every option stays enabled, no number shown. */
 export type BriefFacetCounts = {
@@ -134,7 +134,7 @@ export const BriefFilterBar = ({ filters, onChange, counts }: BriefFilterBarProp
 					<SortSelect
 						label={t('briefs:list.sortLabel')}
 						value={filters.sort}
-						options={BRIEF_SORTS.map((sort) => ({ value: sort, label: t(`briefs:feed.sort.${sort}`) }))}
+						options={briefSortMenuFor(filters.text).map((sort) => ({ value: sort, label: t(`briefs:feed.sort.${sort}`) }))}
 						onChange={(sort) => onChange({ sort })}
 					/>
 				}

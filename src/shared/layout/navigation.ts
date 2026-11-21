@@ -30,6 +30,10 @@ export type NavIcon =
 	| 'visitors'
 	| 'favorites'
 	| 'savedBriefs'
+	| 'offers'
+	| 'invites'
+	| 'messages'
+	| 'notifications'
 	| 'visited'
 	| 'settings'
 	| 'members';
@@ -39,6 +43,8 @@ export type DashboardItem = NavItem & {
 	count?: NavCount;
 	/** Active only while the URL has this ?tab= value (two items share /dashboard/follows). */
 	tab?: string;
+	/** D-49: an unread badge, shown only when above zero (DashboardNavCountsQuery.chatUnread). */
+	badge?: 'chatUnread';
 };
 
 export type DashboardGroup = { key: string; titleKey: string; items: DashboardItem[] };
@@ -46,6 +52,13 @@ export type DashboardGroup = { key: string; titleKey: string; items: DashboardIt
 const FOLLOWS_PATH = '/dashboard/follows';
 export const VISITORS_PATH = '/dashboard/visitors';
 export const SAVED_BRIEFS_PATH = '/dashboard/saved-briefs';
+// D-48: one page, two lists: a creator's own offers, a user's briefs with the offers they received
+export const OFFERS_PATH = '/dashboard/offers';
+export const INVITES_PATH = '/dashboard/invites';
+// D-49: offer conversations
+export const MESSAGES_PATH = '/dashboard/messages';
+// D-50: the full list of notifications (the header bell shows the latest)
+export const NOTIFICATIONS_PATH = '/dashboard/notifications';
 
 const followers: DashboardItem = {
 	href: `${FOLLOWS_PATH}?tab=followers`,
@@ -60,6 +73,12 @@ const following: DashboardItem = {
 	icon: 'following',
 	count: 'memberFollowings',
 	tab: 'following',
+};
+const messages: DashboardItem = {
+	href: MESSAGES_PATH,
+	labelKey: 'common:dashboardNav.messages',
+	icon: 'messages',
+	badge: 'chatUnread',
 };
 const visitors: DashboardItem = { href: VISITORS_PATH, labelKey: 'common:dashboardNav.visitors', icon: 'visitors' };
 const articles: DashboardItem = {
@@ -83,6 +102,14 @@ const account: DashboardGroup = {
 	titleKey: 'common:dashboardNav.groups.account',
 	items: [{ href: '/dashboard/settings', labelKey: 'common:dashboardNav.settings', icon: 'settings' }],
 };
+/** USER and CREATOR: notifications (D-50) come before the settings; an admin has none. */
+const memberAccount: DashboardGroup = {
+	...account,
+	items: [
+		{ href: NOTIFICATIONS_PATH, labelKey: 'common:dashboardNav.notifications', icon: 'notifications' },
+		...account.items,
+	],
+};
 
 /**
  * Sidebar groups per role (dashboard redesign). Followers / Following are two items on one page
@@ -96,6 +123,9 @@ export const DASHBOARD_NAV: Record<MemberType, DashboardGroup[]> = {
 			items: [
 				{ href: '/dashboard', labelKey: 'common:dashboardNav.overview', exact: true, icon: 'overview' },
 				{ href: '/dashboard/agents', labelKey: 'common:dashboardNav.myAgents', icon: 'agents', count: 'memberProducts' },
+				{ href: OFFERS_PATH, labelKey: 'common:dashboardNav.myOffers', icon: 'offers' },
+				{ href: INVITES_PATH, labelKey: 'common:dashboardNav.invites', icon: 'invites' },
+				messages,
 				articles,
 				followers,
 				following,
@@ -103,7 +133,7 @@ export const DASHBOARD_NAV: Record<MemberType, DashboardGroup[]> = {
 			],
 		},
 		library,
-		account,
+		memberAccount,
 	],
 	USER: [
 		{
@@ -111,6 +141,8 @@ export const DASHBOARD_NAV: Record<MemberType, DashboardGroup[]> = {
 			titleKey: 'common:dashboardNav.groups.workspace',
 			items: [
 				{ href: '/dashboard/briefs', labelKey: 'common:dashboardNav.myBriefs', icon: 'briefs', count: 'memberBriefs' },
+				{ href: OFFERS_PATH, labelKey: 'common:dashboardNav.receivedOffers', icon: 'offers' },
+				messages,
 				articles,
 				following,
 				followers,
@@ -118,7 +150,7 @@ export const DASHBOARD_NAV: Record<MemberType, DashboardGroup[]> = {
 			],
 		},
 		library,
-		account,
+		memberAccount,
 	],
 	ADMIN: [
 		{
@@ -129,6 +161,8 @@ export const DASHBOARD_NAV: Record<MemberType, DashboardGroup[]> = {
 				{ href: '/admin/agents', labelKey: 'common:dashboardNav.agents', icon: 'agents' },
 				{ href: '/admin/briefs', labelKey: 'common:dashboardNav.briefs', icon: 'briefs' },
 				{ href: '/admin/articles', labelKey: 'common:dashboardNav.articles', icon: 'articles' },
+				// D-49: offer conversations, metadata and lock only
+				{ href: '/admin/conversations', labelKey: 'common:dashboardNav.conversations', icon: 'messages' },
 			],
 		},
 		account,

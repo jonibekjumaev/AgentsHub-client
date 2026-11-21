@@ -17,7 +17,8 @@ import {
 import { useTranslation } from 'next-i18next';
 import { useAuth } from '@/auth';
 import { FollowButton } from '@/features/follows';
-import { MemberStatus } from '@/gql/enums';
+import { InviteToBriefButton } from '@/features/offers';
+import { MemberStatus, MemberType } from '@/gql/enums';
 import type { MemberProfileQuery as MemberProfileData } from '@/gql/graphql';
 import { useFormat } from '@/shared/lib/format';
 import { Avatar } from '@/shared/ui/Avatar';
@@ -294,6 +295,10 @@ export const ProfileCard = ({ member }: { member: Member }) => {
 							<LinkOutlinedIcon fontSize="small" />
 						</IconButton>
 					</Box>
+					{/* D-48: a user asks this creator for an offer on one of their open briefs (renders for USER viewers only) */}
+					{member.memberType === MemberType.Creator && member.memberStatus === MemberStatus.Active && (
+						<InviteToBriefButton creatorId={member._id} nick={member.memberNick} />
+					)}
 				</Box>
 			</Box>
 		</Box>

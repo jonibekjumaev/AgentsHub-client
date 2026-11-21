@@ -32,7 +32,7 @@ export const SearchHero = ({ filters, onChange, total }: SearchHeroProps) => {
 			titleId="agents-title"
 			inputId="agents-search"
 			title={t('agents:hero.title')}
-			// Text search covers names only today; descriptions come with semantic search (embeddings).
+			// The API searches by meaning (names, categories, tags, descriptions; D-52), with a title match as fallback.
 			text={total === null ? t('agents:hero.textNoCount') : t('agents:hero.text', { count: total, formatted: format.number(total) })}
 			value={filters.text}
 			onSearch={(text) => onChange({ text })}

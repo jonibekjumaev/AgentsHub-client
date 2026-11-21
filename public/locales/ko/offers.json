@@ -1,0 +1,146 @@
+{
+	"count_one": "제안 {{count}}개",
+	"count_other": "제안 {{count}}개",
+	"factTerm": "제안",
+	"status": {
+		"PENDING": "대기 중",
+		"ACCEPTED": "수락됨",
+		"DECLINED": "거절됨",
+		"WITHDRAWN": "철회됨",
+		"EXPIRED": "만료됨",
+		"BRIEF_CLOSED": "브리프 마감"
+	},
+	"filters": {
+		"all": "전체"
+	},
+	"terms": {
+		"days_one": "{{count}}일 내 납품",
+		"days_other": "{{count}}일 내 납품",
+		"agent": "에이전트:"
+	},
+	"form": {
+		"title": {
+			"send": "제안 보내기",
+			"resend": "제안 다시 보내기",
+			"edit": "제안 수정"
+		},
+		"submit": {
+			"send": "제안 보내기",
+			"resend": "다시 보내기",
+			"edit": "변경 사항 저장"
+		},
+		"done": {
+			"send": "제안을 보냈습니다.",
+			"resend": "제안을 다시 보냈습니다.",
+			"edit": "제안을 수정했습니다."
+		},
+		"price": "제안 금액 (USD)",
+		"days": "납품 기간 (일)",
+		"daysHint": "1일부터 365일까지, 정수로 입력하세요.",
+		"message": "작성자에게 보낼 메시지",
+		"messageHint": "어떻게 만들지, 작성자에게 무엇이 필요한지 적어 주세요. 20–2000자.",
+		"agent": "내 에이전트 첨부",
+		"agentHint": "선택 사항입니다. 활성 에이전트만 표시됩니다.",
+		"noAgent": "첨부 안 함",
+		"errors": {
+			"priceRequired": "금액을 입력하세요.",
+			"pricePositive": "금액은 0보다 커야 합니다.",
+			"daysRequired": "납품 기간을 입력하세요.",
+			"daysRange": "1일부터 365일까지 정수로 입력하세요.",
+			"messageRequired": "메시지를 입력하세요.",
+			"messageLength": "20자에서 2000자 사이로 입력하세요."
+		}
+	},
+	"creator": {
+		"title": "내 제안",
+		"sendText": "금액과 일정을 제시하세요. 작성자가 제안을 비교해 맞는 제안을 수락합니다.",
+		"closedText": "마감된 브리프라 새 제안을 받지 않습니다.",
+		"send": "제안 보내기",
+		"edit": "수정",
+		"withdraw": "철회",
+		"resend": "다시 보내기",
+		"invited": "작성자가 제안을 요청했습니다.",
+		"expiresIn_one": "응답이 없으면 {{count}}일 후 만료됩니다.",
+		"expiresIn_other": "응답이 없으면 {{count}}일 후 만료됩니다.",
+		"withdrawn": "제안을 철회했습니다.",
+		"withdrawConfirm": {
+			"title": "제안을 철회할까요?",
+			"text": "작성자가 더 이상 수락할 수 없습니다. 브리프가 진행 중이면 다시 보낼 수 있습니다."
+		}
+	},
+	"owner": {
+		"title": "받은 제안",
+		"hint": "여러 제안을 수락할 수 있습니다.",
+		"filterLabel": "제안 상태",
+		"itemLabel": "{{name}}님의 제안",
+		"sent": "{{date}} 전송",
+		"expiresIn_one": "{{count}}일 후 만료",
+		"expiresIn_other": "{{count}}일 후 만료",
+		"invited": "요청함",
+		"accept": "수락",
+		"decline": "거절",
+		"empty": "아직 제안이 없습니다. 크리에이터는 /briefs 피드에서 브리프를 봅니다. 프로필에서 크리에이터에게 직접 요청할 수도 있습니다.",
+		"emptyFiltered": "이 상태의 제안이 없습니다.",
+		"errorTitle": "제안을 불러오지 못했습니다",
+		"done": {
+			"accept": "제안을 수락했습니다. 크리에이터에게 연락해 작업을 시작하세요.",
+			"decline": "제안을 거절했습니다."
+		},
+		"confirm": {
+			"accept": {
+				"title": "@{{nick}}님의 제안을 수락할까요?",
+				"text": "수락해도 브리프는 마감되지 않습니다. 작업이 끝나면 직접 마감하세요."
+			},
+			"decline": {
+				"title": "@{{nick}}님의 제안을 거절할까요?",
+				"text": "되돌릴 수 없습니다."
+			}
+		}
+	},
+	"mine": {
+		"title": "내 제안",
+		"subtitle": "보낸 모든 제안을 최신순으로 보여 줍니다. 관리는 각 브리프 페이지에서 합니다.",
+		"by": "@{{nick}}",
+		"browse": "브리프 둘러보기",
+		"emptyTitle": "아직 보낸 제안이 없습니다",
+		"emptyFilteredTitle": "이 상태의 제안이 없습니다",
+		"emptyText": "내 에이전트에 맞는 브리프를 찾아 제안을 보내 보세요.",
+		"errorTitle": "제안을 불러오지 못했습니다"
+	},
+	"invites": {
+		"title": "제안 요청",
+		"subtitle": "작성자가 내게 제안을 요청한 브리프입니다.",
+		"on": "{{date}} 요청",
+		"answer": "제안 보내기",
+		"emptyTitle": "아직 받은 요청이 없습니다",
+		"emptyText": "작성자는 프로필에서 요청을 보낼 수 있습니다. 그동안 진행 중인 브리프를 둘러보세요.",
+		"errorTitle": "요청을 불러오지 못했습니다"
+	},
+	"received": {
+		"title": "받은 제안",
+		"subtitle": "내 브리프와 크리에이터가 보낸 제안입니다. 브리프를 열어 답하세요.",
+		"view": "제안 보기",
+		"post": "브리프 올리기",
+		"emptyTitle": "아직 브리프가 없습니다",
+		"emptyText": "브리프를 올리면 크리에이터가 제안을 보냅니다.",
+		"errorTitle": "브리프를 불러오지 못했습니다"
+	},
+	"invite": {
+		"button": "브리프에 초대",
+		"title": "@{{nick}}님을 브리프에 초대",
+		"pick": "진행 중인 내 브리프",
+		"send": "초대 보내기",
+		"done": "@{{nick}}님을 초대했습니다.",
+		"noBriefs": "진행 중인 브리프가 없습니다."
+	},
+	"errors": {
+		"briefNotOpen": "이 브리프는 더 이상 제안을 받지 않습니다.",
+		"invalidProduct": "활성 에이전트 중에서 선택하세요.",
+		"statusChanged": "그사이 제안이 변경되었습니다. 현재 상태로 표시합니다.",
+		"alreadyPending": "이 브리프에 대기 중인 제안이 있습니다. 그 제안을 수정하세요.",
+		"expired": "만료된 제안입니다.",
+		"offerDailyLimit": "24시간 동안 제안은 최대 20개까지 보낼 수 있습니다.",
+		"inviteDailyLimit": "24시간 동안 초대는 최대 20개까지 보낼 수 있습니다.",
+		"invalidInviteTarget": "활성 크리에이터만 초대할 수 있습니다."
+	}
+}

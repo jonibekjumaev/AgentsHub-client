@@ -1,6 +1,14 @@
 import { useCallback, useMemo, useRef } from 'react';
 import { useRouter } from 'next/router';
-import { BRIEFS_PATH, DEFAULT_BRIEF_FILTERS, briefsHref, parseBriefFilters, toBriefsUrlQuery, type BriefFilters } from '../lib/listQuery';
+import {
+	BRIEFS_PATH,
+	DEFAULT_BRIEF_FILTERS,
+	briefSortForText,
+	briefsHref,
+	parseBriefFilters,
+	toBriefsUrlQuery,
+	type BriefFilters,
+} from '../lib/listQuery';
 
 /** Every filter except the page, which is reset to 1 whenever a filter changes. */
 export type BriefFilterPatch = Partial<Omit<BriefFilters, 'page'>>;
@@ -24,7 +32,15 @@ export const useBriefFilters = () => {
 		[router],
 	);
 
-	const update = useCallback((patch: BriefFilterPatch) => push({ ...latest.current, ...patch, page: 1 }), [push]);
+	const update = useCallback(
+		(patch: BriefFilterPatch) => {
+			const current = latest.current;
+			// A new search text moves a default sort with it ("Newest" ⇄ "Best match"); a picked sort stays.
+			const sort = patch.sort ?? (patch.text === undefined ? current.sort : briefSortForText(current, patch.text));
+			return push({ ...current, ...patch, sort, page: 1 });
+		},
+		[push],
+	);
 
 	/** Drops categories, budget types and search; the tab, sort and past-deadline switch stay. */
 	const clear = useCallback(
@@ -34,6 +50,7 @@ export const useBriefFilters = () => {
 				categories: DEFAULT_BRIEF_FILTERS.categories,
 				budgetTypes: DEFAULT_BRIEF_FILTERS.budgetTypes,
 				text: '',
+				sort: briefSortForText(latest.current, ''),
 				page: 1,
 			}),
 		[push],

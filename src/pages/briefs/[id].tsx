@@ -16,7 +16,7 @@ export const getServerSideProps: GetServerSideProps<BriefPageProps> = async ({ p
 	return addApolloState(client, {
 		props: {
 			briefId: result.briefId,
-			...(await serverSideTranslations(locale ?? 'en', ['common', 'briefs', 'comments', 'errors'])),
+			...(await serverSideTranslations(locale ?? 'en', ['common', 'briefs', 'comments', 'errors', 'offers', 'chat'])),
 		},
 	});
 };

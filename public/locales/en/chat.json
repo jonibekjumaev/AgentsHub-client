@@ -1,0 +1,45 @@
+{
+	"inbox": {
+		"title": "Messages",
+		"subtitle": "Conversations about offers on briefs.",
+		"listLabel": "Conversations",
+		"you": "You:",
+		"noMessages": "No messages yet",
+		"unread_one": "{{count}} unread message",
+		"unread_other": "{{count}} unread messages",
+		"errorTitle": "Couldn't load your conversations",
+		"emptyTitle": "No conversations yet",
+		"emptyTextCreator": "When a brief owner messages you about your offer, the conversation shows up here.",
+		"emptyTextUser": "Open a conversation from an offer on one of your briefs.",
+		"pick": "Pick a conversation to read it."
+	},
+	"thread": {
+		"label": "Conversation with {{name}}",
+		"back": "Back to conversations",
+		"loadOlder": "Load earlier messages",
+		"empty": "No messages yet. Say hello.",
+		"messagesLabel": "Messages",
+		"placeholder": "Write a message…",
+		"inputLabel": "Message",
+		"send": "Send",
+		"sending": "Sending…",
+		"failed": "Not sent.",
+		"retry": "Retry",
+		"errorTitle": "Couldn't load this conversation"
+	},
+	"readOnly": {
+		"OFFER_CLOSED": "This offer is closed, so the conversation is read-only.",
+		"MEMBER_UNAVAILABLE": "The other member is no longer available, so the conversation is read-only.",
+		"LOCKED_BY_ADMIN": "An administrator locked this conversation."
+	},
+	"errors": {
+		"rate": "You're sending too fast. Wait a second and retry.",
+		"readOnly": "This conversation is read-only now.",
+		"length": "A message is 1 to 3000 characters.",
+		"notAllowed": "A conversation can only be opened on a pending or accepted offer."
+	},
+	"offer": {
+		"message": "Message",
+		"open": "Open conversation"
+	}
+}

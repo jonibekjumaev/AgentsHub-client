@@ -12,6 +12,8 @@ export const ErrorCode = {
 	Conflict: 'CONFLICT',
 	Unauthenticated: 'UNAUTHENTICATED',
 	Forbidden: 'FORBIDDEN',
+	// D-51: too many failed logins from this address for this nick
+	TooManyRequests: 'TOO_MANY_REQUESTS',
 	InternalServerError: 'INTERNAL_SERVER_ERROR',
 } as const;
 
@@ -32,6 +34,7 @@ export const ErrorReason = {
 export type ErrorKey =
 	| 'errors:login.invalid'
 	| 'errors:login.blocked'
+	| 'errors:login.tooMany'
 	| 'errors:signup.conflict'
 	| 'errors:network'
 	| 'errors:unauthenticated'

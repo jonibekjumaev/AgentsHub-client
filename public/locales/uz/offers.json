@@ -1,0 +1,146 @@
+{
+	"count_one": "{{count}} ta taklif",
+	"count_other": "{{count}} ta taklif",
+	"factTerm": "Takliflar",
+	"status": {
+		"PENDING": "Kutilmoqda",
+		"ACCEPTED": "Qabul qilingan",
+		"DECLINED": "Rad etilgan",
+		"WITHDRAWN": "Qaytarib olingan",
+		"EXPIRED": "Muddati oʻtgan",
+		"BRIEF_CLOSED": "Brief yopilgan"
+	},
+	"filters": {
+		"all": "Hammasi"
+	},
+	"terms": {
+		"days_one": "{{count}} kunda topshiriladi",
+		"days_other": "{{count}} kunda topshiriladi",
+		"agent": "Agent:"
+	},
+	"form": {
+		"title": {
+			"send": "Taklif yuborish",
+			"resend": "Taklifni qayta yuborish",
+			"edit": "Taklifni tahrirlash"
+		},
+		"submit": {
+			"send": "Taklif yuborish",
+			"resend": "Qayta yuborish",
+			"edit": "Oʻzgarishlarni saqlash"
+		},
+		"done": {
+			"send": "Taklifingiz yuborildi.",
+			"resend": "Taklifingiz qayta yuborildi.",
+			"edit": "Taklifingiz yangilandi."
+		},
+		"price": "Narxingiz (USD)",
+		"days": "Topshirish muddati (kun)",
+		"daysHint": "Butun kunlarda, 1 dan 365 gacha.",
+		"message": "Muallifga xabar",
+		"messageHint": "Qanday qurishingiz va muallifdan nima kerakligi. 20–2000 belgi.",
+		"agent": "Agentlaringizdan birini biriktirish",
+		"agentHint": "Ixtiyoriy. Faqat faol agentlaringiz koʻrsatiladi.",
+		"noAgent": "Agentsiz",
+		"errors": {
+			"priceRequired": "Narxni kiriting.",
+			"pricePositive": "Narx 0 dan katta boʻlishi kerak.",
+			"daysRequired": "Topshirish muddatini kiriting.",
+			"daysRange": "1 dan 365 gacha butun kun kiriting.",
+			"messageRequired": "Xabar yozing.",
+			"messageLength": "20 dan 2000 gacha belgi yozing."
+		}
+	},
+	"creator": {
+		"title": "Taklifingiz",
+		"sendText": "Narx va muddatni yozing. Muallif takliflarni solishtirib, mosini qabul qiladi.",
+		"closedText": "Bu brief yopilgan, yangi takliflar qabul qilinmaydi.",
+		"send": "Taklif yuborish",
+		"edit": "Tahrirlash",
+		"withdraw": "Qaytarib olish",
+		"resend": "Qayta yuborish",
+		"invited": "Muallif sizni taklif yuborishga chaqirdi.",
+		"expiresIn_one": "Javob boʻlmasa, {{count}} kunda muddati tugaydi.",
+		"expiresIn_other": "Javob boʻlmasa, {{count}} kunda muddati tugaydi.",
+		"withdrawn": "Taklifingiz qaytarib olindi.",
+		"withdrawConfirm": {
+			"title": "Taklifni qaytarib olasizmi?",
+			"text": "Muallif uni endi qabul qila olmaydi. Brief ochiq turganda qayta yuborishingiz mumkin."
+		}
+	},
+	"owner": {
+		"title": "Takliflar",
+		"hint": "Bir nechtasini qabul qilishingiz mumkin.",
+		"filterLabel": "Taklif holati",
+		"itemLabel": "{{name}} taklifi",
+		"sent": "{{date}} da yuborilgan",
+		"expiresIn_one": "{{count}} kunda muddati tugaydi",
+		"expiresIn_other": "{{count}} kunda muddati tugaydi",
+		"invited": "Taklif qilingan",
+		"accept": "Qabul qilish",
+		"decline": "Rad etish",
+		"empty": "Hali takliflar yoʻq. Creatorlar briefingizni /briefs sahifasida koʻradi; ularni profilidan taklif qilishingiz ham mumkin.",
+		"emptyFiltered": "Bu holatdagi takliflar yoʻq.",
+		"errorTitle": "Takliflarni yuklab boʻlmadi",
+		"done": {
+			"accept": "Taklif qabul qilindi. Ishni boshlash uchun creator bilan bogʻlaning.",
+			"decline": "Taklif rad etildi."
+		},
+		"confirm": {
+			"accept": {
+				"title": "@{{nick}} taklifini qabul qilasizmi?",
+				"text": "Qabul qilish briefni yopmaydi. Ish tugagach, uni oʻzingiz yoping."
+			},
+			"decline": {
+				"title": "@{{nick}} taklifini rad etasizmi?",
+				"text": "Buni ortga qaytarib boʻlmaydi."
+			}
+		}
+	},
+	"mine": {
+		"title": "Mening takliflarim",
+		"subtitle": "Yuborgan barcha takliflaringiz, eng yangisi birinchi. Ularni brief sahifasida boshqarasiz.",
+		"by": "@{{nick}} dan",
+		"browse": "Brieflarni koʻrish",
+		"emptyTitle": "Hali takliflar yoʻq",
+		"emptyFilteredTitle": "Bu holatdagi takliflar yoʻq",
+		"emptyText": "Agentlaringizga mos brief toping va taklif yuboring.",
+		"errorTitle": "Takliflaringizni yuklab boʻlmadi"
+	},
+	"invites": {
+		"title": "Chaqiruvlar",
+		"subtitle": "Mualliflari sizdan taklif soʻragan brieflar.",
+		"on": "{{date}} da chaqirilgan",
+		"answer": "Taklif yuborish",
+		"emptyTitle": "Hali chaqiruvlar yoʻq",
+		"emptyText": "Mualliflar sizni profilingizdan chaqirishi mumkin. Hozircha ochiq brieflarni koʻring.",
+		"errorTitle": "Chaqiruvlarni yuklab boʻlmadi"
+	},
+	"received": {
+		"title": "Takliflar",
+		"subtitle": "Brieflaringiz va creatorlar yuborgan takliflar. Javob berish uchun briefni oching.",
+		"view": "Takliflarni koʻrish",
+		"post": "Brief joylash",
+		"emptyTitle": "Hali brieflar yoʻq",
+		"emptyText": "Brief joylang, creatorlar sizga takliflarini yuboradi.",
+		"errorTitle": "Brieflaringizni yuklab boʻlmadi"
+	},
+	"invite": {
+		"button": "Briefga taklif qilish",
+		"title": "@{{nick}} ni briefga taklif qilish",
+		"pick": "Ochiq brieflaringiz",
+		"send": "Taklif qilish",
+		"done": "@{{nick}} taklif qilindi.",
+		"noBriefs": "Sizda ochiq brief yoʻq."
+	},
+	"errors": {
+		"briefNotOpen": "Bu brief endi takliflar qabul qilmaydi.",
+		"invalidProduct": "Faol agentlaringizdan birini tanlang.",
+		"statusChanged": "Bu taklif shu orada oʻzgargan. Sahifa uning hozirgi holatini koʻrsatadi.",
+		"alreadyPending": "Bu briefda kutilayotgan taklifingiz bor. Uni tahrirlang.",
+		"expired": "Bu taklifning muddati tugagan.",
+		"offerDailyLimit": "24 soatda koʻpi bilan 20 ta taklif yuborish mumkin.",
+		"inviteDailyLimit": "24 soatda koʻpi bilan 20 ta taklif qilish mumkin.",
+		"invalidInviteTarget": "Faqat faol creatorni taklif qilish mumkin."
+	}
+}

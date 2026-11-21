@@ -51,6 +51,13 @@ export const CommentStatus = {
 } as const;
 
 export type CommentStatus = typeof CommentStatus[keyof typeof CommentStatus];
+export const ConversationReadOnlyReason = {
+  LockedByAdmin: 'LOCKED_BY_ADMIN',
+  MemberUnavailable: 'MEMBER_UNAVAILABLE',
+  OfferClosed: 'OFFER_CLOSED'
+} as const;
+
+export type ConversationReadOnlyReason = typeof ConversationReadOnlyReason[keyof typeof ConversationReadOnlyReason];
 export const Direction = {
   Asc: 'ASC',
   Desc: 'DESC'
@@ -78,6 +85,46 @@ export const MemberType = {
 } as const;
 
 export type MemberType = typeof MemberType[keyof typeof MemberType];
+export const NotificationGroup = {
+  Article: 'ARTICLE',
+  Brief: 'BRIEF',
+  Member: 'MEMBER',
+  Product: 'PRODUCT'
+} as const;
+
+export type NotificationGroup = typeof NotificationGroup[keyof typeof NotificationGroup];
+export const NotificationStatus = {
+  Read: 'READ',
+  Wait: 'WAIT'
+} as const;
+
+export type NotificationStatus = typeof NotificationStatus[keyof typeof NotificationStatus];
+export const NotificationType = {
+  Comment: 'COMMENT',
+  Follow: 'FOLLOW',
+  Invite: 'INVITE',
+  Like: 'LIKE',
+  OfferAccepted: 'OFFER_ACCEPTED',
+  OfferDeclined: 'OFFER_DECLINED',
+  OfferReceived: 'OFFER_RECEIVED',
+  OfferWithdrawn: 'OFFER_WITHDRAWN'
+} as const;
+
+export type NotificationType = typeof NotificationType[keyof typeof NotificationType];
+export const OfferCloseReason = {
+  BriefClosed: 'BRIEF_CLOSED'
+} as const;
+
+export type OfferCloseReason = typeof OfferCloseReason[keyof typeof OfferCloseReason];
+export const OfferStatus = {
+  Accepted: 'ACCEPTED',
+  Declined: 'DECLINED',
+  Expired: 'EXPIRED',
+  Pending: 'PENDING',
+  Withdrawn: 'WITHDRAWN'
+} as const;
+
+export type OfferStatus = typeof OfferStatus[keyof typeof OfferStatus];
 export const ProductPricing = {
   Custom: 'CUSTOM',
   Free: 'FREE',

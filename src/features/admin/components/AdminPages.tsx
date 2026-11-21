@@ -8,6 +8,8 @@ import { useFormat } from '@/shared/lib/format';
 import { StatusChip } from '@/shared/ui/StatusChip';
 import {
 	AdminArticlesQuery,
+	AdminConversationsQuery,
+	AdminLockConversationMutation,
 	AdminBriefsQuery,
 	AdminMembersQuery,
 	AdminProductsQuery,
@@ -23,8 +25,11 @@ import { useAdminRun } from '../hooks/useAdminRun';
 import {
 	DEFAULT_ADMIN_LIST,
 	adminVariables,
+	CONVERSATION_LOCK_STATES,
 	articleAdminActions,
 	briefAdminActions,
+	conversationAdminActions,
+	conversationAdminVariables,
 	memberAdminActions,
 	productAdminActions,
 	type AdminListState,
@@ -246,6 +251,72 @@ export const AdminArticles = () => {
 				action === 'remove'
 					? run(row.title, action, () => remove({ variables: { articleId: row.id } }))
 					: run(row.title, action, () => update({ variables: { input: { _id: row.id, articleStatus: 'DELETE' } } }))
+			}
+		/>
+	);
+};
+
+/**
+ * /admin/conversations (D-49): who talks about which brief and offer, when they last wrote, and whether they still can.
+ * Never what they wrote: the API doesn't give an admin the messages. Lock / unlock only.
+ */
+export const AdminConversations = () => {
+	const { t } = useTranslation(['admin', 'common', 'offers']);
+	const format = useFormat();
+	const [state, setState] = useState<AdminListState>(DEFAULT_ADMIN_LIST);
+	const { data, loading, error, refetch } = useQuery(AdminConversationsQuery, {
+		variables: conversationAdminVariables(state),
+		fetchPolicy: 'cache-and-network',
+	});
+	const [lock] = useMutation(AdminLockConversationMutation);
+	const run = useAdminRun(refetch);
+	const list = data?.getConversationsByAdmin.list ?? [];
+
+	return (
+		<AdminList
+			title={t('admin:conversations.title')}
+			subtitle={t('admin:conversations.subtitle')}
+			statuses={[...CONVERSATION_LOCK_STATES]}
+			statusLabel={(status) => t(`admin:conversationLock.${status}`)}
+			withSearch={false}
+			state={state}
+			onStateChange={setState}
+			columns={[
+				t('admin:columns.brief'),
+				t('admin:columns.owner'),
+				t('admin:columns.creator'),
+				t('admin:columns.offer'),
+				t('admin:columns.chat'),
+				t('admin:columns.lastMessage'),
+			]}
+			rows={list.map((item) => {
+				const title = item.briefData?.briefTitle ?? t('admin:conversations.deletedBrief');
+				return {
+					id: item._id,
+					title,
+					actions: conversationAdminActions(item.lockedByAdmin),
+					cells: [
+						item.briefData && item.briefData.briefStatus !== 'DELETE' ? (
+							<Link key="title" component={NextLink} href={`/briefs/${item.briefData._id}`}>
+								{title}
+							</Link>
+						) : (
+							title
+						),
+						item.userData ? member(item.userData._id, item.userData.memberNick) : deletedMember(t('common:deletedMember')),
+						item.creatorData ? member(item.creatorData._id, item.creatorData.memberNick) : deletedMember(t('common:deletedMember')),
+						item.offerData ? t(`offers:status.${item.offerData.offerStatus}`) : '—',
+						t(`admin:chatState.${item.readOnlyReason ?? 'WRITABLE'}`),
+						item.lastMessageAt ? format.date(item.lastMessageAt) : t('admin:conversations.noMessages'),
+					],
+				};
+			})}
+			total={data?.getConversationsByAdmin.metaCounter?.[0]?.total ?? 0}
+			loading={loading}
+			error={error}
+			onRetry={() => void refetch()}
+			perform={(row, action) =>
+				run(row.title, action, () => lock({ variables: { conversationId: row.id, locked: action === 'lock' } }))
 			}
 		/>
 	);

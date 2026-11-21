@@ -32,7 +32,11 @@
 		"author": "작성자",
 		"deadline": "마감일",
 		"created": "작성일",
-		"article": "글"
+		"article": "글",
+		"owner": "요청 작성자",
+		"offer": "제안",
+		"chat": "대화",
+		"lastMessage": "마지막 메시지"
 	},
 	"actions": {
 		"label": "작업",
@@ -44,7 +48,9 @@
 		"delete": "삭제",
 		"remove": "영구 삭제",
 		"block": "차단",
-		"unblock": "차단 해제"
+		"unblock": "차단 해제",
+		"lock": "잠그기",
+		"unlock": "잠금 해제"
 	},
 	"done": {
 		"pause": "“{{title}}”을(를) 일시중지했습니다.",
@@ -54,7 +60,9 @@
 		"delete": "“{{title}}”을(를) 삭제했습니다.",
 		"remove": "“{{title}}”을(를) 영구 삭제했습니다.",
 		"block": "{{title}}을(를) 차단했습니다.",
-		"unblock": "{{title}}의 차단을 해제했습니다."
+		"unblock": "{{title}}의 차단을 해제했습니다.",
+		"lock": "“{{title}}” 대화를 잠갔습니다.",
+		"unlock": "“{{title}}” 대화의 잠금을 해제했습니다."
 	},
 	"confirm": {
 		"delete": {
@@ -68,6 +76,10 @@
 		"block": {
 			"title": "{{title}}을(를) 차단할까요?",
 			"text": "다음 요청 때 로그아웃되며 차단이 풀릴 때까지 로그인할 수 없습니다."
+		},
+		"lock": {
+			"title": "“{{title}}” 대화를 잠글까요?",
+			"text": "두 회원 모두 대화를 읽을 수는 있지만, 잠금을 해제할 때까지 메시지를 보낼 수 없습니다."
 		}
 	},
 	"members": {
@@ -85,5 +97,21 @@
 	"articles": {
 		"title": "글",
 		"subtitle": "커뮤니티 글. 먼저 삭제한 뒤 영구 삭제합니다."
+	},
+	"conversationLock": {
+		"LOCKED": "잠김",
+		"UNLOCKED": "잠기지 않음"
+	},
+	"chatState": {
+		"WRITABLE": "열림",
+		"OFFER_CLOSED": "읽기 전용: 제안 종료",
+		"MEMBER_UNAVAILABLE": "읽기 전용: 회원 이용 불가",
+		"LOCKED_BY_ADMIN": "관리자가 잠금"
+	},
+	"conversations": {
+		"title": "대화",
+		"subtitle": "제안에 관한 대화입니다. 누가 언제 대화했는지만 보이며 메시지 내용은 볼 수 없습니다. 새 메시지를 막으려면 대화를 잠그세요.",
+		"deletedBrief": "삭제된 요청",
+		"noMessages": "아직 메시지가 없습니다"
 	}
 }

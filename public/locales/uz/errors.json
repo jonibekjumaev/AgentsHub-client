@@ -1,7 +1,8 @@
 {
 	"login": {
 		"invalid": "Nik yoki parol notoʻgʻri.",
-		"blocked": "Hisobingiz bloklangan."
+		"blocked": "Hisobingiz bloklangan.",
+		"tooMany": "Juda koʻp notoʻgʻri urinish. Bir necha daqiqa kutib, qayta urining."
 	},
 	"signup": {
 		"conflict": "Bu nik yoki telefon raqam allaqachon band. Boshqasini kiriting yoki tizimga kiring."

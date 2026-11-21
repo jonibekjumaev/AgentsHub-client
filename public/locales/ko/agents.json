@@ -1,9 +1,10 @@
 {
 	"list": {
-		"searchLabel": "제목으로 에이전트 검색",
+		"searchLabel": "에이전트 검색",
 		"searchPlaceholder": "에이전트 검색",
 		"sortLabel": "정렬",
 		"sort": {
+			"best": "관련도순",
 			"newest": "최신순",
 			"rank": "랭킹순",
 			"likes": "좋아요순",

@@ -7,6 +7,8 @@ import {
 	agentFacetsVariables,
 	parseAgentView,
 	agentsHref,
+	defaultAgentSort,
+	sortForText,
 	canonicalAgentsPath,
 	hasActiveFilters,
 	isPriceFilterApplicable,
@@ -240,5 +242,39 @@ describe('parseAgentView', () => {
 		[{ view: ['list', 'grid'] }, 'list'],
 	])('%o → %s', (query, expected) => {
 		expect(parseAgentView(query)).toBe(expected);
+	});
+});
+
+describe('best match sort (D-52)', () => {
+	it('is the default while searching and the URL leaves it out', () => {
+		expect(parseAgentFilters({ q: 'invoice bot' }).sort).toBe('best');
+		expect(toUrlQuery(filters({ text: 'invoice bot', sort: 'best' }))).toEqual({ q: 'invoice bot' });
+		expect(agentsHref(filters({ text: 'invoice bot', sort: 'best' }))).toBe('/agents?q=invoice+bot');
+	});
+
+	it('keeps a picked sort with a search, including the no-search default', () => {
+		expect(toUrlQuery(filters({ text: 'bot', sort: 'likes' }))).toEqual({ q: 'bot', sort: 'likes' });
+		expect(parseAgentFilters({ q: 'bot', sort: 'likes' }).sort).toBe('likes');
+	});
+
+	it('falls back to the default without a search, and for an unknown sort', () => {
+		expect(parseAgentFilters({ sort: 'best' }).sort).toBe('likes');
+		expect(toUrlQuery(filters({ sort: 'best' }))).toEqual({});
+		expect(parseAgentFilters({ q: 'bot', sort: 'nope' }).sort).toBe('best');
+		expect(parseAgentFilters({ sort: 'nope' }).sort).toBe('likes');
+	});
+
+	it('asks the API for relevance only with a search text', () => {
+		expect(toProductsInquiry(filters({ text: 'bot', sort: 'best' }))).toMatchObject({ sort: 'relevance', direction: 'DESC' });
+		expect(toProductsInquiry(filters({ sort: 'best' }))).toMatchObject({ sort: 'productLikes' });
+	});
+
+	it('moves only a default sort when the search text changes', () => {
+		expect(defaultAgentSort('  ')).toBe('likes');
+		expect(sortForText({ text: '', sort: 'likes' }, 'bot')).toBe('best');
+		expect(sortForText({ text: 'bot', sort: 'best' }, '')).toBe('likes');
+		expect(sortForText({ text: 'bot', sort: 'best' }, 'crm')).toBe('best');
+		expect(sortForText({ text: '', sort: 'newest' }, 'bot')).toBe('newest');
+		expect(sortForText({ text: 'bot', sort: 'likes' }, '')).toBe('likes');
 	});
 });

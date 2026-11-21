@@ -32,7 +32,11 @@
 		"author": "Muallif",
 		"deadline": "Muddat",
 		"created": "Yaratilgan",
-		"article": "Maqola"
+		"article": "Maqola",
+		"owner": "Brief egasi",
+		"offer": "Taklif",
+		"chat": "Suhbat",
+		"lastMessage": "Oxirgi xabar"
 	},
 	"actions": {
 		"label": "Amallar",
@@ -44,7 +48,9 @@
 		"delete": "Oʻchirish",
 		"remove": "Butunlay oʻchirish",
 		"block": "Bloklash",
-		"unblock": "Blokdan chiqarish"
+		"unblock": "Blokdan chiqarish",
+		"lock": "Bloklash",
+		"unlock": "Blokdan chiqarish"
 	},
 	"done": {
 		"pause": "“{{title}}” toʻxtatildi.",
@@ -54,7 +60,9 @@
 		"delete": "“{{title}}” oʻchirildi.",
 		"remove": "“{{title}}” butunlay oʻchirildi.",
 		"block": "{{title}} bloklandi.",
-		"unblock": "{{title}} blokdan chiqarildi."
+		"unblock": "{{title}} blokdan chiqarildi.",
+		"lock": "«{{title}}» boʻyicha suhbat bloklandi.",
+		"unlock": "«{{title}}» boʻyicha suhbat blokdan chiqarildi."
 	},
 	"confirm": {
 		"delete": {
@@ -68,6 +76,10 @@
 		"block": {
 			"title": "{{title}} bloklansinmi?",
 			"text": "Keyingi soʻrovida tizimdan chiqariladi va blokdan chiqarilmaguncha kira olmaydi."
+		},
+		"lock": {
+			"title": "«{{title}}» boʻyicha suhbat bloklansinmi?",
+			"text": "Ikkala aʼzo uni oʻqiy oladi, lekin siz blokdan chiqarmaguningizcha xabar yubora olmaydi."
 		}
 	},
 	"members": {
@@ -85,5 +97,21 @@
 	"articles": {
 		"title": "Maqolalar",
 		"subtitle": "Hamjamiyat maqolalari. Avval oʻchiring, keyin butunlay oʻchiring."
+	},
+	"conversationLock": {
+		"LOCKED": "Bloklangan",
+		"UNLOCKED": "Bloklanmagan"
+	},
+	"chatState": {
+		"WRITABLE": "Ochiq",
+		"OFFER_CLOSED": "Faqat oʻqish: taklif yopilgan",
+		"MEMBER_UNAVAILABLE": "Faqat oʻqish: aʼzo mavjud emas",
+		"LOCKED_BY_ADMIN": "Admin bloklagan"
+	},
+	"conversations": {
+		"title": "Suhbatlar",
+		"subtitle": "Takliflar boʻyicha suhbatlar. Kim va qachon yozganini koʻrasiz, xabarlarning oʻzini hech qachon. Yangi xabarlarni toʻxtatish uchun suhbatni bloklang.",
+		"deletedBrief": "Oʻchirilgan brief",
+		"noMessages": "Hali xabar yoʻq"
 	}
 }

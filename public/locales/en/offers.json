@@ -1,0 +1,146 @@
+{
+	"count_one": "{{count}} offer",
+	"count_other": "{{count}} offers",
+	"factTerm": "Offers",
+	"status": {
+		"PENDING": "Pending",
+		"ACCEPTED": "Accepted",
+		"DECLINED": "Declined",
+		"WITHDRAWN": "Withdrawn",
+		"EXPIRED": "Expired",
+		"BRIEF_CLOSED": "Brief closed"
+	},
+	"filters": {
+		"all": "All"
+	},
+	"terms": {
+		"days_one": "Delivery in {{count}} day",
+		"days_other": "Delivery in {{count}} days",
+		"agent": "Agent:"
+	},
+	"form": {
+		"title": {
+			"send": "Send an offer",
+			"resend": "Send your offer again",
+			"edit": "Edit your offer"
+		},
+		"submit": {
+			"send": "Send offer",
+			"resend": "Send again",
+			"edit": "Save changes"
+		},
+		"done": {
+			"send": "Your offer was sent.",
+			"resend": "Your offer was sent again.",
+			"edit": "Your offer was updated."
+		},
+		"price": "Your price (USD)",
+		"days": "Delivery time (days)",
+		"daysHint": "Whole days, from 1 to 365.",
+		"message": "Message to the author",
+		"messageHint": "How you would build it, what you need from them. 20–2000 characters.",
+		"agent": "Attach one of your agents",
+		"agentHint": "Optional. Only your active agents are listed.",
+		"noAgent": "No agent",
+		"errors": {
+			"priceRequired": "Enter your price.",
+			"pricePositive": "Price must be greater than 0.",
+			"daysRequired": "Enter the delivery time.",
+			"daysRange": "Use whole days from 1 to 365.",
+			"messageRequired": "Write a message.",
+			"messageLength": "Use 20 to 2000 characters."
+		}
+	},
+	"creator": {
+		"title": "Your offer",
+		"sendText": "Name your price and timeline. The author compares the offers and accepts the ones that fit.",
+		"closedText": "No new offers: the brief is closed.",
+		"send": "Send an offer",
+		"edit": "Edit",
+		"withdraw": "Withdraw",
+		"resend": "Send again",
+		"invited": "The author invited you to send an offer.",
+		"expiresIn_one": "Expires in {{count}} day without an answer.",
+		"expiresIn_other": "Expires in {{count}} days without an answer.",
+		"withdrawn": "Your offer was withdrawn.",
+		"withdrawConfirm": {
+			"title": "Withdraw your offer?",
+			"text": "The author will no longer be able to accept it. You can send it again while the brief is open."
+		}
+	},
+	"owner": {
+		"title": "Offers",
+		"hint": "You can accept more than one.",
+		"filterLabel": "Offer status",
+		"itemLabel": "Offer from {{name}}",
+		"sent": "Sent {{date}}",
+		"expiresIn_one": "expires in {{count}} day",
+		"expiresIn_other": "expires in {{count}} days",
+		"invited": "Invited",
+		"accept": "Accept",
+		"decline": "Decline",
+		"empty": "No offers yet. Creators see your brief in the /briefs feed; you can also invite one from their profile.",
+		"emptyFiltered": "No offers with this status.",
+		"errorTitle": "Couldn't load the offers",
+		"done": {
+			"accept": "Offer accepted. Contact the creator to start.",
+			"decline": "Offer declined."
+		},
+		"confirm": {
+			"accept": {
+				"title": "Accept the offer from @{{nick}}?",
+				"text": "Accepting doesn't close your brief. Close it yourself when you're done."
+			},
+			"decline": {
+				"title": "Decline the offer from @{{nick}}?",
+				"text": "This can't be undone."
+			}
+		}
+	},
+	"mine": {
+		"title": "My offers",
+		"subtitle": "Every offer you sent, latest first. Manage one on its brief page.",
+		"by": "by @{{nick}}",
+		"browse": "Browse briefs",
+		"emptyTitle": "No offers yet",
+		"emptyFilteredTitle": "No offers with this status",
+		"emptyText": "Find a brief that fits your agents and send an offer.",
+		"errorTitle": "We couldn't load your offers"
+	},
+	"invites": {
+		"title": "Invites",
+		"subtitle": "Briefs whose authors asked you for an offer.",
+		"on": "invited {{date}}",
+		"answer": "Send an offer",
+		"emptyTitle": "No invites yet",
+		"emptyText": "Authors can invite you from your profile. Meanwhile, browse the open briefs.",
+		"errorTitle": "We couldn't load your invites"
+	},
+	"received": {
+		"title": "Offers",
+		"subtitle": "Your briefs and the offers creators sent. Open a brief to answer them.",
+		"view": "View offers",
+		"post": "Post a brief",
+		"emptyTitle": "No briefs yet",
+		"emptyText": "Post a brief and creators will send you their offers.",
+		"errorTitle": "We couldn't load your briefs"
+	},
+	"invite": {
+		"button": "Invite to a brief",
+		"title": "Invite @{{nick}} to a brief",
+		"pick": "Your open briefs",
+		"send": "Send invite",
+		"done": "@{{nick}} was invited.",
+		"noBriefs": "You have no open briefs."
+	},
+	"errors": {
+		"briefNotOpen": "This brief is not open for offers anymore.",
+		"invalidProduct": "Pick one of your active agents.",
+		"statusChanged": "This offer has changed meanwhile. The page shows it as it is now.",
+		"alreadyPending": "You already have a pending offer on this brief. Edit it instead.",
+		"expired": "This offer has expired.",
+		"offerDailyLimit": "You can send at most 20 offers in 24 hours.",
+		"inviteDailyLimit": "You can send at most 20 invites in 24 hours.",
+		"invalidInviteTarget": "Only an active creator can be invited."
+	}
+}

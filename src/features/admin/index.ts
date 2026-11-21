@@ -1,1 +1,1 @@
-export { AdminAgents, AdminArticles, AdminBriefs, AdminMembers } from './components/AdminPages';
+export { AdminAgents, AdminArticles, AdminBriefs, AdminConversations, AdminMembers } from './components/AdminPages';

@@ -1,9 +1,10 @@
 {
 	"list": {
-		"searchLabel": "Search agents by title",
+		"searchLabel": "Search agents",
 		"searchPlaceholder": "Search agents",
 		"sortLabel": "Sort",
 		"sort": {
+			"best": "Best match",
 			"newest": "Newest",
 			"rank": "Top ranked",
 			"likes": "Most liked",

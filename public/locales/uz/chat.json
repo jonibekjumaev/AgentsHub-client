@@ -1,0 +1,45 @@
+{
+	"inbox": {
+		"title": "Xabarlar",
+		"subtitle": "Brieflardagi takliflar boʻyicha suhbatlar.",
+		"listLabel": "Suhbatlar",
+		"you": "Siz:",
+		"noMessages": "Hali xabar yoʻq",
+		"unread_one": "{{count}} ta oʻqilmagan xabar",
+		"unread_other": "{{count}} ta oʻqilmagan xabar",
+		"errorTitle": "Suhbatlarni yuklab boʻlmadi",
+		"emptyTitle": "Hali suhbat yoʻq",
+		"emptyTextCreator": "Brief egasi taklifingiz boʻyicha yozsa, suhbat shu yerda chiqadi.",
+		"emptyTextUser": "Brieflaringizdagi taklifdan suhbat oching.",
+		"pick": "Oʻqish uchun suhbatni tanlang."
+	},
+	"thread": {
+		"label": "{{name}} bilan suhbat",
+		"back": "Suhbatlarga qaytish",
+		"loadOlder": "Oldingi xabarlarni yuklash",
+		"empty": "Hali xabar yoʻq. Salom yozing.",
+		"messagesLabel": "Xabarlar",
+		"placeholder": "Xabar yozing…",
+		"inputLabel": "Xabar",
+		"send": "Yuborish",
+		"sending": "Yuborilmoqda…",
+		"failed": "Yuborilmadi.",
+		"retry": "Qayta urinish",
+		"errorTitle": "Suhbatni yuklab boʻlmadi"
+	},
+	"readOnly": {
+		"OFFER_CLOSED": "Taklif yopilgan, suhbat faqat oʻqish uchun.",
+		"MEMBER_UNAVAILABLE": "Ikkinchi aʼzo endi mavjud emas, suhbat faqat oʻqish uchun.",
+		"LOCKED_BY_ADMIN": "Administrator bu suhbatni bloklagan."
+	},
+	"errors": {
+		"rate": "Juda tez yuboryapsiz. Bir soniya kutib, qayta urining.",
+		"readOnly": "Bu suhbat endi faqat oʻqish uchun.",
+		"length": "Xabar 1 dan 3000 belgigacha boʻladi.",
+		"notAllowed": "Suhbatni faqat kutilayotgan yoki qabul qilingan taklifda ochish mumkin."
+	},
+	"offer": {
+		"message": "Xabar yozish",
+		"open": "Suhbatni ochish"
+	}
+}

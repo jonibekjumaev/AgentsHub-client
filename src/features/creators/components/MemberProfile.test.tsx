@@ -226,12 +226,12 @@ describe('MemberProfile (S6)', () => {
 			mocks: [profileMock(makeProfile({ memberProducts: 2 })), agentsMock()],
 			auth: { status: 'guest' },
 		});
-		expect(await screen.findByRole('searchbox', { name: 'Search agents by title' })).toBeInTheDocument();
+		expect(await screen.findByRole('searchbox', { name: 'Search agents' })).toBeInTheDocument();
 		unmount();
 
 		renderWithProviders(<MemberProfile memberId={CREATOR_ID} />, { mocks: [profileMock(makeProfile({ memberProducts: 0 })), agentsMock()], auth: { status: 'guest' } });
 		expect(await screen.findByRole('heading', { name: 'No public agents yet' })).toBeInTheDocument();
-		expect(screen.queryByRole('searchbox', { name: 'Search agents by title' })).not.toBeInTheDocument();
+		expect(screen.queryByRole('searchbox', { name: 'Search agents' })).not.toBeInTheDocument();
 	});
 
 	it('focuses the agent search with "/" and clears it with Esc', async () => {
@@ -241,7 +241,7 @@ describe('MemberProfile (S6)', () => {
 			auth: { status: 'guest' },
 		});
 
-		const search = await screen.findByRole('searchbox', { name: 'Search agents by title' });
+		const search = await screen.findByRole('searchbox', { name: 'Search agents' });
 		await user.keyboard('/');
 		expect(search).toHaveFocus();
 		expect(search).toHaveValue('');
@@ -258,7 +258,7 @@ describe('MemberProfile (S6)', () => {
 			auth: { status: 'guest' },
 		});
 
-		expect(await screen.findByRole('searchbox', { name: 'Search agents by title' })).toBeInTheDocument();
+		expect(await screen.findByRole('searchbox', { name: 'Search agents' })).toBeInTheDocument();
 		await user.selectOptions(screen.getByRole('combobox', { name: 'Category' }), 'CONTENT');
 		expect(await screen.findByRole('heading', { name: 'No agents match your filters' })).toBeInTheDocument();
 

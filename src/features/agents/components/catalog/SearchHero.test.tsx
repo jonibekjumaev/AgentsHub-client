@@ -11,7 +11,7 @@ const renderHero = (filters: AgentFilters = DEFAULT_FILTERS, total: number | nul
 	return { onChange, ...view };
 };
 
-const field = () => screen.getByRole('searchbox', { name: 'Search agents by title' });
+const field = () => screen.getByRole('searchbox', { name: 'Search agents' });
 
 describe('SearchHero', () => {
 	afterEach(() => {

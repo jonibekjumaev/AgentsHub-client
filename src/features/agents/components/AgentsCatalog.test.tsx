@@ -227,9 +227,18 @@ describe('AgentsCatalog', () => {
 		renderCatalog([listMock(at('/agents'), agentsOf(2))]);
 		await results();
 
-		await user.type(screen.getByRole('searchbox', { name: 'Search agents by title' }), 'bot');
+		await user.type(screen.getByRole('searchbox', { name: 'Search agents' }), 'bot');
 		expect(mockRouter.asPath).toBe('/agents');
 		await waitFor(() => expect(mockRouter.asPath).toBe('/agents?q=bot'), { timeout: SEARCH_DEBOUNCE_MS * 4 });
+	});
+
+	it('keeps a picked sort when a search starts (D-52: only the default one becomes "Best match")', async () => {
+		const user = userEvent.setup();
+		renderCatalog([listMock(at('/agents?sort=newest'), agentsOf(2))]);
+		await results();
+
+		await user.type(screen.getByRole('searchbox', { name: 'Search agents' }), 'bot');
+		await waitFor(() => expect(mockRouter.asPath).toBe('/agents?q=bot&sort=newest'), { timeout: SEARCH_DEBOUNCE_MS * 4 });
 	});
 
 	it('shows skeletons during a non-shallow navigation (pagination)', async () => {

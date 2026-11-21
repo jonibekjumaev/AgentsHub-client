@@ -66,11 +66,6 @@
 			"email": "이메일",
 			"whatsapp": "WhatsApp",
 			"visible": "로그인했기 때문에 보입니다."
-		},
-		"creatorHint": {
-			"title": "맞는 에이전트가 있나요?",
-			"text": "댓글에 내 리스팅 링크를 남긴 뒤 작성자에게 연락하세요.",
-			"action": "내 에이전트로 이동"
 		}
 	},
 	"mine": {
@@ -228,6 +223,7 @@
 			"OPEN_TO_OFFERS": "제안 받음"
 		},
 		"sort": {
+			"best": "관련도순",
 			"newest": "최신순",
 			"budget": "예산 높은순",
 			"deadline": "마감 임박순",

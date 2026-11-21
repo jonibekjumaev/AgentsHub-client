@@ -3,15 +3,20 @@ import { useMutation } from '@apollo/client';
 import { useAuth } from '@/auth';
 import type { AuthErrorMode } from '@/apollo/errorLink';
 import type { LoginInput } from '@/gql/graphql';
-import { ErrorReason, getErrorCode, getErrorReason, type ErrorKey } from '@/shared/lib/errors';
+import { ErrorCode, ErrorReason, getErrorCode, getErrorReason, type ErrorKey } from '@/shared/lib/errors';
 import { LoginMutation } from '../graphql/auth';
 import { safeNextPath } from './redirect';
 
 const context: { authErrors: AuthErrorMode } = { authErrors: 'ignore' };
 
-/** D-27: one message for every failed login. Blocked (correct password only) and network get their own. */
+/**
+ * D-27: one message for every failed login. Blocked (correct password only), network and, since D-51, too many failed
+ * tries get their own.
+ */
 const toLoginErrorKey = (error: unknown): ErrorKey => {
-	if (getErrorCode(error) === 'NETWORK') return 'errors:network';
+	const code = getErrorCode(error);
+	if (code === 'NETWORK') return 'errors:network';
+	if (code === ErrorCode.TooManyRequests) return 'errors:login.tooMany';
 	if (getErrorReason(error) === ErrorReason.MemberBlocked) return 'errors:login.blocked';
 	return 'errors:login.invalid';
 };

@@ -2,6 +2,7 @@ import NextLink from 'next/link';
 import { Box, ButtonBase, Typography } from '@mui/material';
 import {
 	ChatBubbleOutline as ChatBubbleOutlineIcon,
+	LocalOfferOutlined as LocalOfferOutlinedIcon,
 	LockOutlined as LockOutlinedIcon,
 	PaymentsOutlined as PaymentsOutlinedIcon,
 	Schedule as ScheduleIcon,
@@ -31,12 +32,12 @@ type BriefFeedRowProps = {
 
 /**
  * One brief of the /briefs feed (Upwork-style, agentshub-briefs design): status and category pills, the title
- * (the link), the full description, the facts (budget type, deadline, questions, views) and the author on the
+ * (the link), the full description, the facts (budget type, deadline, questions, offers, views) and the author on the
  * left; the budget, Save (D-47) and "View brief" on the right. Wraps into one column on narrow screens.
  * Also the row of the saved-briefs list.
  */
 export const BriefFeedRow = ({ brief, index, guest, now, headingLevel = 'h2' }: BriefFeedRowProps) => {
-	const { t } = useTranslation('briefs');
+	const { t } = useTranslation(['briefs', 'offers']);
 	const format = useFormat();
 	const href = briefHref(brief._id);
 	const closed = brief.briefStatus === BriefStatus.Closed;
@@ -105,6 +106,9 @@ export const BriefFeedRow = ({ brief, index, guest, now, headingLevel = 'h2' }: 
 						{brief.briefComments === 0
 							? t('briefs:feed.questions.none')
 							: t('briefs:feed.questions.count', { count: brief.briefComments, formatted: format.number(brief.briefComments) })}
+					</Fact>
+					<Fact icon={<LocalOfferOutlinedIcon sx={factIconSx} />} term={t('offers:factTerm')}>
+						{t('offers:count', { count: brief.briefOffers })}
 					</Fact>
 					<Fact icon={<VisibilityOutlinedIcon sx={factIconSx} />} term={t('briefs:feed.facts.views')}>
 						{t('briefs:card.views', { count: brief.briefViews, formatted: format.number(brief.briefViews) })}

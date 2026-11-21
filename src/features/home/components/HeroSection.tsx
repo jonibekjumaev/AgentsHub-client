@@ -38,7 +38,7 @@ export const HeroSection = () => {
 
 	const onSubmit = (event: FormEvent) => {
 		event.preventDefault();
-		void router.push(agentsHref({ ...parseAgentFilters({}), text: text.trim().slice(0, SEARCH_MAX) }));
+		void router.push(agentsHref(parseAgentFilters({ q: text.trim().slice(0, SEARCH_MAX) })));
 	};
 
 	return (

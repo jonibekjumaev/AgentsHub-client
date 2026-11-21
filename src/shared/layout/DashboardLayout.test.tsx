@@ -20,7 +20,7 @@ const member = (memberType: Me['memberType']): Me => ({
 	memberWhatsapp: null,
 });
 
-const countsMock: MockedResponse = {
+const countsOf = (chatUnread: number): MockedResponse => ({
 	request: { query: DashboardNavCountsQuery },
 	result: {
 		data: {
@@ -33,9 +33,11 @@ const countsMock: MockedResponse = {
 				memberFollowers: 312,
 				memberFollowings: 9,
 			},
+			chatUnread,
 		},
 	},
-};
+});
+const countsMock = countsOf(5);
 
 const renderAt = (url: string, memberType: Me['memberType'], mocks: MockedResponse[] = []) => {
 	mockRouter.setCurrentUrl(url);
@@ -56,6 +58,9 @@ describe('DashboardLayout', () => {
 			[
 				'Overview',
 				'My agents',
+				'My offers',
+				'Invites',
+				'Messages',
 				'Articles',
 				'Followers',
 				'Following',
@@ -63,6 +68,7 @@ describe('DashboardLayout', () => {
 				'Favorites',
 				'Saved briefs',
 				'Recently visited',
+				'Notifications',
 				'Profile settings',
 				'View public profile',
 			],
@@ -71,6 +77,8 @@ describe('DashboardLayout', () => {
 			'USER',
 			[
 				'My briefs',
+				'Offers',
+				'Messages',
 				'Articles',
 				'Following',
 				'Followers',
@@ -78,11 +86,12 @@ describe('DashboardLayout', () => {
 				'Favorites',
 				'Saved briefs',
 				'Recently visited',
+				'Notifications',
 				'Profile settings',
 				'View public profile',
 			],
 		],
-		['ADMIN', ['Members', 'Agents', 'Briefs', 'Articles', 'Profile settings']],
+		['ADMIN', ['Members', 'Agents', 'Briefs', 'Articles', 'Conversations', 'Profile settings']],
 	] as const)('shows the %s sidebar items', (memberType, labels) => {
 		const { links } = renderAt('/dashboard', memberType);
 		expect(links.map((link) => link.textContent)).toEqual(labels);
@@ -106,8 +115,18 @@ describe('DashboardLayout', () => {
 		expect(within(sidebar).getByRole('link', { name: 'Articles 3' })).toBeInTheDocument();
 		expect(within(sidebar).getByRole('link', { name: 'Followers 312' })).toBeInTheDocument();
 		expect(within(sidebar).getByRole('link', { name: 'Following 9' })).toBeInTheDocument();
+		// D-49: the unread badge (a number on screen, words for screen readers)
+		const messages = within(sidebar).getByRole('link', { name: /^Messages/ });
+		expect(messages).toHaveAccessibleName('Messages (5 unread)');
+		expect(messages).toHaveTextContent('Messages (5 unread)5');
 		// No counter on items the API keeps none for.
 		expect(within(sidebar).getByRole('link', { name: 'Profile visitors' })).toBeInTheDocument();
+	});
+
+	it('shows no unread badge at zero', async () => {
+		const { sidebar } = renderAt('/dashboard', 'USER', [countsOf(0)]);
+		await within(sidebar).findByRole('link', { name: 'My briefs 2' });
+		expect(within(sidebar).getByRole('link', { name: 'Messages' })).toHaveAttribute('href', '/dashboard/messages');
 	});
 
 	it('gives no admin a public profile link', () => {

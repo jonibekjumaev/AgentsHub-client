@@ -50,13 +50,26 @@ export const AGENT_PRICINGS: readonly ProductPricing[] = [
 /** Pricings that have a price; the price range matches only these (D-03). */
 const PRICED: readonly ProductPricing[] = [ProductPricing.OneTime, ProductPricing.Subscription];
 
-export const AGENT_SORTS = ['newest', 'rank', 'likes', 'views', 'price-asc', 'price-desc'] as const;
+export const AGENT_SORTS = ['best', 'newest', 'rank', 'likes', 'views', 'price-asc', 'price-desc'] as const;
 export type AgentSort = (typeof AGENT_SORTS)[number];
 /** Most liked first: what other members found useful (agents page design). */
 export const DEFAULT_SORT: AgentSort = 'likes';
+/** "Best match" (D-52): the order of the search itself. It only means something with a search text. */
+export const SEARCH_SORT: AgentSort = 'best';
+
+/** The default sort for a search text: the best match while searching, the most liked otherwise. */
+export const defaultAgentSort = (text: string): AgentSort => (text.trim() ? SEARCH_SORT : DEFAULT_SORT);
+
+/**
+ * The sort after the search text changes: a sort the user picked stays; the default one follows the text
+ * (typing a search switches "Most liked" to "Best match", clearing it switches back).
+ */
+export const sortForText = (current: { text: string; sort: AgentSort }, nextText: string): AgentSort =>
+	current.sort === defaultAgentSort(current.text) ? defaultAgentSort(nextText) : current.sort;
 
 /** FRONTEND_MIGRATION §2.5 sort values. `productPrice` puts unpriced products last in both directions. */
 const SORT_TO_API: Record<AgentSort, { sort: string; direction: Direction }> = {
+	best: { sort: 'relevance', direction: Direction.Desc },
 	newest: { sort: 'createdAt', direction: Direction.Desc },
 	rank: { sort: 'productRank', direction: Direction.Desc },
 	likes: { sort: 'productLikes', direction: Direction.Desc },
@@ -69,7 +82,7 @@ const SORT_TO_API: Record<AgentSort, { sort: string; direction: Direction }> = {
 export const agentSortToApi = (sort: AgentSort) => SORT_TO_API[sort];
 
 export type AgentFilters = {
-	/** Title search; '' = none. */
+	/** Search by meaning and title (D-52); '' = none. */
 	text: string;
 	categories: AgentCategory[];
 	pricing: ProductPricing[];
@@ -120,7 +133,7 @@ export const activeFilterCount = (filters: AgentFilters): number =>
 // ---------- parsing ----------
 
 const textSchema = z.catch(z.string().check(z.trim(), z.maxLength(SEARCH_TEXT_MAX)), '');
-const sortSchema = z.catch(z.enum(AGENT_SORTS), DEFAULT_SORT);
+const sortSchema = z.enum(AGENT_SORTS);
 const pageSchema = z.catch(z.coerce.number().check(z.int(), z.minimum(1)), 1);
 const priceSchema = z.catch(z.nullable(z.coerce.number().check(z.minimum(0), z.maximum(PRICE_MAX))), null);
 const categorySchema = z.enum(AGENT_CATEGORIES as [AgentCategory, ...AgentCategory[]]);
@@ -176,26 +189,32 @@ export const normalizeFilters = (filters: AgentFilters): AgentFilters => {
 		pricing,
 		minPrice,
 		maxPrice,
+		// "Best match" without a search has nothing to rank by.
+		sort: filters.sort === SEARCH_SORT && !filters.text ? DEFAULT_SORT : filters.sort,
 	};
 };
 
-export const parseAgentFilters = (query: ParsedUrlQuery): AgentFilters =>
-	normalizeFilters({
-		text: textSchema.parse(single(query.q) ?? ''),
+export const parseAgentFilters = (query: ParsedUrlQuery): AgentFilters => {
+	const text = textSchema.parse(single(query.q) ?? '');
+	// No (or an unknown) sort: the default for this text, so /agents?q=… lists the best matches first.
+	const sort = sortSchema.safeParse(single(query.sort));
+	return normalizeFilters({
+		text,
 		categories: validItems(many(query.category).map(slugToEnum), categorySchema),
 		pricing: validItems(many(query.pricing).map(slugToEnum), pricingSchema),
 		minPrice: priceSchema.parse(single(query.min) ?? null),
 		maxPrice: priceSchema.parse(single(query.max) ?? null),
 		tags: validItems(many(query.tag), tagSchema, TAGS_MAX),
-		sort: sortSchema.parse(single(query.sort)),
+		sort: sort.success ? sort.data : defaultAgentSort(text),
 		page: pageSchema.parse(single(query.page)),
 	});
+};
 
 // ---------- serializing ----------
 
 export type AgentsUrlQuery = Partial<Record<'q' | 'category' | 'pricing' | 'min' | 'max' | 'tag' | 'sort' | 'page', string | string[]>>;
 
-/** Only non-default values, in a fixed key order. */
+/** Only non-default values, in a fixed key order. The default sort depends on the search text. */
 export const toUrlQuery = (input: AgentFilters): AgentsUrlQuery => {
 	const filters = normalizeFilters(input);
 	const query: AgentsUrlQuery = {};
@@ -205,7 +224,7 @@ export const toUrlQuery = (input: AgentFilters): AgentsUrlQuery => {
 	if (filters.minPrice !== null) query.min = String(filters.minPrice);
 	if (filters.maxPrice !== null) query.max = String(filters.maxPrice);
 	if (filters.tags.length) query.tag = filters.tags;
-	if (filters.sort !== DEFAULT_SORT) query.sort = filters.sort;
+	if (filters.sort !== defaultAgentSort(filters.text)) query.sort = filters.sort;
 	if (filters.page > 1) query.page = String(filters.page);
 	return query;
 };

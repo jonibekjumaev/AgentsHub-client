@@ -6,6 +6,7 @@ import mockRouter from 'next-router-mock';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Me } from '@/auth';
 import { CommentsQuery, briefCommentTarget, commentsVariables } from '@/features/comments';
+import { BRIEF_OFFERS_PAGE_SIZE, BriefOffersQuery } from '@/features/offers';
 import { renderWithProviders } from '@/test/renderWithProviders';
 import { BriefDetailQuery, BriefViewerQuery } from '../graphql/briefs';
 import { SaveBriefMutation } from '../graphql/saved';
@@ -33,6 +34,8 @@ const viewerMock = (meSaved: boolean | null = false): MockedResponse => ({
 				_id: BRIEF_ID,
 				briefViews: 42,
 				meSaved,
+				meInvited: false,
+				meOffer: null,
 				memberData: { __typename: 'Member', _id: AUTHOR_ID, memberEmail: 'orders@bakery.test', memberWhatsapp: '+998901234567' },
 			},
 		},
@@ -126,7 +129,7 @@ describe('BriefDetail (S4)', () => {
 		expect(screen.queryByRole('button', { name: 'Post question' })).not.toBeInTheDocument();
 	});
 
-	it('shows contacts, the comment box and the creator hint to a signed-in creator', async () => {
+	it('shows contacts, the comment box and the offer card to a signed-in creator (D-48)', async () => {
 		renderWithProviders(<BriefDetail briefId={BRIEF_ID} />, {
 			mocks: [detailMock(), commentsMock(), viewerMock()],
 			auth: { status: 'member', me: creator },
@@ -136,7 +139,8 @@ describe('BriefDetail (S4)', () => {
 		expect(screen.getByRole('link', { name: '+998901234567' })).toHaveAttribute('href', 'https://wa.me/998901234567');
 		expect(screen.getByText('Visible because you are signed in.')).toBeInTheDocument();
 		expect(await screen.findByRole('button', { name: 'Post question' })).toBeInTheDocument();
-		expect(screen.getByRole('link', { name: 'Go to my agents' })).toHaveAttribute('href', '/dashboard/agents');
+		const offerCard = screen.getByRole('region', { name: 'Your offer' });
+		expect(within(offerCard).getByRole('button', { name: 'Send an offer' })).toBeInTheDocument();
 	});
 
 	it('uses the feed language: status and category pills, "Open to offers" without a budget (D-04)', async () => {
@@ -162,5 +166,24 @@ describe('BriefDetail (S4)', () => {
 		expect(await screen.findByText('The deadline has passed.')).toBeInTheDocument();
 		// still OPEN (nothing closes it), shown as past its deadline
 		expect(screen.getByText('Past deadline')).toBeInTheDocument();
+	});
+
+	it("shows the offer count to everyone, and the owner's offers list to the owner only (D-48)", async () => {
+		const owner = { _id: AUTHOR_ID, memberType: 'USER', memberStatus: 'ACTIVE', memberNick: 'dilnoza_bakes' } as Me;
+		const offersMock: MockedResponse = {
+			request: {
+				query: BriefOffersQuery,
+				variables: { input: { page: 1, limit: BRIEF_OFFERS_PAGE_SIZE, search: { briefId: BRIEF_ID } } },
+			},
+			result: { data: { getBriefOffers: { __typename: 'Offers', list: [], metaCounter: [] } } },
+		};
+		renderWithProviders(<BriefDetail briefId={BRIEF_ID} />, {
+			mocks: [detailMock(makeBriefDetail({ briefOffers: 4 })), commentsMock(), viewerMock(), offersMock],
+			auth: { status: 'member', me: owner },
+		});
+
+		expect(await screen.findByText(/4 offers/)).toBeInTheDocument();
+		expect(await screen.findByRole('heading', { level: 2, name: 'Offers' })).toBeInTheDocument();
+		expect(screen.queryByRole('region', { name: 'Your offer' })).not.toBeInTheDocument();
 	});
 });

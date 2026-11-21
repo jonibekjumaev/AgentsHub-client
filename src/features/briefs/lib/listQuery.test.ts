@@ -4,6 +4,8 @@ import {
 	DEFAULT_BRIEF_FILTERS,
 	briefFacetsVariables,
 	briefFacetsWithPastVariables,
+	briefSortForText,
+	briefSortMenuFor,
 	briefsHref,
 	canonicalBriefsPath,
 	hasActiveBriefFilters,
@@ -141,4 +143,28 @@ it('hasActiveBriefFilters ignores the tab, sort, page and past-deadline switch',
 	expect(hasActiveBriefFilters(filters({ budgetTypes: ['FIXED'] }))).toBe(true);
 	expect(hasActiveBriefFilters(filters({ categories: ['SALES'] }))).toBe(true);
 	expect(hasActiveBriefFilters(filters({ text: 'x' }))).toBe(true);
+});
+
+describe('best match sort (D-52)', () => {
+	it('is the default while searching and the URL leaves it out', () => {
+		expect(parseBriefFilters({ q: 'bakery' }).sort).toBe('best');
+		expect(toBriefsUrlQuery(filters({ text: 'bakery', sort: 'best' }))).toEqual({ q: 'bakery' });
+		expect(toBriefsInquiry(filters({ text: 'bakery', sort: 'best' }))).toMatchObject({ sort: 'relevance', direction: 'DESC' });
+	});
+
+	it('keeps a picked sort; "best" without a search falls back to newest', () => {
+		expect(toBriefsUrlQuery(filters({ text: 'bakery', sort: 'newest' }))).toEqual({ q: 'bakery', sort: 'newest' });
+		expect(parseBriefFilters({ sort: 'best' }).sort).toBe('newest');
+		expect(toBriefsUrlQuery(filters({ sort: 'best' }))).toEqual({});
+		expect(toBriefsInquiry(filters({ sort: 'best' }))).toMatchObject({ sort: 'createdAt' });
+		expect(parseBriefFilters({ q: 'bakery', sort: 'nope' }).sort).toBe('best');
+	});
+
+	it('moves only a default sort with the text, and offers "best" only while searching', () => {
+		expect(briefSortForText({ text: '', sort: 'newest' }, 'cafe')).toBe('best');
+		expect(briefSortForText({ text: 'cafe', sort: 'best' }, '')).toBe('newest');
+		expect(briefSortForText({ text: '', sort: 'budget' }, 'cafe')).toBe('budget');
+		expect(briefSortMenuFor('')).not.toContain('best');
+		expect(briefSortMenuFor('cafe')[0]).toBe('best');
+	});
 });

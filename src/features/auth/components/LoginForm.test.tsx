@@ -80,6 +80,15 @@ describe('LoginForm', { timeout: 15_000 }, () => {
 		expect(await screen.findByRole('alert')).toHaveTextContent('Your account has been blocked.');
 	});
 
+	it('says to wait after too many failed tries (D-51)', async () => {
+		renderWithProviders(<LoginForm />, {
+			mocks: [failure('Too many failed logins. Try again in a few minutes!', { code: 'TOO_MANY_REQUESTS' })],
+			auth: { status: 'guest' },
+		});
+		await fillAndSubmit();
+		expect(await screen.findByRole('alert')).toHaveTextContent('Too many failed tries. Wait a few minutes, then try again.');
+	});
+
 	it('shows the network message when the server is unreachable', async () => {
 		renderWithProviders(<LoginForm />, {
 			mocks: [{ request: { query: LoginMutation, variables: { input } }, error: new TypeError('Failed to fetch') }],

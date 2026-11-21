@@ -160,3 +160,50 @@ export const AdminRemoveArticleMutation = graphql(`
 		}
 	}
 `);
+
+/**
+ * D-49: offer conversations, metadata only. The API never gives an admin the messages or lastMessagePreview, so it
+ * is not asked for here.
+ */
+export const AdminConversationsQuery = graphql(`
+	query AdminConversations($input: ConversationsAdminInquiry!) {
+		getConversationsByAdmin(input: $input) {
+			list {
+				_id
+				lastMessageAt
+				lockedByAdmin
+				readOnlyReason
+				userData {
+					_id
+					memberNick
+				}
+				creatorData {
+					_id
+					memberNick
+				}
+				briefData {
+					_id
+					briefTitle
+					briefStatus
+				}
+				offerData {
+					_id
+					offerStatus
+				}
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`);
+
+export const AdminLockConversationMutation = graphql(`
+	mutation AdminLockConversation($conversationId: String!, $locked: Boolean!) {
+		lockConversationByAdmin(conversationId: $conversationId, locked: $locked) {
+			_id
+			lockedByAdmin
+			readOnlyReason
+		}
+	}
+`);

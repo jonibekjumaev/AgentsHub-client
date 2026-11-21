@@ -5,11 +5,15 @@ import { useQuery } from '@apollo/client';
 import { Box, Link, Typography } from '@mui/material';
 import {
 	ArticleOutlined as ArticleOutlinedIcon,
+	ChatBubbleOutline as ChatBubbleOutlineIcon,
+	NotificationsNone as NotificationsNoneIcon,
 	AssignmentOutlined as AssignmentOutlinedIcon,
 	BookmarkBorder as BookmarkBorderIcon,
 	FavoriteBorder as FavoriteBorderIcon,
 	GroupsOutlined as GroupsOutlinedIcon,
 	History as HistoryIcon,
+	LocalOfferOutlined as LocalOfferOutlinedIcon,
+	MailOutline as MailOutlineIcon,
 	HowToRegOutlined as HowToRegOutlinedIcon,
 	OpenInNew as OpenInNewIcon,
 	PeopleOutline as PeopleOutlineIcon,
@@ -22,6 +26,7 @@ import { useTranslation } from 'next-i18next';
 import { RequireRole, useAuth } from '@/auth';
 import type { MemberType } from '@/gql/graphql';
 import { useFormat } from '@/shared/lib/format';
+import { visuallyHidden } from '@/shared/ui/visuallyHidden';
 import { radiusPx, shadows } from '@/theme/tokens';
 import { DashboardNavCountsQuery } from './graphql';
 import { Header } from './Header';
@@ -48,6 +53,10 @@ const NAV_ICONS: Record<NavIcon, ReactNode> = {
 	visitors: <VisibilityOutlinedIcon aria-hidden="true" sx={iconSx} />,
 	favorites: <FavoriteBorderIcon aria-hidden="true" sx={iconSx} />,
 	savedBriefs: <BookmarkBorderIcon aria-hidden="true" sx={iconSx} />,
+	offers: <LocalOfferOutlinedIcon aria-hidden="true" sx={iconSx} />,
+	invites: <MailOutlineIcon aria-hidden="true" sx={iconSx} />,
+	messages: <ChatBubbleOutlineIcon aria-hidden="true" sx={iconSx} />,
+	notifications: <NotificationsNoneIcon aria-hidden="true" sx={iconSx} />,
 	visited: <HistoryIcon aria-hidden="true" sx={iconSx} />,
 	settings: <SettingsOutlinedIcon aria-hidden="true" sx={iconSx} />,
 	members: <GroupsOutlinedIcon aria-hidden="true" sx={iconSx} />,
@@ -188,6 +197,7 @@ export const DashboardNav = () => {
 							{group.items.map((item) => {
 								const current = isDashboardItemActive(pathname, tab, item);
 								const count = item.count && counts ? counts[item.count] : undefined;
+								const unread = item.badge ? (data?.[item.badge] ?? 0) : 0;
 								return (
 									<li key={item.href}>
 										<Link
@@ -206,6 +216,34 @@ export const DashboardNav = () => {
 													{' '}
 													<CountPill value={count} current={current} />
 												</>
+											)}
+											{unread > 0 && (
+												<>
+													{' '}
+													<Box component="span" sx={visuallyHidden}>
+														{`(${t('common:dashboardNav.unread', { count: unread })})`}
+													</Box>
+												</>
+											)}
+											{unread > 0 && (
+												<Box
+													component="span"
+													aria-hidden="true"
+													sx={{
+														display: 'grid',
+														placeItems: 'center',
+														minWidth: 20,
+														height: 20,
+														px: 1.5,
+														borderRadius: radiusPx.pill,
+														bgcolor: 'primary.main',
+														color: 'primary.contrastText',
+														fontSize: 12,
+														fontWeight: 700,
+													}}
+												>
+													{unread > 99 ? '99+' : unread}
+												</Box>
 											)}
 										</Link>
 									</li>

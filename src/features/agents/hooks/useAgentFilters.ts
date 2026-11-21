@@ -7,6 +7,7 @@ import {
 	normalizeFilters,
 	parseAgentFilters,
 	parseAgentView,
+	sortForText,
 	toUrlQuery,
 	type AgentFilters,
 	type AgentView,
@@ -43,7 +44,12 @@ export const useAgentFilters = () => {
 	);
 
 	const update = useCallback(
-		(patch: FilterPatch) => push(normalizeFilters({ ...latest.current.filters, ...patch, page: 1 })),
+		(patch: FilterPatch) => {
+			const current = latest.current.filters;
+			// A new search text moves a default sort with it ("Most liked" ⇄ "Best match"); a picked sort stays.
+			const sort = patch.sort ?? (patch.text === undefined ? current.sort : sortForText(current, patch.text));
+			return push(normalizeFilters({ ...current, ...patch, sort, page: 1 }));
+		},
 		[push],
 	);
 

@@ -1,0 +1,45 @@
+{
+	"inbox": {
+		"title": "메시지",
+		"subtitle": "요청의 제안에 관한 대화입니다.",
+		"listLabel": "대화 목록",
+		"you": "나:",
+		"noMessages": "아직 메시지가 없습니다",
+		"unread_one": "읽지 않은 메시지 {{count}}개",
+		"unread_other": "읽지 않은 메시지 {{count}}개",
+		"errorTitle": "대화를 불러오지 못했습니다",
+		"emptyTitle": "아직 대화가 없습니다",
+		"emptyTextCreator": "요청 작성자가 제안에 대해 메시지를 보내면 여기에 표시됩니다.",
+		"emptyTextUser": "내 요청에 받은 제안에서 대화를 시작하세요.",
+		"pick": "읽을 대화를 선택하세요."
+	},
+	"thread": {
+		"label": "{{name}} 님과의 대화",
+		"back": "대화 목록으로",
+		"loadOlder": "이전 메시지 불러오기",
+		"empty": "아직 메시지가 없습니다. 인사를 건네 보세요.",
+		"messagesLabel": "메시지",
+		"placeholder": "메시지를 입력하세요…",
+		"inputLabel": "메시지",
+		"send": "보내기",
+		"sending": "보내는 중…",
+		"failed": "전송되지 않았습니다.",
+		"retry": "다시 시도",
+		"errorTitle": "대화를 불러오지 못했습니다"
+	},
+	"readOnly": {
+		"OFFER_CLOSED": "제안이 종료되어 대화는 읽기 전용입니다.",
+		"MEMBER_UNAVAILABLE": "상대 회원을 더 이상 이용할 수 없어 대화는 읽기 전용입니다.",
+		"LOCKED_BY_ADMIN": "관리자가 이 대화를 잠갔습니다."
+	},
+	"errors": {
+		"rate": "너무 빨리 보내고 있습니다. 잠시 후 다시 시도하세요.",
+		"readOnly": "이 대화는 이제 읽기 전용입니다.",
+		"length": "메시지는 1~3000자여야 합니다.",
+		"notAllowed": "대기 중이거나 수락된 제안에서만 대화를 열 수 있습니다."
+	},
+	"offer": {
+		"message": "메시지",
+		"open": "대화 열기"
+	}
+}

@@ -32,7 +32,11 @@
 		"author": "Author",
 		"deadline": "Deadline",
 		"created": "Created",
-		"article": "Article"
+		"article": "Article",
+		"owner": "Brief owner",
+		"offer": "Offer",
+		"chat": "Chat",
+		"lastMessage": "Last message"
 	},
 	"actions": {
 		"label": "Actions",
@@ -44,7 +48,9 @@
 		"delete": "Delete",
 		"remove": "Remove permanently",
 		"block": "Block",
-		"unblock": "Unblock"
+		"unblock": "Unblock",
+		"lock": "Lock",
+		"unlock": "Unlock"
 	},
 	"done": {
 		"pause": "“{{title}}” is paused.",
@@ -54,7 +60,9 @@
 		"delete": "“{{title}}” is deleted.",
 		"remove": "“{{title}}” is removed for good.",
 		"block": "{{title}} is blocked.",
-		"unblock": "{{title}} is unblocked."
+		"unblock": "{{title}} is unblocked.",
+		"lock": "The conversation on “{{title}}” is locked.",
+		"unlock": "The conversation on “{{title}}” is unlocked."
 	},
 	"confirm": {
 		"delete": {
@@ -68,6 +76,10 @@
 		"block": {
 			"title": "Block {{title}}?",
 			"text": "They are signed out on their next request and can't sign in until unblocked."
+		},
+		"lock": {
+			"title": "Lock the conversation on “{{title}}”?",
+			"text": "Both members can still read it but can't send messages until you unlock it."
 		}
 	},
 	"members": {
@@ -85,5 +97,21 @@
 	"articles": {
 		"title": "Articles",
 		"subtitle": "Community articles. Delete first, then remove permanently."
+	},
+	"conversationLock": {
+		"LOCKED": "Locked",
+		"UNLOCKED": "Not locked"
+	},
+	"chatState": {
+		"WRITABLE": "Open",
+		"OFFER_CLOSED": "Read-only: offer closed",
+		"MEMBER_UNAVAILABLE": "Read-only: member unavailable",
+		"LOCKED_BY_ADMIN": "Locked by an admin"
+	},
+	"conversations": {
+		"title": "Conversations",
+		"subtitle": "Offer conversations. You see who talks and when, never the messages. Lock a conversation to stop new messages.",
+		"deletedBrief": "Deleted brief",
+		"noMessages": "No messages yet"
 	}
 }

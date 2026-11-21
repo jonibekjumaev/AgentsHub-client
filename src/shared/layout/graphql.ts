@@ -14,5 +14,7 @@ export const DashboardNavCountsQuery = graphql(`
 			memberFollowers
 			memberFollowings
 		}
+		# D-49: the Messages badge
+		chatUnread: getChatUnreadCount
 	}
 `);

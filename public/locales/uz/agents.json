@@ -1,9 +1,10 @@
 {
 	"list": {
-		"searchLabel": "Agentlarni nomi boʻyicha qidirish",
+		"searchLabel": "Agentlarni qidirish",
 		"searchPlaceholder": "Agentlarni qidirish",
 		"sortLabel": "Saralash",
 		"sort": {
+			"best": "Eng mosi",
 			"newest": "Eng yangilari",
 			"rank": "Reyting boʻyicha",
 			"likes": "Eng koʻp yoqtirilgan",

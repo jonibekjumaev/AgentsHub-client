@@ -15,6 +15,7 @@ export const BriefCardFragment = graphql(`
 		briefDeadline
 		briefViews
 		briefComments
+		briefOffers
 		createdAt
 		closedAt
 		meSaved
@@ -55,6 +56,7 @@ export const BriefDetailQuery = graphql(`
 			briefDeadline
 			briefViews
 			briefComments
+			briefOffers
 			createdAt
 			updatedAt
 			closedAt
@@ -71,8 +73,8 @@ export const BriefDetailQuery = graphql(`
 
 /**
  * Signed-in ACTIVE members only, in the browser after auth. The token makes the API return the
- * author's contacts (D-07/D-23), this member's meSaved (D-47) and record their view once (OPEN briefs,
- * never the owner's, §3.6).
+ * author's contacts (D-07/D-23), this member's meSaved (D-47), a creator's own offer and invite (D-48), and record
+ * their view once (OPEN briefs, never the owner's, §3.6).
  */
 export const BriefViewerQuery = graphql(`
 	query BriefViewer($briefId: String!) {
@@ -80,6 +82,10 @@ export const BriefViewerQuery = graphql(`
 			_id
 			briefViews
 			meSaved
+			meInvited
+			meOffer {
+				...OfferFields
+			}
 			memberData {
 				_id
 				memberEmail

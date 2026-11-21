@@ -27,7 +27,7 @@ export const adminVariables = <Search extends object>(state: AdminListState, sta
  * Allowed transitions (§3.5, §3.7, §3.12, D-28, D-29, D-30). "remove" is the second, permanent step and
  * exists only for items already in DELETE.
  */
-export type AdminAction = 'pause' | 'resume' | 'close' | 'reopen' | 'delete' | 'remove' | 'block' | 'unblock';
+export type AdminAction = 'pause' | 'resume' | 'close' | 'reopen' | 'delete' | 'remove' | 'block' | 'unblock' | 'lock' | 'unlock';
 
 export const productAdminActions = (status: string): AdminAction[] =>
 	status === 'ACTIVE' ? ['pause', 'delete'] : status === 'PAUSED' ? ['resume', 'delete'] : status === 'DELETE' ? ['remove'] : [];
@@ -45,5 +45,22 @@ export const memberAdminActions = (status: string, type: string): AdminAction[] 
 	return [];
 };
 
-/** Delete and remove can't be undone in the UI; blocking signs the member out on their next request (B17). */
-export const adminNeedsConfirm = (action: AdminAction): boolean => action === 'delete' || action === 'remove' || action === 'block';
+/** D-49: a conversation is locked or not; nothing else is changed from here. */
+export const conversationAdminActions = (lockedByAdmin: boolean): AdminAction[] => (lockedByAdmin ? ['unlock'] : ['lock']);
+
+/** The lock filter of the conversations table, as ConversationsAdminInquiry wants it. */
+export const CONVERSATION_LOCK_STATES = ['LOCKED', 'UNLOCKED'] as const;
+export const conversationAdminVariables = (state: AdminListState) => ({
+	input: {
+		page: state.page,
+		limit: ADMIN_PAGE_SIZE,
+		...(state.status !== 'all' && { lockedByAdmin: state.status === 'LOCKED' }),
+	},
+});
+
+/**
+ * Delete and remove can't be undone in the UI; blocking signs the member out on their next request (B17); locking stops
+ * two members mid-conversation.
+ */
+export const adminNeedsConfirm = (action: AdminAction): boolean =>
+	action === 'delete' || action === 'remove' || action === 'block' || action === 'lock';

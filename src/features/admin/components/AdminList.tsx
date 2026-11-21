@@ -172,8 +172,8 @@ export const AdminList = ({
 							{rows.map((row) => (
 								<TableRow key={row.id}>
 									{row.cells.map((cell, index) => (
-										// Only the first column (nick, title) may break anywhere. Elsewhere words stay whole ("Creator", "Blocked"):
-										// Chrome lets even break-word shrink a table column to one letter, so those cells wrap at spaces only.
+										// Only the first column (nick, title) may break anywhere: `anywhere` lets the table squeeze a column to one
+										// letter ("Creato / r"). Elsewhere cells wrap at spaces only; keep-all also keeps Korean words whole.
 										<TableCell key={index} sx={index === 0 ? { overflowWrap: 'anywhere' } : { overflowWrap: 'normal', wordBreak: 'keep-all' }}>
 											{cell}
 										</TableCell>
@@ -185,7 +185,7 @@ export const AdminList = ({
 													key={action}
 													size="small"
 													variant="outlined"
-													color={action === 'delete' || action === 'remove' || action === 'block' ? 'error' : 'primary'}
+													color={action === 'delete' || action === 'remove' || action === 'block' || action === 'lock' ? 'error' : 'primary'}
 													disabled={busy === row.id}
 													onClick={() => onAction(row, action)}
 													aria-label={t('admin:actions.aria', { action: t(`admin:actions.${action}`), title: row.title })}

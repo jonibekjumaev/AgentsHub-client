@@ -17,8 +17,11 @@ import {
 	type AgentView,
 } from '../../lib/listQuery';
 
-/** Order of the sort menu (design): the default first. */
-export const SORT_MENU: AgentSort[] = ['likes', 'newest', 'views', 'rank', 'price-asc', 'price-desc'];
+/** Order of the sort menu (design): the defaults first. "Best match" is only offered while searching (D-52). */
+export const SORT_MENU: AgentSort[] = ['best', 'likes', 'newest', 'views', 'rank', 'price-asc', 'price-desc'];
+
+/** The sort menu for a search text. */
+export const sortMenuFor = (text: string): AgentSort[] => (text ? SORT_MENU : SORT_MENU.filter((sort) => sort !== 'best'));
 
 /** null = counts not loaded yet (or failed): every option stays enabled, no number shown. */
 export type FacetCounts = {
@@ -149,7 +152,7 @@ export const FilterToolbar = ({ filters, onChange, counts, view, onView }: Filte
 						<SortSelect
 							label={t('agents:list.sortLabel')}
 							value={filters.sort}
-							options={SORT_MENU.map((sort) => ({ value: sort, label: t(`agents:list.sort.${sort}`) }))}
+							options={sortMenuFor(filters.text).map((sort) => ({ value: sort, label: t(`agents:list.sort.${sort}`) }))}
 							onChange={(sort) => onChange({ sort })}
 						/>
 						<Box

@@ -69,11 +69,17 @@
 		"myAgents": "Mening agentlarim",
 		"myBriefs": "Mening brieflarim",
 		"articles": "Maqolalar",
+		"conversations": "Suhbatlar",
 		"favorites": "Sevimlilar",
 		"savedBriefs": "Saqlangan brieflar",
+		"myOffers": "Mening takliflarim",
+		"invites": "Chaqiruvlar",
+		"messages": "Xabarlar",
+		"receivedOffers": "Takliflar",
 		"visited": "Yaqinda koʻrilganlar",
 		"followers": "Obunachilar",
 		"following": "Obunalar",
+		"notifications": "Bildirishnomalar",
 		"settings": "Profil sozlamalari",
 		"members": "Aʼzolar",
 		"agents": "Agentlar",
@@ -84,7 +90,9 @@
 			"account": "Hisob"
 		},
 		"visitors": "Profil mehmonlari",
-		"publicProfile": "Ommaviy profilni koʻrish"
+		"publicProfile": "Ommaviy profilni koʻrish",
+		"unread_one": "{{count}} ta oʻqilmagan",
+		"unread_other": "{{count}} ta oʻqilmagan"
 	},
 	"errorPages": {
 		"home": "Bosh sahifaga qaytish",
@@ -161,6 +169,36 @@
 			"USER": "Foydalanuvchi",
 			"CREATOR": "Kreator",
 			"ADMIN": "Admin"
+		}
+	},
+	"notifications": {
+		"title": "Bildirishnomalar",
+		"subtitle": "Takliflar, chaqiruvlar, izohlar va yangi obunachilar.",
+		"bell": "Bildirishnomalar",
+		"bellUnread_one": "Bildirishnomalar, {{count}} ta oʻqilmagan",
+		"bellUnread_other": "Bildirishnomalar, {{count}} ta oʻqilmagan",
+		"markAll": "Hammasini oʻqilgan qilish",
+		"seeAll": "Barcha bildirishnomalar",
+		"empty": "Hali bildirishnoma yoʻq",
+		"emptyUnread": "Oʻqilmagan bildirishnoma yoʻq",
+		"emptyText": "Takliflar, chaqiruvlar, izohlar va yangi obunachilar shu yerda chiqadi.",
+		"error": "Bildirishnomalarni yuklab boʻlmadi",
+		"filter": "Koʻrsatish",
+		"all": "Hammasi",
+		"unread_one": "Oʻqilmagan ({{count}})",
+		"unread_other": "Oʻqilmagan ({{count}})",
+		"unreadMark": "(oʻqilmagan)",
+		"type": {
+			"OFFER_RECEIVED": "«{{title}}» briefiga taklif yubordi",
+			"OFFER_WITHDRAWN": "«{{title}}» briefidagi taklifini qaytarib oldi",
+			"OFFER_ACCEPTED": "«{{title}}» briefidagi taklifingizni qabul qildi",
+			"OFFER_DECLINED": "«{{title}}» briefidagi taklifingizni rad etdi",
+			"INVITE": "sizni «{{title}}» briefiga taklif yuborishga chaqirdi",
+			"COMMENT": "«{{title}}»ga izoh qoldirdi",
+			"COMMENT_PROFILE": "profilingizga izoh qoldirdi",
+			"FOLLOW": "sizga obuna boʻldi",
+			"LIKE": "«{{title}}»ni yoqtirdi",
+			"unknown": "sizga bildirishnoma yubordi"
 		}
 	}
 }

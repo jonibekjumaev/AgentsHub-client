@@ -2,15 +2,11 @@ import { type ReactNode, useState } from 'react';
 import NextLink from 'next/link';
 import { useQuery } from '@apollo/client';
 import { Box, Link, Skeleton, Stack, Typography } from '@mui/material';
-import {
-	ArrowForward as ArrowForwardIcon,
-	ChatBubbleOutline as ChatBubbleOutlineIcon,
-	Schedule as ScheduleIcon,
-} from '@mui/icons-material';
+import { ChatBubbleOutline as ChatBubbleOutlineIcon, Schedule as ScheduleIcon } from '@mui/icons-material';
 import { useTranslation } from 'next-i18next';
 import { useAuth } from '@/auth';
-import { MY_AGENTS_PATH } from '@/features/agents';
 import { CommentsSection, briefCommentTarget } from '@/features/comments';
+import { BriefOffersSection, CreatorOfferCard } from '@/features/offers';
 import { BriefStatus } from '@/gql/enums';
 import type { BriefDetailQuery as BriefDetailData } from '@/gql/graphql';
 import { useFormat } from '@/shared/lib/format';
@@ -39,7 +35,7 @@ const memberHref = (memberId: string) => `/members/${memberId}`;
  * and category pills, the title, and when it was posted, how often viewed, when closed.
  */
 const DetailBand = ({ brief, past }: { brief: Brief; past: boolean }) => {
-	const { t } = useTranslation(['briefs', 'common']);
+	const { t } = useTranslation(['briefs', 'common', 'offers']);
 	const format = useFormat();
 	const closed = brief.briefStatus === BriefStatus.Closed;
 
@@ -71,7 +67,8 @@ const DetailBand = ({ brief, past }: { brief: Brief; past: boolean }) => {
 					<time dateTime={brief.createdAt} suppressHydrationWarning>
 						{t('briefs:detail.posted', { date: format.date(brief.createdAt) })}
 					</time>{' '}
-					· {t('briefs:card.views', { count: brief.briefViews, formatted: format.compact(brief.briefViews) })}
+					· {t('briefs:card.views', { count: brief.briefViews, formatted: format.compact(brief.briefViews) })} ·{' '}
+					{t('offers:count', { count: brief.briefOffers })}
 					{closed && brief.closedAt && (
 						<>
 							{' '}
@@ -217,30 +214,30 @@ const DeletedAuthorBox = () => {
 	);
 };
 
-/** For creators: the brief is a lead — point them to their listings. */
-const CreatorHint = () => {
-	const { t } = useTranslation('briefs');
-	const { status, me } = useAuth();
-	if (status !== 'member' || me?.memberType !== 'CREATOR') return null;
-
+/**
+ * D-48: a creator's offer card, from the signed-in viewer query (meOffer, meInvited). It renders nothing for anyone
+ * but an ACTIVE creator.
+ */
+const CreatorOffer = ({ brief }: { brief: Brief }) => {
+	const viewer = useBriefViewer(brief._id);
+	const data = viewer.data?.getBrief;
 	return (
-		<Box sx={{ ...cardSx, gap: 2.5, bgcolor: 'accentSoft', borderColor: 'accentBorder' }}>
-			<Typography component="h2" sx={{ fontWeight: 800, color: 'ink' }}>
-				{t('briefs:detail.creatorHint.title')}
-			</Typography>
-			<Typography variant="body2" sx={{ color: 'bodySoft' }}>
-				{t('briefs:detail.creatorHint.text')}
-			</Typography>
-			<Link
-				component={NextLink}
-				href={MY_AGENTS_PATH}
-				sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, fontWeight: 700, fontSize: 14 }}
-			>
-				{t('briefs:detail.creatorHint.action')}
-				<ArrowForwardIcon aria-hidden="true" sx={{ fontSize: 16 }} />
-			</Link>
-		</Box>
+		<CreatorOfferCard
+			briefId={brief._id}
+			briefTitle={brief.briefTitle}
+			briefStatus={brief.briefStatus}
+			meOffer={data?.meOffer}
+			meInvited={data?.meInvited}
+			ready={viewer.viewer === 'member'}
+		/>
 	);
+};
+
+/** D-48: the owner sees the offers on their brief; nobody else does. */
+const OwnerOffers = ({ brief }: { brief: Brief }) => {
+	const { status, me } = useAuth();
+	const isOwner = status === 'member' && Boolean(me && brief.memberData && me._id === brief.memberData._id);
+	return isOwner ? <BriefOffersSection briefId={brief._id} /> : null;
 };
 
 const DetailSkeleton = () => {
@@ -261,8 +258,8 @@ const DetailSkeleton = () => {
 
 /**
  * /briefs/[id], in the language of the /briefs feed (agentshub-briefs design): the night band with the pills and
- * the title, the brief and its facts, and an aside with the budget + Save (D-47), the author + contacts and the
- * creator hint. Public data comes from the SSR cache; contacts, meSaved and the view load
+ * the title, the brief and its facts, and an aside with the budget + Save (D-47), the author + contacts and, for a
+ * creator, their offer (D-48). The owner sees the offers on the brief above the questions. Public data comes from the SSR cache; contacts, meSaved and the view load
  * after auth; comments load in the browser. A CLOSED brief keeps its page and comments, without the
  * comment box (D-30, §3.8).
  */
@@ -310,8 +307,9 @@ export const BriefDetail = ({ briefId }: { briefId: string }) => {
 					>
 						<BudgetCard brief={brief} past={past} />
 						{author ? <PostedBy brief={brief} author={author} /> : <DeletedAuthorBox />}
-						<CreatorHint />
+						<CreatorOffer brief={brief} />
 					</Box>
+					<OwnerOffers brief={brief} />
 					<CommentsSection
 						target={briefCommentTarget(brief._id)}
 						authorId={author?._id}

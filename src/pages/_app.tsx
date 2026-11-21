@@ -6,6 +6,7 @@ import { AppCacheProvider } from '@mui/material-nextjs/v14-pagesRouter';
 import { appWithTranslation } from 'next-i18next';
 import { useApollo } from '@/apollo/client';
 import { AuthProvider } from '@/auth/AuthProvider'; // direct: the barrel would pull RequireRole + StatusPage into _app
+import { ChatEventsProvider } from '@/features/chat/ChatEventsProvider'; // direct: the barrel would pull the chat UI into _app
 import type { GetLayout, NextPageWithLayout } from '@/shared/layout/types';
 import { ToastProvider } from '@/shared/ui/toast'; // direct: the barrel would pull the whole UI kit into _app
 import { theme } from '@/theme/theme';
@@ -39,6 +40,7 @@ const App = (props: AppPropsWithLayout) => {
 		<AppCacheProvider {...props}>
 			<ApolloProvider client={apolloClient}>
 				<AuthProvider>
+					<ChatEventsProvider>
 					<ThemeProvider theme={theme}>
 						<CssBaseline />
 						{fontVariables}
@@ -46,6 +48,7 @@ const App = (props: AppPropsWithLayout) => {
 							{getLayout(<Component {...pageProps} />)}
 						</ToastProvider>
 					</ThemeProvider>
+					</ChatEventsProvider>
 				</AuthProvider>
 			</ApolloProvider>
 		</AppCacheProvider>

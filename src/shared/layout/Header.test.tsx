@@ -139,4 +139,23 @@ describe('Header mobile drawer', () => {
 		await user.click(within(drawer).getByRole('button', { name: 'Log out' }));
 		expect(logout).toHaveBeenCalledTimes(1);
 	});
+
+	describe('the notification bell (D-50)', () => {
+		const bells = () => screen.queryAllByRole('button', { name: /^Notifications/, hidden: true });
+
+		it('is shown to a USER or CREATOR (in the desktop bar and next to the mobile menu)', () => {
+			renderWithProviders(<Header />, { auth: { status: 'member', me: creator } });
+			expect(bells()).toHaveLength(2);
+		});
+
+		it('is not shown to an admin or a guest', () => {
+			const { unmount } = renderWithProviders(<Header />, {
+				auth: { status: 'member', me: { ...creator, memberType: 'ADMIN' } },
+			});
+			expect(bells()).toHaveLength(0);
+			unmount();
+			renderWithProviders(<Header />, { auth: { status: 'guest' } });
+			expect(bells()).toHaveLength(0);
+		});
+	});
 });

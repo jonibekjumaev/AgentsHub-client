@@ -69,11 +69,17 @@
 		"myAgents": "My agents",
 		"myBriefs": "My briefs",
 		"articles": "Articles",
+		"conversations": "Conversations",
 		"favorites": "Favorites",
 		"savedBriefs": "Saved briefs",
+		"myOffers": "My offers",
+		"invites": "Invites",
+		"messages": "Messages",
+		"receivedOffers": "Offers",
 		"visited": "Recently visited",
 		"followers": "Followers",
 		"following": "Following",
+		"notifications": "Notifications",
 		"settings": "Profile settings",
 		"members": "Members",
 		"agents": "Agents",
@@ -84,7 +90,9 @@
 			"account": "Account"
 		},
 		"visitors": "Profile visitors",
-		"publicProfile": "View public profile"
+		"publicProfile": "View public profile",
+		"unread_one": "{{count}} unread",
+		"unread_other": "{{count}} unread"
 	},
 	"errorPages": {
 		"home": "Back to home",
@@ -161,6 +169,36 @@
 			"USER": "User",
 			"CREATOR": "Creator",
 			"ADMIN": "Admin"
+		}
+	},
+	"notifications": {
+		"title": "Notifications",
+		"subtitle": "Offers, invites, comments and new followers.",
+		"bell": "Notifications",
+		"bellUnread_one": "Notifications, {{count}} unread",
+		"bellUnread_other": "Notifications, {{count}} unread",
+		"markAll": "Mark all as read",
+		"seeAll": "See all notifications",
+		"empty": "No notifications yet",
+		"emptyUnread": "No unread notifications",
+		"emptyText": "You'll see offers, invites, comments and new followers here.",
+		"error": "Couldn't load your notifications",
+		"filter": "Show",
+		"all": "All",
+		"unread_one": "Unread ({{count}})",
+		"unread_other": "Unread ({{count}})",
+		"unreadMark": "(unread)",
+		"type": {
+			"OFFER_RECEIVED": "sent an offer on “{{title}}”",
+			"OFFER_WITHDRAWN": "withdrew their offer on “{{title}}”",
+			"OFFER_ACCEPTED": "accepted your offer on “{{title}}”",
+			"OFFER_DECLINED": "declined your offer on “{{title}}”",
+			"INVITE": "invited you to send an offer on “{{title}}”",
+			"COMMENT": "commented on “{{title}}”",
+			"COMMENT_PROFILE": "commented on your profile",
+			"FOLLOW": "started following you",
+			"LIKE": "liked “{{title}}”",
+			"unknown": "sent you a notification"
 		}
 	}
 }
