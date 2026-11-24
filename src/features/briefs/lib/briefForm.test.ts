@@ -6,7 +6,9 @@ import {
 	deadlineToIso,
 	isFutureDeadline,
 	makeBriefFormSchema,
+	prefillContent,
 	prefillTitle,
+	BRIEF_CONTENT_MAX,
 	BRIEF_TITLE_MAX,
 	toBriefInput,
 	toBriefUpdate,
@@ -116,5 +118,14 @@ describe('prefillTitle (?title= from an /agents search)', () => {
 		expect(prefillTitle(undefined)).toBe('');
 		expect(prefillTitle([])).toBe('');
 		expect(prefillTitle('x'.repeat(BRIEF_TITLE_MAX + 20))).toHaveLength(BRIEF_TITLE_MAX);
+	});
+});
+
+describe('prefillContent (?content= from the AI assistant, D-54)', () => {
+	it('takes the first value, trimmed and cut to the content limit', () => {
+		expect(prefillContent('  We need a booking bot.  ')).toBe('We need a booking bot.');
+		expect(prefillContent(['a', 'b'])).toBe('a');
+		expect(prefillContent(undefined)).toBe('');
+		expect(prefillContent('x'.repeat(BRIEF_CONTENT_MAX + 5))).toHaveLength(BRIEF_CONTENT_MAX);
 	});
 });

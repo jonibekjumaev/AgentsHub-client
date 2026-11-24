@@ -200,5 +200,36 @@
 			"LIKE": "liked “{{title}}”",
 			"unknown": "sent you a notification"
 		}
+	},
+	"assistant": {
+		"launcherTitle": "Ask anything",
+		"launcherSubtitle": "Find the right AI agent",
+		"open": "Open the AI assistant",
+		"title": "AI assistant",
+		"subtitle": "Finds AgentsHub agents for your business problem",
+		"close": "Close the assistant",
+		"reset": "New conversation",
+		"intro": "Describe your business problem, and I'll find AI agents on AgentsHub that fit.",
+		"examplesLabel": "Try asking",
+		"example1": "I run a cafe and can't keep up with Instagram orders",
+		"example2": "An agent that books appointments for my clinic",
+		"example3": "How do offers work on AgentsHub?",
+		"placeholder": "Ask anything about AI agents",
+		"inputLabel": "Your question for the AI assistant",
+		"send": "Send",
+		"remaining_one": "{{count}} question left today",
+		"remaining_other": "{{count}} questions left today",
+		"thinking": "Finding agents…",
+		"picksLabel": "Recommended agents",
+		"byCreator": "by @{{nick}}",
+		"searchOnly": "Here are the closest matches.",
+		"noPicks": "No agents matched. Try describing the problem in other words.",
+		"seeAll": "See all results",
+		"briefIntro": "No agent fits yet. Post it as a brief, and creators will send you offers.",
+		"postBrief": "Post this as a brief",
+		"limitGuest": "You've used today's free questions. Log in to continue.",
+		"limitMember": "You've used today's questions. Come back tomorrow.",
+		"login": "Log in",
+		"retry": "Try again"
 	}
 }

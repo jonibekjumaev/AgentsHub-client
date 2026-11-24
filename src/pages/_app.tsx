@@ -1,4 +1,5 @@
 import type { AppProps } from 'next/app';
+import dynamic from 'next/dynamic';
 import { ApolloProvider } from '@apollo/client';
 import { CssBaseline, GlobalStyles } from '@mui/material';
 import { ThemeProvider } from '@mui/material/styles';
@@ -27,6 +28,12 @@ const fontVariables = (
 	/>
 );
 
+// D-54: the AI assistant widget, on every public page; client-only and loaded after the page, so no page pays for it
+// up front and the server render stays the same.
+const AssistantWidget = dynamic(() => import('@/features/assistant').then((module) => module.AssistantWidget), {
+	ssr: false,
+});
+
 type AppPropsWithLayout = AppProps & { Component: NextPageWithLayout };
 
 const withoutLayout: GetLayout = (page) => page;
@@ -46,6 +53,7 @@ const App = (props: AppPropsWithLayout) => {
 						{fontVariables}
 						<ToastProvider>
 							{getLayout(<Component {...pageProps} />)}
+							<AssistantWidget />
 						</ToastProvider>
 					</ThemeProvider>
 					</ChatEventsProvider>

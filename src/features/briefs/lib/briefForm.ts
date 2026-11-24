@@ -173,3 +173,7 @@ export const fromBrief = (brief: OwnerBriefQuery['getBrief']): BriefFormValues =
 /** A `?title=` value for the new-brief form: the first value, trimmed, cut to the title limit. */
 export const prefillTitle = (value: string | string[] | undefined): string =>
 	(Array.isArray(value) ? value[0] ?? '' : value ?? '').trim().slice(0, BRIEF_TITLE_MAX);
+
+/** `?content=`: the AI assistant's brief draft (D-54), trimmed and cut to the content limit. */
+export const prefillContent = (value: string | string[] | undefined): string =>
+	(Array.isArray(value) ? value[0] ?? '' : value ?? '').trim().slice(0, BRIEF_CONTENT_MAX);

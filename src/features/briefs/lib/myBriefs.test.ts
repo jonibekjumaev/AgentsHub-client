@@ -35,6 +35,13 @@ describe('brief actions (D-30)', () => {
 });
 
 describe('newBriefHref', () => {
+	it('carries the assistant draft as the content too (D-54)', () => {
+		expect(newBriefHref(' Clinic bot ', ' We need bookings. ')).toBe(
+			'/dashboard/briefs/new?title=Clinic+bot&content=We+need+bookings.',
+		);
+		expect(newBriefHref('', 'Only content')).toBe('/dashboard/briefs/new?content=Only+content');
+	});
+
 	it('carries a search text as the brief title', () => {
 		expect(newBriefHref('')).toBe('/dashboard/briefs/new');
 		expect(newBriefHref('   ')).toBe('/dashboard/briefs/new');

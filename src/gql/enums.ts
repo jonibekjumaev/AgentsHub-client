@@ -10,6 +10,20 @@ export const AgentCategory = {
 } as const;
 
 export type AgentCategory = typeof AgentCategory[keyof typeof AgentCategory];
+export const AssistantLocale = {
+  En: 'EN',
+  Ko: 'KO',
+  Uz: 'UZ'
+} as const;
+
+export type AssistantLocale = typeof AssistantLocale[keyof typeof AssistantLocale];
+export const AssistantStatus = {
+  Answered: 'ANSWERED',
+  LimitReached: 'LIMIT_REACHED',
+  SearchOnly: 'SEARCH_ONLY'
+} as const;
+
+export type AssistantStatus = typeof AssistantStatus[keyof typeof AssistantStatus];
 export const BoardArticleCategory = {
   Free: 'FREE',
   Humor: 'HUMOR',
@@ -125,6 +139,13 @@ export const OfferStatus = {
 } as const;
 
 export type OfferStatus = typeof OfferStatus[keyof typeof OfferStatus];
+export const ProductFlagStatus = {
+  Cleared: 'CLEARED',
+  Flagged: 'FLAGGED',
+  None: 'NONE'
+} as const;
+
+export type ProductFlagStatus = typeof ProductFlagStatus[keyof typeof ProductFlagStatus];
 export const ProductPricing = {
   Custom: 'CUSTOM',
   Free: 'FREE',
