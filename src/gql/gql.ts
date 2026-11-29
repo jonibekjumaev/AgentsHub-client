@@ -51,6 +51,9 @@ type Documents = {
     "\n\tquery TopCreatorAgents($input: CreatorProductsInquiry!) {\n\t\tgetCreatorProducts(input: $input) {\n\t\t\tlist {\n\t\t\t\t_id\n\t\t\t\tproductTitle\n\t\t\t\tproductStatus\n\t\t\t\tproductViews\n\t\t\t}\n\t\t}\n\t}\n": typeof types.TopCreatorAgentsDocument,
     "\n\tquery FavoriteAgents($input: OrdinaryInquiry!) {\n\t\tgetFavorities(input: $input) {\n\t\t\tlist {\n\t\t\t\t...AgentCard\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n": typeof types.FavoriteAgentsDocument,
     "\n\tquery VisitedAgents($input: OrdinaryInquiry!) {\n\t\tgetVisited(input: $input) {\n\t\t\tlist {\n\t\t\t\t...AgentCard\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n": typeof types.VisitedAgentsDocument,
+    "\n\tquery AiWritingEnabled {\n\t\taiWritingEnabled\n\t}\n": typeof types.AiWritingEnabledDocument,
+    "\n\tmutation DraftBriefWithAi($input: AiBriefDraftInput!) {\n\t\tdraftBriefWithAi(input: $input) {\n\t\t\tstatus\n\t\t\tremainingToday\n\t\t\tdraft {\n\t\t\t\tbriefTitle\n\t\t\t\tbriefCategory\n\t\t\t\tbriefContent\n\t\t\t}\n\t\t}\n\t}\n": typeof types.DraftBriefWithAiDocument,
+    "\n\tmutation DraftAgentWithAi($input: AiAgentDraftInput!) {\n\t\tdraftAgentWithAi(input: $input) {\n\t\t\tstatus\n\t\t\tremainingToday\n\t\t\tdraft {\n\t\t\t\tproductTitle\n\t\t\t\tproductCategory\n\t\t\t\tproductDesc\n\t\t\t\tproductTags\n\t\t\t}\n\t\t}\n\t}\n": typeof types.DraftAgentWithAiDocument,
     "\n\tfragment AssistantAnswerFields on AssistantAnswer {\n\t\tstatus\n\t\tanswer\n\t\toutOfScope\n\t\tloginRequired\n\t\tremainingToday\n\t\tbrief {\n\t\t\ttitle\n\t\t\tcontent\n\t\t}\n\t\tpicks {\n\t\t\treason\n\t\t\tproduct {\n\t\t\t\t_id\n\t\t\t\tproductTitle\n\t\t\t\tproductPricing\n\t\t\t\tproductPrice\n\t\t\t\tproductImages\n\t\t\t\tmemberData {\n\t\t\t\t\t_id\n\t\t\t\t\tmemberNick\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n": typeof types.AssistantAnswerFieldsFragmentDoc,
     "\n\tmutation AskAssistant($input: AssistantInput!) {\n\t\taskAssistant(input: $input) {\n\t\t\t...AssistantAnswerFields\n\t\t}\n\t}\n": typeof types.AskAssistantDocument,
     "\n\tquery AssistantVoiceEnabled {\n\t\tassistantVoiceEnabled\n\t}\n": typeof types.AssistantVoiceEnabledDocument,
@@ -173,6 +176,9 @@ const documents: Documents = {
     "\n\tquery TopCreatorAgents($input: CreatorProductsInquiry!) {\n\t\tgetCreatorProducts(input: $input) {\n\t\t\tlist {\n\t\t\t\t_id\n\t\t\t\tproductTitle\n\t\t\t\tproductStatus\n\t\t\t\tproductViews\n\t\t\t}\n\t\t}\n\t}\n": types.TopCreatorAgentsDocument,
     "\n\tquery FavoriteAgents($input: OrdinaryInquiry!) {\n\t\tgetFavorities(input: $input) {\n\t\t\tlist {\n\t\t\t\t...AgentCard\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n": types.FavoriteAgentsDocument,
     "\n\tquery VisitedAgents($input: OrdinaryInquiry!) {\n\t\tgetVisited(input: $input) {\n\t\t\tlist {\n\t\t\t\t...AgentCard\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n": types.VisitedAgentsDocument,
+    "\n\tquery AiWritingEnabled {\n\t\taiWritingEnabled\n\t}\n": types.AiWritingEnabledDocument,
+    "\n\tmutation DraftBriefWithAi($input: AiBriefDraftInput!) {\n\t\tdraftBriefWithAi(input: $input) {\n\t\t\tstatus\n\t\t\tremainingToday\n\t\t\tdraft {\n\t\t\t\tbriefTitle\n\t\t\t\tbriefCategory\n\t\t\t\tbriefContent\n\t\t\t}\n\t\t}\n\t}\n": types.DraftBriefWithAiDocument,
+    "\n\tmutation DraftAgentWithAi($input: AiAgentDraftInput!) {\n\t\tdraftAgentWithAi(input: $input) {\n\t\t\tstatus\n\t\t\tremainingToday\n\t\t\tdraft {\n\t\t\t\tproductTitle\n\t\t\t\tproductCategory\n\t\t\t\tproductDesc\n\t\t\t\tproductTags\n\t\t\t}\n\t\t}\n\t}\n": types.DraftAgentWithAiDocument,
     "\n\tfragment AssistantAnswerFields on AssistantAnswer {\n\t\tstatus\n\t\tanswer\n\t\toutOfScope\n\t\tloginRequired\n\t\tremainingToday\n\t\tbrief {\n\t\t\ttitle\n\t\t\tcontent\n\t\t}\n\t\tpicks {\n\t\t\treason\n\t\t\tproduct {\n\t\t\t\t_id\n\t\t\t\tproductTitle\n\t\t\t\tproductPricing\n\t\t\t\tproductPrice\n\t\t\t\tproductImages\n\t\t\t\tmemberData {\n\t\t\t\t\t_id\n\t\t\t\t\tmemberNick\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n": types.AssistantAnswerFieldsFragmentDoc,
     "\n\tmutation AskAssistant($input: AssistantInput!) {\n\t\taskAssistant(input: $input) {\n\t\t\t...AssistantAnswerFields\n\t\t}\n\t}\n": types.AskAssistantDocument,
     "\n\tquery AssistantVoiceEnabled {\n\t\tassistantVoiceEnabled\n\t}\n": types.AssistantVoiceEnabledDocument,
@@ -420,6 +426,18 @@ export function graphql(source: "\n\tquery FavoriteAgents($input: OrdinaryInquir
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n\tquery VisitedAgents($input: OrdinaryInquiry!) {\n\t\tgetVisited(input: $input) {\n\t\t\tlist {\n\t\t\t\t...AgentCard\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n"): (typeof documents)["\n\tquery VisitedAgents($input: OrdinaryInquiry!) {\n\t\tgetVisited(input: $input) {\n\t\t\tlist {\n\t\t\t\t...AgentCard\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n\tquery AiWritingEnabled {\n\t\taiWritingEnabled\n\t}\n"): (typeof documents)["\n\tquery AiWritingEnabled {\n\t\taiWritingEnabled\n\t}\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n\tmutation DraftBriefWithAi($input: AiBriefDraftInput!) {\n\t\tdraftBriefWithAi(input: $input) {\n\t\t\tstatus\n\t\t\tremainingToday\n\t\t\tdraft {\n\t\t\t\tbriefTitle\n\t\t\t\tbriefCategory\n\t\t\t\tbriefContent\n\t\t\t}\n\t\t}\n\t}\n"): (typeof documents)["\n\tmutation DraftBriefWithAi($input: AiBriefDraftInput!) {\n\t\tdraftBriefWithAi(input: $input) {\n\t\t\tstatus\n\t\t\tremainingToday\n\t\t\tdraft {\n\t\t\t\tbriefTitle\n\t\t\t\tbriefCategory\n\t\t\t\tbriefContent\n\t\t\t}\n\t\t}\n\t}\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n\tmutation DraftAgentWithAi($input: AiAgentDraftInput!) {\n\t\tdraftAgentWithAi(input: $input) {\n\t\t\tstatus\n\t\t\tremainingToday\n\t\t\tdraft {\n\t\t\t\tproductTitle\n\t\t\t\tproductCategory\n\t\t\t\tproductDesc\n\t\t\t\tproductTags\n\t\t\t}\n\t\t}\n\t}\n"): (typeof documents)["\n\tmutation DraftAgentWithAi($input: AiAgentDraftInput!) {\n\t\tdraftAgentWithAi(input: $input) {\n\t\t\tstatus\n\t\t\tremainingToday\n\t\t\tdraft {\n\t\t\t\tproductTitle\n\t\t\t\tproductCategory\n\t\t\t\tproductDesc\n\t\t\t\tproductTags\n\t\t\t}\n\t\t}\n\t}\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

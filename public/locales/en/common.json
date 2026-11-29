@@ -255,6 +255,40 @@
 				"voiceMember": "You've used today's voice questions. You can still type.",
 				"error": "Something went wrong with the call. Please try again or type."
 			}
+		},
+		"writing": {
+			"title": "Write with AI",
+			"open": "Write with AI",
+			"close": "Close Write with AI",
+			"write": "Write a draft",
+			"again": "Try again",
+			"loading": "Writing your draft…",
+			"ready": "Your draft is ready below.",
+			"draftLabel": "AI draft",
+			"use": "Use this draft",
+			"useNote": "It fills the form; nothing is published until you check it and press the button yourself.",
+			"used": "Draft added to the form. Check it and edit anything before publishing.",
+			"tags": "Tags",
+			"remaining_one": "{{count}} draft left today",
+			"remaining_other": "{{count}} drafts left today",
+			"status": {
+				"unclear": "The AI couldn't make a draft from these notes. Add a little more about what you need and try again.",
+				"limit": "You've used today's AI drafts. You can still write the form yourself, or try again tomorrow.",
+				"unavailable": "AI writing isn't available right now. Please write the form yourself.",
+				"failed": "Something went wrong while writing the draft. Please try again."
+			},
+			"brief": {
+				"teaser": "Tell it your problem in your own words; it writes a clear brief that creators understand.",
+				"notesLabel": "What do you need, in your own words?",
+				"notesHint": "A few sentences are enough: what takes your time, which tools you use, what the agent should do.",
+				"placeholder": "e.g. We take cake orders on WhatsApp and lose some. I want something that answers customers and writes orders to a Google Sheet."
+			},
+			"agent": {
+				"teaser": "Describe your agent roughly; it writes the title, description and tags for your listing.",
+				"notesLabel": "Describe your agent in your own words",
+				"notesHint": "What it does, who it's for, which tools it works with. Images and pricing stay yours.",
+				"placeholder": "e.g. A Telegram bot that answers customer questions for small shops, takes orders and sends them to the owner."
+			}
 		}
 	}
 }

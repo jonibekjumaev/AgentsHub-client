@@ -12,6 +12,7 @@ import { ErrorState } from '@/shared/ui/ErrorState';
 import { RHFTextField } from '@/shared/ui/RHFTextField';
 import { SubmitButton } from '@/shared/ui/SubmitButton';
 import { useToast } from '@/shared/ui/toast';
+import { BriefAiWriting, type BriefDraft } from '@/features/assistant';
 import { home } from '@/theme/tokens';
 import { CreateBriefMutation, UpdateBriefMutation } from '../../graphql/myBriefs';
 import {
@@ -78,7 +79,7 @@ export const BriefForm = ({ mode, briefId, initialValues }: BriefFormProps) => {
 	const [formError, setFormError] = useState<unknown>(null);
 	const [schema] = useState(() => makeBriefFormSchema(initialValues.briefDeadline));
 
-	const { control, handleSubmit, setError, setFocus, setValue, formState } = useForm<BriefFormValues, unknown, ValidBriefForm>({
+	const { control, handleSubmit, setError, setFocus, setValue, getValues, formState } = useForm<BriefFormValues, unknown, ValidBriefForm>({
 		// '' for an unpicked category is rejected by the schema with its own message; hence the cast.
 		resolver: zodResolver(schema) as Resolver<BriefFormValues, unknown, ValidBriefForm>,
 		defaultValues: initialValues,
@@ -108,6 +109,14 @@ export const BriefForm = ({ mode, briefId, initialValues }: BriefFormProps) => {
 			return;
 		}
 		setFormError(error);
+	};
+
+	/** D-58: the AI draft fills title, category and text; budget and deadline stay the owner's. */
+	const applyAiDraft = (draft: BriefDraft) => {
+		const options = { shouldDirty: true, shouldValidate: true } as const;
+		setValue('briefTitle', draft.briefTitle, options);
+		setValue('briefCategory', draft.briefCategory, options);
+		setValue('briefContent', draft.briefContent, options);
 	};
 
 	const onSubmit = handleSubmit(async (form) => {
@@ -150,6 +159,10 @@ export const BriefForm = ({ mode, briefId, initialValues }: BriefFormProps) => {
 					borderRadius: home.radius.card,
 				}}
 			>
+				<BriefAiWriting
+					getCurrent={() => ({ title: getValues('briefTitle'), content: getValues('briefContent') })}
+					onUse={applyAiDraft}
+				/>
 				<RHFTextField
 					control={control}
 					name="briefTitle"

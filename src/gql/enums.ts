@@ -10,6 +10,14 @@ export const AgentCategory = {
 } as const;
 
 export type AgentCategory = typeof AgentCategory[keyof typeof AgentCategory];
+export const AiWritingStatus = {
+  Drafted: 'DRAFTED',
+  LimitReached: 'LIMIT_REACHED',
+  Unavailable: 'UNAVAILABLE',
+  Unclear: 'UNCLEAR'
+} as const;
+
+export type AiWritingStatus = typeof AiWritingStatus[keyof typeof AiWritingStatus];
 export const AssistantLocale = {
   En: 'EN',
   Ko: 'KO',

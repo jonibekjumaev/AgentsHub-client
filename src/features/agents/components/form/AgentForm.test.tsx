@@ -6,6 +6,7 @@ import mockRouter from 'next-router-mock';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Me } from '@/auth';
 import { renderWithProviders } from '@/test/renderWithProviders';
+import { AiWritingEnabledQuery, DraftAgentWithAiMutation } from '@/features/assistant/graphql/aiWriting';
 import { CreateAgentMutation, UploadAgentImageMutation } from '../../graphql/agentForm';
 import { IMAGE_MAX_BYTES } from '../../lib/imageFiles';
 import { NewAgent } from './AgentFormPages';
@@ -228,5 +229,49 @@ describe('AgentForm (create)', () => {
 		expect(within(preview).getByText('LeadCatcher')).toBeInTheDocument();
 		expect(within(preview).getByText('$29')).toBeInTheDocument();
 		expect(within(preview).getByText('by @nova_labs')).toBeInTheDocument();
+	});
+});
+
+describe('AgentForm: Write with AI (D-58)', () => {
+	beforeEach(() => {
+		mockRouter.setCurrentUrl('/dashboard/agents/new');
+	});
+
+	it('fills title, category, description and tags, and sends what the form already holds', async () => {
+		const notes = 'telegram bot for shop questions';
+		const user = setup([
+			{ request: { query: AiWritingEnabledQuery }, result: { data: { aiWritingEnabled: true } } },
+			{
+				request: { query: DraftAgentWithAiMutation, variables: { input: { notes, locale: 'EN', currentTitle: 'Shop bot' } } },
+				result: {
+					data: {
+						draftAgentWithAi: {
+							__typename: 'AiAgentDraftResult',
+							status: 'DRAFTED',
+							remainingToday: 19,
+							draft: {
+								__typename: 'AiAgentDraft',
+								productTitle: 'ShopPilot',
+								productCategory: 'CUSTOMER_SUPPORT',
+								productDesc: DESC,
+								productTags: ['telegram', 'support'],
+							},
+						},
+					},
+				},
+			},
+		]);
+
+		await user.type(screen.getByRole('textbox', { name: /^Title/ }), 'Shop bot');
+		await user.click(await screen.findByRole('button', { name: 'Write with AI' }));
+		await user.type(screen.getByRole('textbox', { name: /in your own words/ }), notes);
+		await user.click(screen.getByRole('button', { name: 'Write a draft' }));
+		await user.click(await screen.findByRole('button', { name: 'Use this draft' }));
+
+		expect(screen.getByRole('textbox', { name: /^Title/ })).toHaveValue('ShopPilot');
+		expect(screen.getByRole('combobox', { name: /^Category/ })).toHaveValue('CUSTOMER_SUPPORT');
+		expect(screen.getByRole('textbox', { name: /^Description/ })).toHaveValue(DESC);
+		expect(screen.getByText('telegram')).toBeInTheDocument();
+		expect(screen.getByText('support')).toBeInTheDocument();
 	});
 });

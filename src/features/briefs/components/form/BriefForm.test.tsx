@@ -5,6 +5,7 @@ import mockRouter from 'next-router-mock';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { Me } from '@/auth';
 import { renderWithProviders } from '@/test/renderWithProviders';
+import { AiWritingEnabledQuery, DraftBriefWithAiMutation } from '@/features/assistant/graphql/aiWriting';
 import { CreateBriefMutation } from '../../graphql/myBriefs';
 import { NewBrief } from './BriefFormPages';
 
@@ -55,5 +56,79 @@ describe('NewBrief (S5)', () => {
 		mockRouter.setCurrentUrl('/dashboard/briefs/new?title=invoice%20router');
 		renderWithProviders(<NewBrief />, { auth: { status: 'member', me: user } });
 		expect(screen.getByRole('textbox', { name: /Title/ })).toHaveValue('invoice router');
+	});
+});
+
+describe('NewBrief: Write with AI (D-58)', () => {
+	const NOTES = 'We lose cake orders on WhatsApp';
+	const enabledMock: MockedResponse = {
+		request: { query: AiWritingEnabledQuery },
+		result: { data: { aiWritingEnabled: true } },
+	};
+	const draftMock = (result: Record<string, unknown>): MockedResponse => ({
+		request: { query: DraftBriefWithAiMutation, variables: { input: { notes: NOTES, locale: 'EN' } } },
+		result: { data: { draftBriefWithAi: { __typename: 'AiBriefDraftResult', ...result } } },
+	});
+
+	beforeEach(() => {
+		mockRouter.setCurrentUrl('/dashboard/briefs/new');
+	});
+
+	it('is hidden when the API cannot write drafts', async () => {
+		renderWithProviders(<NewBrief />, {
+			auth: { status: 'member', me: user },
+			mocks: [{ request: { query: AiWritingEnabledQuery }, result: { data: { aiWritingEnabled: false } } }],
+		});
+		await screen.findByRole('button', { name: 'Publish brief' });
+		await new Promise((resolve) => setTimeout(resolve, 0));
+		expect(screen.queryByRole('button', { name: 'Write with AI' })).not.toBeInTheDocument();
+	});
+
+	it('fills title, category and text from the draft, without publishing', async () => {
+		const ui = userEvent.setup();
+		renderWithProviders(<NewBrief />, {
+			auth: { status: 'member', me: user },
+			mocks: [
+				enabledMock,
+				draftMock({
+					status: 'DRAFTED',
+					remainingToday: 19,
+					draft: { __typename: 'AiBriefDraft', briefTitle: 'WhatsApp order bot', briefCategory: 'SALES', briefContent: CONTENT },
+				}),
+			],
+		});
+
+		await ui.click(await screen.findByRole('button', { name: 'Write with AI' }));
+		const notes = screen.getByRole('textbox', { name: /in your own words/ });
+		expect(notes).toHaveFocus();
+		await ui.type(notes, NOTES);
+		await ui.click(screen.getByRole('button', { name: 'Write a draft' }));
+
+		expect(await screen.findByText('WhatsApp order bot')).toBeInTheDocument();
+		expect(screen.getByText('19 drafts left today')).toBeInTheDocument();
+		await ui.click(screen.getByRole('button', { name: 'Use this draft' }));
+
+		expect(screen.getByRole('textbox', { name: /Title/ })).toHaveValue('WhatsApp order bot');
+		expect(screen.getByRole('combobox', { name: /Category/ })).toHaveValue('SALES');
+		expect(screen.getByRole('textbox', { name: /What do you need/ })).toHaveValue(CONTENT);
+		expect(mockRouter.asPath).toBe('/dashboard/briefs/new');
+		expect(screen.getByRole('button', { name: 'Write with AI' })).toHaveFocus();
+	});
+
+	it('asks for more when the notes are too vague', async () => {
+		const ui = userEvent.setup();
+		renderWithProviders(<NewBrief />, {
+			auth: { status: 'member', me: user },
+			mocks: [enabledMock, draftMock({ status: 'UNCLEAR', remainingToday: 18, draft: null })],
+		});
+
+		await ui.click(await screen.findByRole('button', { name: 'Write with AI' }));
+		const write = screen.getByRole('button', { name: 'Write a draft' });
+		await ui.type(screen.getByRole('textbox', { name: /in your own words/ }), 'help');
+		expect(write).toBeDisabled();
+		await ui.type(screen.getByRole('textbox', { name: /in your own words/ }), '{Control>}a{/Control}' + NOTES);
+		await ui.click(write);
+		expect(await screen.findByText(/couldn't make a draft from these notes/)).toBeInTheDocument();
+		expect(screen.getByRole('textbox', { name: /Title/ })).toHaveValue('');
 	});
 });

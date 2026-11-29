@@ -13,6 +13,7 @@ import { ErrorState } from '@/shared/ui/ErrorState';
 import { RHFTextField } from '@/shared/ui/RHFTextField';
 import { SubmitButton } from '@/shared/ui/SubmitButton';
 import { useToast } from '@/shared/ui/toast';
+import { AgentAiWriting, type AgentDraft } from '@/features/assistant';
 import { home, radiusPx } from '@/theme/tokens';
 import { CreateAgentMutation, UpdateAgentMutation } from '../../graphql/agentForm';
 import { useImageUploads } from '../../hooks/useImageUploads';
@@ -132,7 +133,7 @@ export const AgentForm = ({ mode, agentId, initialValues, creator }: AgentFormPr
 	const [formError, setFormError] = useState<unknown>(null);
 	const [imagesError, setImagesError] = useState<string | null>(null);
 
-	const { control, handleSubmit, setValue, setError, setFocus, formState } = useForm<AgentFormValues, unknown, ValidAgentForm>({
+	const { control, handleSubmit, setValue, getValues, setError, setFocus, formState } = useForm<AgentFormValues, unknown, ValidAgentForm>({
 		// The form holds '' for an unpicked category / pricing, which the schema rejects with its own message;
 		// the schema's input type has no '', hence the cast.
 		resolver: zodResolver(agentFormSchema) as Resolver<AgentFormValues, unknown, ValidAgentForm>,
@@ -202,6 +203,15 @@ export const AgentForm = ({ mode, agentId, initialValues, creator }: AgentFormPr
 		}
 	});
 
+	/** D-58: the AI draft fills title, category, description and tags; images, pricing and the demo link stay the creator's. */
+	const applyAiDraft = (draft: AgentDraft) => {
+		const options = { shouldDirty: true, shouldValidate: true } as const;
+		setValue('productTitle', draft.productTitle, options);
+		setValue('productCategory', draft.productCategory, options);
+		setValue('productDesc', draft.productDesc, options);
+		setValue('productTags', draft.productTags, options);
+	};
+
 	const paid = isPaidPricing(pricing);
 	const firstImage = uploads.items.find((item) => item.status === 'done' && item.path)?.path;
 	const errorText = (name: keyof AgentFormValues) => {
@@ -212,6 +222,10 @@ export const AgentForm = ({ mode, agentId, initialValues, creator }: AgentFormPr
 	return (
 		<Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
 			<Box component="form" noValidate onSubmit={onSubmit} sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
+				<AgentAiWriting
+					getCurrent={() => ({ title: getValues('productTitle'), desc: getValues('productDesc'), tags: getValues('productTags') })}
+					onUse={applyAiDraft}
+				/>
 				<Section title={t('agents:form.sections.basics')} id={ids.basics}>
 					<RHFTextField control={control} name="productTitle" label={t('agents:form.title.label')} maxLength={TITLE_MAX} required />
 					<Controller
