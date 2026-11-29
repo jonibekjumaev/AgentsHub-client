@@ -105,6 +105,13 @@ export const layout = {
 	pageBottom: 64,
 } as const;
 
+/** The header once the page scrolls: white at 82% with a blur, so content passes softly behind it. */
+export const headerFrost = {
+	bg: 'rgba(255, 255, 255, 0.82)',
+	blur: 'saturate(180%) blur(12px)',
+	shadow: '0 1px 12px rgba(15, 23, 42, 0.06)',
+} as const;
+
 export const controlHeights = {
 	buttonSmall: 36,
 	buttonMedium: 44,
@@ -186,7 +193,6 @@ export const home = {
 	nightDots: 'radial-gradient(rgba(199, 210, 254, 0.14) 1px, transparent 1.4px)',
 	nightGlow: 'rgba(129, 140, 248, 0.28)',
 	nightShadow: '0 30px 60px rgba(8, 6, 40, 0.45)',
-	chatAgent: '#4F46E5',
 	footer: '#101828',
 	footerText: '#CBD5E1',
 	footerMuted: '#98A2B3',
@@ -199,23 +205,12 @@ export const home = {
 	topCreatorBg: '#F5F6FF',
 	rankChip: 'rgba(255, 255, 255, 0.9)',
 	/** Fades a vertically scrolling list in and out at the top and bottom edges. */
-	fadeY: 'linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent)',
 	fadeYFeed: 'linear-gradient(180deg, transparent, #000 10%, #000 88%, transparent)',
 	softLine: 'rgba(16, 24, 40, 0.1)',
-	invoiceBg: '#E8F7EF',
-	invoiceBorder: '#C9EED9',
-	invoiceInk: '#054F31',
 	invoiceNumber: '#067647',
-	invoiceText: '#085D3A',
-	postChip: '#FFF1E6',
-	postChipText: '#93370D',
-	slotEmpty: '#F2F4F7',
 	heart: '#C01048',
-	/** Lead score bars: [bar, number]. */
+	/** The demo lead score bar ("What can agents do for you?"): [bar, number]. */
 	scoreHot: ['#C01048', '#C01048'],
-	scoreWarm: ['#F79009', '#B54708'],
-	scoreMid: ['#4338CA', '#3730A3'],
-	scoreCold: ['#98A2B3', '#475467'],
 	/** A rank badge after #3 (#1–3 use rankMedals): [background, text]. */
 	medalOther: ['#EAECF0', '#344054'],
 	ctaText: '#E0E7FF',

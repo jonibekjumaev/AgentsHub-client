@@ -6,7 +6,9 @@ import { Menu as MenuIcon } from '@mui/icons-material';
 import { useTranslation } from 'next-i18next';
 import { useAuth } from '@/auth';
 import type { Me } from '@/auth';
+import { useScrolled } from '@/shared/lib/useScrolled';
 import { Avatar } from '@/shared/ui/Avatar';
+import { headerFrost, layout } from '@/theme/tokens';
 // direct, not the feature's barrel: the page and its list stay out of every page's bundle
 import { NotificationBell } from '@/features/notifications/components/NotificationBell';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -109,30 +111,59 @@ const MobileMenu = () => {
 	);
 };
 
-/** DESIGN §3 Navigation: logo, main nav, language + auth actions; a drawer below md. */
-export const Header = () => (
-	<Box component="header" sx={{ bgcolor: 'surface', borderBottom: 1, borderColor: 'border' }}>
-		<SkipLink />
+/**
+ * DESIGN §3 Navigation: logo, main nav, language + auth actions; a drawer below md. It stays at the top of every page
+ * (sticky): solid at the top, frosted (translucent + blur) once the page scrolls, so the content shows softly behind.
+ * Sticky bars below it (catalog filters, dashboard and profile navs) start at layout.headerHeight.
+ */
+export const Header = () => {
+	const scrolled = useScrolled();
+
+	return (
 		<Box
+			component="header"
+			data-scrolled={scrolled || undefined}
 			sx={{
-				maxWidth: 1200,
-				mx: 'auto',
-				px: { xs: 4, sm: 6 },
-				minHeight: 64,
-				display: 'flex',
-				alignItems: 'center',
-				gap: 8,
+				position: 'sticky',
+				top: 0,
+				zIndex: (theme) => theme.zIndex.appBar,
+				bgcolor: 'surface',
+				borderBottom: 1,
+				borderColor: 'border',
+				transition: 'background-color 200ms ease, box-shadow 200ms ease',
+				...(scrolled && {
+					bgcolor: headerFrost.bg,
+					backdropFilter: headerFrost.blur,
+					WebkitBackdropFilter: headerFrost.blur,
+					boxShadow: headerFrost.shadow,
+					// no backdrop-filter (old browsers): stay solid, never see-through text behind the links
+					'@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))': { bgcolor: 'surface' },
+				}),
+				'@media (prefers-reduced-motion: reduce)': { transition: 'none' },
 			}}
 		>
-			<Logo />
-			<Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 8, flex: 1 }}>
-				<NavLinks />
-				<Stack direction="row" spacing={3} alignItems="center" sx={{ ml: 'auto' }}>
-					<LanguageSwitcher />
-					<AuthActions />
-				</Stack>
+			<SkipLink />
+			<Box
+				sx={{
+					maxWidth: 1200,
+					mx: 'auto',
+					px: { xs: 4, sm: 6 },
+					minHeight: layout.headerHeight,
+					display: 'flex',
+					alignItems: 'center',
+					gap: 8,
+				}}
+			>
+				<Logo />
+				<Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 8, flex: 1 }}>
+					<NavLinks />
+					<Stack direction="row" spacing={3} alignItems="center" sx={{ ml: 'auto' }}>
+						<LanguageSwitcher />
+						<AuthActions />
+					</Stack>
+				</Box>
+				<MobileMenu />
 			</Box>
-			<MobileMenu />
 		</Box>
-	</Box>
-);
+	);
+};

@@ -27,7 +27,7 @@ import { RequireRole, useAuth } from '@/auth';
 import type { MemberType } from '@/gql/graphql';
 import { useFormat } from '@/shared/lib/format';
 import { visuallyHidden } from '@/shared/ui/visuallyHidden';
-import { radiusPx, shadows } from '@/theme/tokens';
+import { layout, radiusPx, shadows } from '@/theme/tokens';
 import { DashboardNavCountsQuery } from './graphql';
 import { Header } from './Header';
 import { Seo } from './Seo';
@@ -146,8 +146,9 @@ export const DashboardNav = () => {
 				width: { md: 248 },
 				// Phones: the row stays reachable while scrolling. md+: sticky only when the whole card fits.
 				position: { xs: 'sticky', md: 'static' },
-				top: 8,
-				'@media (min-width: 900px) and (min-height: 760px)': { position: 'sticky', top: 24 },
+				// below the sticky site header
+				top: layout.headerHeight + 8,
+				'@media (min-width: 900px) and (min-height: 824px)': { position: 'sticky', top: layout.headerHeight + 24 },
 				zIndex: 10,
 				bgcolor: 'surface',
 				border: 1,

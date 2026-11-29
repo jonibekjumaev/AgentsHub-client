@@ -13,7 +13,7 @@ import type { MemberProfileQuery as MemberProfileData } from '@/gql/graphql';
 import { useFormat } from '@/shared/lib/format';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { ErrorState } from '@/shared/ui/ErrorState';
-import { fonts, radiusPx } from '@/theme/tokens';
+import { fonts, layout, radiusPx } from '@/theme/tokens';
 import { MemberProfileQuery } from '../graphql/creators';
 import { CREATORS_PATH } from '../lib/creatorsQuery';
 import { PROFILE_WORK_PAGE_SIZE, isCreator, parseProfileTab, profileArticlesVariables, profileBriefsVariables, type ProfileTab } from '../lib/profile';
@@ -220,7 +220,7 @@ export const MemberProfile = ({ memberId }: { memberId: string }) => {
 							gap: 4,
 							minWidth: 0,
 							// Tall screens only: a sidebar longer than the viewport must scroll with the page.
-							'@media (min-width: 900px) and (min-height: 860px)': { position: 'sticky', top: 24 },
+							'@media (min-width: 900px) and (min-height: 924px)': { position: 'sticky', top: layout.headerHeight + 24 },
 						}}
 					>
 						<ProfileCard member={member} />

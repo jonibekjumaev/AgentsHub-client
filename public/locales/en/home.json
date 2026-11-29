@@ -4,7 +4,7 @@
 		"description": "Browse ready-made AI agents from independent creators, or post a brief and let creators come to you. Prices in USD."
 	},
 	"hero": {
-		"eyebrow": "Marketplace for AI agents", 
+		"eyebrow": "Marketplace for AI agents",
 		"title": "Grow and automate your business with <accent>AI agents.</accent>",
 		"text": "Hire ready-made agents that answer customers, find leads and handle the busywork — or post a brief and let creators build one for you.",
 		"searchLabel": "Search agents",
@@ -337,78 +337,22 @@
 	},
 	"sellAgent": "Sell your agent",
 	"work": {
-		"title": "Watch agents do the work",
-		"text": "A few jobs that agents on AgentsHub take off a business owner's plate. The demos are illustrative.",
+		"title": "What can agents do for you?",
 		"chat": {
-			"title": "Answers customers while you sleep",
-			"text": "Support agents reply in seconds and hand the tricky cases back to you.",
-			"label": "Demo support conversation",
-			"m1": "Hi, where is my order #2041?",
-			"m2": "It shipped this morning and arrives Thursday. I just emailed you the tracking link.",
-			"m3": "Can I still change the address?",
-			"m4": "Done. The courier has your new address.",
-			"action": "Browse support agents"
+			"title": "Answers customers while you sleep"
 		},
 		"leads": {
-			"title": "Finds the leads worth calling",
-			"label": "Lead score",
-			"aria": "Demo lead scores",
-			"l1": {
-				"name": "Dilnoza K.",
-				"biz": "Bakery chain"
-			},
-			"l2": {
-				"name": "Mark T.",
-				"biz": "Online store"
-			},
-			"l3": {
-				"name": "Aziz R.",
-				"biz": "Dental clinic"
-			},
-			"l4": {
-				"name": "Sora L.",
-				"biz": "Café"
-			}
+			"title": "Finds the leads worth calling"
 		},
 		"calendar": {
-			"title": "Books appointments and sends reminders",
-			"aria": "Demo calendar filling with bookings",
-			"days": [
-				"Mon",
-				"Tue",
-				"Wed",
-				"Thu",
-				"Fri"
-			]
+			"title": "Books appointments and sends reminders"
 		},
 		"invoices": {
 			"title": "Sends invoices on time",
-			"aria": "Demo counter: {{count}} invoices sent",
-			"text": "invoices sent this month, no copy and paste"
-		},
-		"queue": {
-			"title": "Keeps your feed busy",
-			"label": "Scheduled this week",
-			"aria": "Demo queue of scheduled social posts",
-			"p1": {
-				"when": "Mon 10:00",
-				"title": "New spring menu is here",
-				"channel": "Instagram"
-			},
-			"p2": {
-				"when": "Wed 18:00",
-				"title": "Meet the team behind the bakery",
-				"channel": "Facebook"
-			},
-			"p3": {
-				"when": "Fri 12:00",
-				"title": "Weekend offer: 2 for 1 croissants",
-				"channel": "Telegram"
-			}
+			"thisMonth": "this month"
 		},
 		"cta": {
-			"title": "Built an agent like these?",
-			"text": "List it on AgentsHub and let businesses find it."
+			"title": "Built an agent like these?"
 		}
 	},
 	"faq": {

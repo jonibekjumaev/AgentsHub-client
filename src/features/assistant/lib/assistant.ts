@@ -17,9 +17,6 @@ export const ASSISTANT_QUESTION_MAX = 500;
 /** Conversations keep their last turns only: the panel stays light, and only the last question is sent back. */
 export const ASSISTANT_TURNS_KEPT = 10;
 
-/** A home-page visitor sees the assistant after scrolling past the hero (D-54); other pages show it at once. */
-export const HOME_REVEAL_SCROLL_Y = 480;
-
 /**
  * Public pages that carry the widget (D-54). Login/signup, the dashboard and the admin are left out, and so are pages
  * whose translations lack the error texts the panel may need (FAQ, about).

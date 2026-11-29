@@ -14,7 +14,7 @@ import { RHFTextField } from '@/shared/ui/RHFTextField';
 import { SubmitButton } from '@/shared/ui/SubmitButton';
 import { useToast } from '@/shared/ui/toast';
 import { AgentAiWriting, type AgentDraft } from '@/features/assistant';
-import { home, radiusPx } from '@/theme/tokens';
+import { home, layout, radiusPx } from '@/theme/tokens';
 import { CreateAgentMutation, UpdateAgentMutation } from '../../graphql/agentForm';
 import { useImageUploads } from '../../hooks/useImageUploads';
 import {
@@ -83,7 +83,7 @@ const LivePreview = ({ control, agentId, coverPath, creator }: LivePreviewProps)
 		<Box
 			component="aside"
 			aria-labelledby="agent-preview"
-			sx={{ display: { xs: 'none', md: 'block' }, flex: '0 0 300px', position: 'sticky', top: 24 }}
+			sx={{ display: { xs: 'none', md: 'block' }, flex: '0 0 300px', position: 'sticky', top: layout.headerHeight + 24 }}
 		>
 			<Typography id="agent-preview" variant="overline" component="h2" sx={{ mb: 3 }}>
 				{t('agents:form.preview')}

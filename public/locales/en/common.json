@@ -231,8 +231,8 @@
 		"limitMember": "You've used today's questions. Come back tomorrow.",
 		"login": "Log in",
 		"retry": "Try again",
-		"pill": "Ask AI anything",
-		"pillVoice": "Ask AI or start a call",
+		"pill": "AI assistant",
+		"pillVoice": "AI assistant",
 		"call": {
 			"start": "Talk to the AI assistant",
 			"hangUp": "End call",

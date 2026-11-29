@@ -113,6 +113,21 @@
 		"next": "Keyingi kategoriyalar",
 		"noAgents": "Hali agent yoʻq",
 		"postBrief": "Buning uchun brief joylang",
+		"agentCount_one": "{{count}} ta agent",
+		"agentCount_other": "{{count}} ta agent",
+		"preview": {
+			"question": "Buyurtmam qayerda?",
+			"answer": "Bugun joʻnatildi, juma kuni yetib boradi.",
+			"hot": "Issiq",
+			"warm": "Iliq",
+			"cold": "Sovuq",
+			"campaign": "Bahorgi chegirma",
+			"draft": "QORALAMA",
+			"trigger": "Yangi buyurtma",
+			"action": "Jadvalni yangilash",
+			"done": "Xabar berish",
+			"lesson": "3-dars"
+		},
 		"items": {
 			"CUSTOMER_SUPPORT": "Mijozlarga kecha-kunduz javob bering.",
 			"SALES": "Lid toping va oʻz vaqtida bogʻlaning.",
@@ -322,78 +337,22 @@
 	},
 	"sellAgent": "Agentingizni soting",
 	"work": {
-		"title": "Agentlar ishini koʻring",
-		"text": "AgentsHub agentlari biznes egasining zimmasidan oladigan bir nechta ish. Demolar namuna sifatida.",
+		"title": "Agentlar siz uchun nima qilib beradi?",
 		"chat": {
-			"title": "Siz uxlayotganingizda mijozlarga javob beradi",
-			"text": "Support agentlar soniyalarda javob beradi, murakkab holatlarni esa sizga qaytaradi.",
-			"label": "Support suhbati namunasi",
-			"m1": "Salom, #2041 buyurtmam qayerda?",
-			"m2": "Bugun ertalab joʻnatildi, payshanba kuni yetib boradi. Kuzatuv havolasini emailingizga yubordim.",
-			"m3": "Manzilni oʻzgartirsam boʻladimi?",
-			"m4": "Tayyor. Kuryerda yangi manzilingiz bor.",
-			"action": "Support agentlarni koʻrish"
+			"title": "Siz uxlayotganingizda mijozlarga javob beradi"
 		},
 		"leads": {
-			"title": "Qoʻngʻiroq qilishga arziydigan lidlarni topadi",
-			"label": "Lid bahosi",
-			"aria": "Lid baholari namunasi",
-			"l1": {
-				"name": "Dilnoza K.",
-				"biz": "Novvoyxonalar tarmogʻi"
-			},
-			"l2": {
-				"name": "Mark T.",
-				"biz": "Onlayn doʻkon"
-			},
-			"l3": {
-				"name": "Aziz R.",
-				"biz": "Stomatologiya"
-			},
-			"l4": {
-				"name": "Sora L.",
-				"biz": "Kafe"
-			}
+			"title": "Qoʻngʻiroq qilishga arziydigan lidlarni topadi"
 		},
 		"calendar": {
-			"title": "Uchrashuvlarni band qiladi va eslatma yuboradi",
-			"aria": "Band qilinayotgan kalendar namunasi",
-			"days": [
-				"Du",
-				"Se",
-				"Ch",
-				"Pa",
-				"Ju"
-			]
+			"title": "Uchrashuvlarni band qiladi va eslatma yuboradi"
 		},
 		"invoices": {
 			"title": "Hisob-fakturalarni oʻz vaqtida yuboradi",
-			"aria": "Namuna hisoblagich: {{count}} ta hisob-faktura yuborildi",
-			"text": "bu oy yuborilgan hisob-fakturalar, nusxa koʻchirishsiz"
-		},
-		"queue": {
-			"title": "Sahifangizni faol saqlaydi",
-			"label": "Bu haftaga rejalashtirilgan",
-			"aria": "Rejalashtirilgan postlar namunasi",
-			"p1": {
-				"when": "Du 10:00",
-				"title": "Yangi bahorgi menyu tayyor",
-				"channel": "Instagram"
-			},
-			"p2": {
-				"when": "Ch 18:00",
-				"title": "Novvoyxona jamoasi bilan tanishing",
-				"channel": "Facebook"
-			},
-			"p3": {
-				"when": "Ju 12:00",
-				"title": "Dam olish taklifi: 2 ta kruassan 1 narxida",
-				"channel": "Telegram"
-			}
+			"thisMonth": "bu oy"
 		},
 		"cta": {
-			"title": "Shunday agent yaratganmisiz?",
-			"text": "Uni AgentsHub ga joylang, bizneslar topib olsin."
+			"title": "Shunday agent yaratganmisiz?"
 		}
 	},
 	"faq": {

@@ -11,7 +11,7 @@ import {
 import { useTranslation } from 'next-i18next';
 import type { MemberProfileQuery as MemberProfileData } from '@/gql/graphql';
 import { useFormat } from '@/shared/lib/format';
-import { radiusPx, shadows } from '@/theme/tokens';
+import { layout, radiusPx, shadows } from '@/theme/tokens';
 import { isCreator, profileTabHref, type ProfileTab } from '../lib/profile';
 
 type Member = MemberProfileData['getMember'];
@@ -57,7 +57,8 @@ export const ProfileNav = ({ member, tab }: { member: Member; tab: ProfileTab })
 			aria-label={t('creators:profile.tabs.label')}
 			sx={{
 				position: { xs: 'sticky', md: 'static' },
-				top: 8,
+				// below the sticky site header
+				top: layout.headerHeight + 8,
 				zIndex: 10,
 				bgcolor: 'surface',
 				border: 1,

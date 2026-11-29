@@ -7,7 +7,7 @@ import type { Me } from '@/auth';
 import { renderWithProviders } from '@/test/renderWithProviders';
 import { env } from '@/config/env';
 import { AskAssistantMutation, AssistantVoiceEnabledQuery } from '../graphql/assistant';
-import { HOME_REVEAL_SCROLL_Y, type AssistantAnswer } from '../lib/assistant';
+import type { AssistantAnswer } from '../lib/assistant';
 import { AssistantWidget } from './AssistantWidget';
 
 const PRODUCT_ID = '6ac7992dd87bde19b9218101';
@@ -53,16 +53,8 @@ const ask = async (text: string) => {
 	await userEvent.type(input, `${text}{Enter}`);
 };
 
-const setScroll = (y: number) => {
-	Object.defineProperty(window, 'scrollY', { configurable: true, value: y });
-	act(() => {
-		window.dispatchEvent(new Event('scroll'));
-	});
-};
-
 describe('AssistantWidget (D-54)', () => {
 	beforeEach(() => mockRouter.setCurrentUrl('/agents'));
-	afterEach(() => setScroll(0));
 
 	it('is not shown on the dashboard, login or admin pages', () => {
 		mockRouter.setCurrentUrl('/dashboard');
@@ -70,16 +62,21 @@ describe('AssistantWidget (D-54)', () => {
 		expect(screen.queryByRole('button', { name: 'Open the AI assistant' })).not.toBeInTheDocument();
 	});
 
-	it('waits on the home page until the visitor scrolls past the hero', () => {
+	it('is on the home page from the start, with its name', () => {
 		mockRouter.setCurrentUrl('/');
 		renderWithProviders(<AssistantWidget />);
-		expect(screen.queryByRole('button', { name: 'Open the AI assistant' })).not.toBeInTheDocument();
+		expect(screen.getByRole('button', { name: 'Open the AI assistant' })).toBeInTheDocument();
+		expect(screen.getByText('AI assistant')).toBeInTheDocument();
+	});
 
-		setScroll(HOME_REVEAL_SCROLL_Y + 1);
-		expect(screen.getByRole('button', { name: 'Open the AI assistant' })).toBeInTheDocument();
-		// it stays once shown
-		setScroll(0);
-		expect(screen.getByRole('button', { name: 'Open the AI assistant' })).toBeInTheDocument();
+	it('keeps the pill while the panel is open: a second click closes it', async () => {
+		renderWithProviders(<AssistantWidget />);
+		await openPanel();
+
+		const pill = screen.getByRole('button', { name: 'Close the assistant', expanded: true });
+		await userEvent.click(pill);
+		expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+		expect(screen.getByRole('button', { name: 'Open the AI assistant', expanded: false })).toHaveFocus();
 	});
 
 	it('opens only on a click, focuses the field, and closes with Escape', async () => {

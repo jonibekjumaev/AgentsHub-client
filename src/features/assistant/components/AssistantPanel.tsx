@@ -30,6 +30,9 @@ type PanelProps = {
  * a wide screen (the page stays usable), so role="dialog" without aria-modal; Escape closes it. Answers are announced
  * through a polite live region; the field gets the focus when the panel opens.
  */
+/** Room for the pill below the panel: its 24px offset, its height (about 52px) and a gap. */
+const PANEL_BOTTOM = 88;
+
 export const AssistantPanel = ({ id, assistant, call, onClose }: PanelProps) => {
 	const { t } = useTranslation('common');
 	const titleId = useId();
@@ -85,9 +88,10 @@ export const AssistantPanel = ({ id, assistant, call, onClose }: PanelProps) => 
 			sx={{
 				position: 'fixed',
 				zIndex: (theme) => theme.zIndex.drawer,
-				inset: { xs: 0, sm: 'auto 24px 24px auto' },
+				// a wide screen: above the pill at the bottom right, which stays visible and closes it again
+				inset: { xs: 0, sm: `auto 24px ${PANEL_BOTTOM}px auto` },
 				width: { xs: '100%', sm: 400 },
-				height: { xs: '100%', sm: 'min(640px, calc(100vh - 48px))' },
+				height: { xs: '100%', sm: `min(640px, calc(100vh - ${PANEL_BOTTOM + 24}px))` },
 				display: 'flex',
 				flexDirection: 'column',
 				bgcolor: 'surface',

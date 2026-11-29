@@ -1,5 +1,5 @@
 import { createTheme } from '@mui/material/styles';
-import { colors, controlHeights, fonts, fontWeights, radius, spacingUnit, typeScale } from './tokens';
+import { colors, controlHeights, fonts, fontWeights, layout, radius, spacingUnit, typeScale } from './tokens';
 
 const px = (value: number) => `${value}px`;
 
@@ -68,6 +68,8 @@ export const theme = createTheme({
 	components: {
 		MuiCssBaseline: {
 			styleOverrides: {
+				// the header is sticky: jumps to an #anchor (and scrollIntoView) stop below it, not under it
+				html: { scrollPaddingTop: `${layout.headerHeight}px` },
 				body: { backgroundColor: colors.ground, color: colors.body },
 			},
 		},

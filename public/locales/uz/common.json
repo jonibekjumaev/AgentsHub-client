@@ -200,5 +200,95 @@
 			"LIKE": "«{{title}}»ni yoqtirdi",
 			"unknown": "sizga bildirishnoma yubordi"
 		}
+	},
+	"assistant": {
+		"launcherTitle": "Istalgan savolni bering",
+		"launcherSubtitle": "Kerakli AI agentni toping",
+		"open": "AI yordamchini ochish",
+		"title": "AI yordamchi",
+		"subtitle": "Biznesingiz muammosiga mos AgentsHub agentlarini topadi",
+		"close": "Yordamchini yopish",
+		"reset": "Yangi suhbat",
+		"intro": "Biznesingizdagi muammoni yozing, men AgentsHubʼdan mos AI agentlarni topaman.",
+		"examplesLabel": "Masalan, soʻrang",
+		"example1": "Kafem bor, Instagramʼdagi buyurtmalarga ulgurolmayapman",
+		"example2": "Klinikam uchun qabulga yozadigan agent",
+		"example3": "AgentsHubʼda takliflar qanday ishlaydi?",
+		"placeholder": "AI agentlar haqida istalgan savol",
+		"inputLabel": "AI yordamchiga savolingiz",
+		"send": "Yuborish",
+		"remaining_one": "Bugun {{count}} ta savol qoldi",
+		"remaining_other": "Bugun {{count}} ta savol qoldi",
+		"thinking": "Agentlar qidirilmoqda…",
+		"picksLabel": "Tavsiya etilgan agentlar",
+		"byCreator": "muallif: @{{nick}}",
+		"searchOnly": "Eng yaqin natijalar:",
+		"noPicks": "Mos agent topilmadi. Muammoni boshqacha soʻzlar bilan yozib koʻring.",
+		"seeAll": "Barcha natijalar",
+		"briefIntro": "Hozircha mos agent yoʻq. Buni brief qilib joylang, creatorlar sizga taklif yuborishadi.",
+		"postBrief": "Buni brief qilib joylash",
+		"limitGuest": "Bugungi bepul savollar tugadi. Davom etish uchun tizimga kiring.",
+		"limitMember": "Bugungi savollar tugadi. Ertaga qayting.",
+		"login": "Kirish",
+		"retry": "Qayta urinish",
+		"pill": "AI yordamchi",
+		"pillVoice": "AI yordamchi",
+		"call": {
+			"start": "AI yordamchi bilan gaplashish",
+			"hangUp": "Qoʻngʻiroqni tugatish",
+			"interrupt": "Men gapiray",
+			"backToChat": "Chatga qaytish",
+			"phase": {
+				"off": "",
+				"connecting": "Ulanmoqda…",
+				"listening": "Tinglayapman… bemalol gapiring",
+				"thinking": "Oʻylayapman…",
+				"speaking": "Gapiryapman…",
+				"ended": ""
+			},
+			"ended": {
+				"denied": "Mikrofon bloklangan. Brauzerda ruxsat bering yoki savolingizni yozing.",
+				"unavailable": "Ovozli aloqa hozir ishlamayapti. Savolingizni yozing.",
+				"questionsGuest": "Bugungi bepul savollar tugadi. Davom etish uchun tizimga kiring.",
+				"questionsMember": "Bugungi savollar tugadi. Ertaga qayting.",
+				"voiceGuest": "Bugungi ovozli savollar tugadi. Koʻproq uchun tizimga kiring yoki yozing.",
+				"voiceMember": "Bugungi ovozli savollar tugadi. Yozib soʻrashingiz mumkin.",
+				"error": "Qoʻngʻiroqda xatolik yuz berdi. Qayta urinib koʻring yoki yozing."
+			}
+		},
+		"writing": {
+			"title": "AI bilan yozish",
+			"open": "AI bilan yozish",
+			"close": "AI bilan yozishni yopish",
+			"write": "Qoralama yozish",
+			"again": "Qayta urinish",
+			"loading": "Qoralama yozilmoqda…",
+			"ready": "Qoralamangiz pastda tayyor.",
+			"draftLabel": "AI qoralamasi",
+			"use": "Shu qoralamani ishlatish",
+			"useNote": "U faqat formani toʻldiradi; siz tekshirib, tugmani oʻzingiz bosmaguningizcha hech narsa joylanmaydi.",
+			"used": "Qoralama formaga qoʻshildi. Joylashdan oldin tekshirib, kerakli joylarini tahrirlang.",
+			"tags": "Teglar",
+			"remaining_one": "Bugun {{count}} ta qoralama qoldi",
+			"remaining_other": "Bugun {{count}} ta qoralama qoldi",
+			"status": {
+				"unclear": "Bu yozuvlardan AI qoralama tuza olmadi. Nima kerakligini biroz batafsilroq yozib, qayta urinib koʻring.",
+				"limit": "Bugungi AI qoralamalari tugadi. Formani oʻzingiz toʻldirishingiz yoki ertaga urinib koʻrishingiz mumkin.",
+				"unavailable": "AI bilan yozish hozir ishlamayapti. Formani oʻzingiz toʻldiring.",
+				"failed": "Qoralama yozishda xatolik yuz berdi. Qayta urinib koʻring."
+			},
+			"brief": {
+				"teaser": "Muammoingizni oʻz soʻzlaringiz bilan ayting, u creatorlar tushunadigan aniq brief yozib beradi.",
+				"notesLabel": "Sizga nima kerak? Oʻz soʻzlaringiz bilan yozing",
+				"notesHint": "Bir necha gap yetarli: nimaga vaqtingiz ketyapti, qaysi vositalardan foydalanasiz, agent nima qilishi kerak.",
+				"placeholder": "Masalan: Tort buyurtmalarini WhatsAppʼda olamiz, baʼzilari yoʻqolib ketadi. Mijozlarga javob beradigan va buyurtmalarni Google Sheetʼga yozadigan narsa kerak."
+			},
+			"agent": {
+				"teaser": "Agentingizni qisqacha tasvirlang, u eʼloningiz uchun nom, tavsif va teglarni yozib beradi.",
+				"notesLabel": "Agentingizni oʻz soʻzlaringiz bilan tasvirlang",
+				"notesHint": "Nima qiladi, kim uchun, qaysi vositalar bilan ishlaydi. Rasmlar va narx sizda qoladi.",
+				"placeholder": "Masalan: Kichik doʻkonlar uchun mijozlar savollariga javob beradigan, buyurtma qabul qilib egasiga yuboradigan Telegram bot."
+			}
+		}
 	}
 }

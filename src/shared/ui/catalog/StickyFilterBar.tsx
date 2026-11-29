@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
 import { Box } from '@mui/material';
-import { catalog } from '@/theme/tokens';
+import { catalog, layout } from '@/theme/tokens';
 
-/** The sticky, blurred filter bar under the catalog search band: a category rail row, then a controls row. */
+/** The sticky, blurred filter bar under the catalog search band: a category rail row, then a controls row. It sticks
+ * right under the sticky site header. */
 export const StickyFilterBar = ({ children }: { children: ReactNode }) => (
 	<Box
 		sx={{
 			position: 'sticky',
-			top: 0,
+			top: layout.headerHeight,
 			zIndex: 5,
 			bgcolor: catalog.toolbarBg,
 			backdropFilter: 'blur(10px)',

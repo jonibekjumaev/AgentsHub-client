@@ -184,7 +184,7 @@ export const ProfileCard = ({ member }: { member: Member }) => {
 	const copy = useCopy();
 	const viewer = useMemberViewer(member._id);
 	const name = member.memberFullName || member.memberNick;
-	const since = new Intl.DateTimeFormat(format.locale, { month: 'long', year: 'numeric' }).format(new Date(member.createdAt));
+	const since = format.monthYear(member.createdAt);
 	const meFollowed = viewer.data?.getMember.meFollowed;
 	const following = meFollowed ? meFollowed.some((item) => item.myFollowing) : null;
 

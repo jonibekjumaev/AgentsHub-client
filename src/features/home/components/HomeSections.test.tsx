@@ -16,7 +16,7 @@ import {
 	topCreatorsVariables,
 	type HomeAgentTab,
 } from '../lib/home';
-import { scoreColors } from './bento/tiles';
+import { AgentsAtWork, DEMO_INVOICES } from './AgentsAtWork';
 import { BriefsFeed, feedLoop } from './BriefsFeed';
 import { CATEGORY_SCROLL_STEP, CategorySlider } from './CategorySlider';
 import { Faq } from './Faq';
@@ -265,11 +265,28 @@ describe('Faq', () => {
 	});
 });
 
-describe('bento demos', () => {
-	it('colors lead scores by band', () => {
-		expect(scoreColors(92)[0]).toBe('#C01048');
-		expect(scoreColors(74)[0]).toBe('#F79009');
-		expect(scoreColors(58)[0]).toBe('#4338CA');
-		expect(scoreColors(31)[0]).toBe('#98A2B3');
+describe('AgentsAtWork', () => {
+	it('lists the four jobs, each linking to its agents', () => {
+		renderWithProviders(<AgentsAtWork />);
+
+		expect(screen.getByRole('heading', { level: 2, name: 'What can agents do for you?' })).toBeInTheDocument();
+		const section = screen.getByRole('region', { name: 'What can agents do for you?' });
+		const rows = within(within(section).getByRole('list')).getAllByRole('link');
+		// the numbers and demos are aria-hidden: each row is named by its job alone
+		expect(rows).toHaveLength(4);
+		[
+			'Answers customers while you sleep',
+			'Finds the leads worth calling',
+			'Books appointments and sends reminders',
+			'Sends invoices on time',
+		].forEach((name, index) => expect(rows[index]).toHaveAccessibleName(name));
+		expect(rows[0]).toHaveAttribute('href', '/agents?category=customer-support');
+		expect(rows[1]).toHaveAttribute('href', '/agents?category=sales');
+		expect(within(section).getByRole('link', { name: 'Sell your agent →' })).toHaveAttribute('href', '/signup');
+	});
+
+	it('counts the demo invoices up once in view (no IntersectionObserver in tests: at once)', async () => {
+		renderWithProviders(<AgentsAtWork />);
+		expect(await screen.findByText(String(DEMO_INVOICES))).toBeInTheDocument();
 	});
 });
