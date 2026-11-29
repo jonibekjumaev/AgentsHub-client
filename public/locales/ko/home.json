@@ -4,9 +4,9 @@
 		"description": "독립 크리에이터의 AI 에이전트를 둘러보거나, 브리프를 올리고 크리에이터의 연락을 받아 보세요. 가격은 USD."
 	},
 	"hero": {
-		"eyebrow": "AI 에이전트 마켓플레이스",
+		"eyebrow": "Marketplace for AI agents",
 		"title": "<accent>AI 에이전트</accent>로 비즈니스를 성장시키고 자동화하세요.",
-		"text": "고객 응대, 리드 발굴, 반복 업무를 처리하는 완성형 에이전트를 도입하거나, 브리프를 올려 크리에이터에게 제작을 맡기세요.",
+		"text": "완성형 AI 에이전트를 도입하거나, 브리프를 올려 크리에이터에게 맡기세요.",
 		"searchLabel": "에이전트 검색",
 		"searchPlaceholder": "에이전트가 무엇을 하면 되나요?",
 		"search": "에이전트 검색",

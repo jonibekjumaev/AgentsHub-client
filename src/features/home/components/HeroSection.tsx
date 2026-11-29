@@ -111,38 +111,40 @@ export const HeroSection = () => {
 					gap: 5.5,
 				}}
 			>
+				{/* The tagline stays English in every language; lang tells screen readers how to pronounce it. */}
 				<Box
 					component="p"
+					lang="en"
 					sx={{
 						m: 0,
 						display: 'inline-flex',
 						alignItems: 'center',
 						gap: 2,
-						px: 3.5,
-						py: 1.5,
+						px: { xs: 3.5, sm: 4.5 },
+						py: { xs: 1.5, sm: 2 },
 						border: 1,
 						borderColor: hero.badgeBorder,
 						bgcolor: 'surface',
 						borderRadius: radiusPx.pill,
-						fontSize: 14,
+						fontSize: { xs: 14, sm: 16 },
 						fontWeight: 700,
 						color: 'primary.main',
 					}}
 				>
-					<Box component="span" aria-hidden="true" sx={{ width: 7, height: 7, borderRadius: '50%', bgcolor: hero.liveDot }} />
+					<Box component="span" aria-hidden="true" sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: hero.liveDot }} />
 					{t('home:hero.eyebrow')}
 				</Box>
 				<Typography
 					id="home-title"
 					variant="h1"
-					sx={{ fontSize: 'clamp(36px, 5.2vw, 72px)', lineHeight: 1.04, fontWeight: 800, letterSpacing: '-0.035em', color: 'ink' }}
+					sx={{ fontSize: 'clamp(32px, 4.4vw, 58px)', lineHeight: 1.04, fontWeight: 800, letterSpacing: '-0.035em', color: 'ink' }}
 				>
 					<Trans
 						i18nKey="home:hero.title"
 						components={{ accent: <Box component="span" sx={{ color: 'primary.main' }} /> }}
 					/>
 				</Typography>
-				<Typography sx={{ maxWidth: 680, fontSize: { xs: 17, sm: 20 }, lineHeight: 1.55, color: 'bodySoft' }}>
+				<Typography sx={{ maxWidth: 720, fontSize: { xs: 16, sm: 18 }, lineHeight: 1.5, color: 'bodySoft' }}>
 					{t('home:hero.text')}
 				</Typography>
 				<Box

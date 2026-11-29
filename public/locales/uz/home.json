@@ -4,9 +4,9 @@
 		"description": "Mustaqil kreatorlarning tayyor AI agentlarini koʻring yoki brief joylang va kreatorlar oʻzlari murojaat qilsin. Narxlar USD da."
 	},
 	"hero": {
-		"eyebrow": "AI agentlar bozori",
+		"eyebrow": "Marketplace for AI agents",
 		"title": "Biznesingizni <accent>AI agentlar</accent> bilan rivojlantiring va avtomatlashtiring.",
-		"text": "Mijozlarga javob beradigan, lid topadigan va mayda ishlarni bajaradigan tayyor agentlarni oling — yoki brief joylang, kreatorlar siz uchun yaratib berishadi.",
+		"text": "Tayyor AI agentlarni oling — yoki brief joylang, kreatorlar yaratib berishadi.",
 		"searchLabel": "Agentlarni qidirish",
 		"searchPlaceholder": "Agentingiz nima qilishi kerak?",
 		"search": "Agentlarni qidirish",
