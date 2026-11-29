@@ -161,3 +161,11 @@ export const ProductStatus = {
 } as const;
 
 export type ProductStatus = typeof ProductStatus[keyof typeof ProductStatus];
+export const VoiceStatus = {
+  Empty: 'EMPTY',
+  Heard: 'HEARD',
+  LimitReached: 'LIMIT_REACHED',
+  Unavailable: 'UNAVAILABLE'
+} as const;
+
+export type VoiceStatus = typeof VoiceStatus[keyof typeof VoiceStatus];

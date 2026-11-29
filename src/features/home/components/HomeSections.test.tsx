@@ -8,7 +8,14 @@ import { BriefsListQuery } from '@/features/briefs';
 import { CreatorsListQuery } from '@/features/creators';
 import { renderWithProviders } from '@/test/renderWithProviders';
 import { rankMedals } from '@/theme/tokens';
-import { HOME_CATEGORIES, categoryAgentsVariables, homeAgentsVariables, latestBriefsVariables, topCreatorsVariables, type HomeAgentTab } from '../lib/home';
+import {
+	HOME_CATEGORIES,
+	categoryAgentsVariables,
+	homeAgentsVariables,
+	latestBriefsVariables,
+	topCreatorsVariables,
+	type HomeAgentTab,
+} from '../lib/home';
 import { scoreColors } from './bento/tiles';
 import { BriefsFeed, feedLoop } from './BriefsFeed';
 import { CATEGORY_SCROLL_STEP, CategorySlider } from './CategorySlider';
@@ -33,7 +40,11 @@ const agent = (index: number, patch: Record<string, unknown> = {}) => ({
 
 const agentsMock = (variables: Record<string, unknown>, list: unknown[]): MockedResponse => ({
 	request: { query: AgentsListQuery, variables },
-	result: { data: { getProducts: { __typename: 'Products', list, metaCounter: [{ __typename: 'TotalCounter', total: list.length }] } } },
+	result: {
+		data: {
+			getProducts: { __typename: 'Products', list, metaCounter: [{ __typename: 'TotalCounter', total: list.length }] },
+		},
+	},
 });
 
 const creator = (index: number) => ({
@@ -72,16 +83,21 @@ beforeEach(() => {
 describe('CategorySlider', () => {
 	it('shows each category with its top agent names, or an invitation to post a brief', async () => {
 		const mocks = HOME_CATEGORIES.map((category) =>
-			agentsMock(categoryAgentsVariables(category), category === 'SALES' ? [agent(1, { productTitle: 'Lead Scout' }), agent(2, { productTitle: 'Closer' })] : []),
+			agentsMock(
+				categoryAgentsVariables(category),
+				category === 'SALES' ? [agent(1, { productTitle: 'Lead Scout' }), agent(2, { productTitle: 'Closer' })] : [],
+			),
 		);
 		renderWithProviders(<CategorySlider />, { mocks, auth: { status: 'guest' } });
 
 		const list = screen.getByRole('list', { name: 'Agent categories' });
 		expect(within(list).getAllByRole('listitem')).toHaveLength(8);
 		const sales = await within(list).findByRole('link', { name: /Sales/ });
-		await waitFor(() => expect(sales).toHaveTextContent('Agents hereLead Scout, Closer'));
+		await waitFor(() => expect(sales).toHaveTextContent('2 agents'));
+		expect(sales).toHaveTextContent('Lead Scout · Closer');
 		expect(sales).toHaveAttribute('href', '/agents?category=sales');
-		expect(within(list).getByRole('link', { name: /Marketing/ })).toHaveTextContent('No agents yetPost a brief for one');
+		expect(within(list).getByRole('link', { name: /Marketing/ })).toHaveTextContent('No agents yet');
+		expect(within(list).getByRole('link', { name: /Marketing/ })).toHaveTextContent('Post a brief for one');
 	});
 
 	it('scrolls one card per arrow click', async () => {
@@ -92,7 +108,10 @@ describe('CategorySlider', () => {
 
 		await user.click(screen.getByRole('button', { name: 'Next categories' }));
 		await user.click(screen.getByRole('button', { name: 'Previous categories' }));
-		expect(scrollBy.mock.calls).toEqual([[{ left: CATEGORY_SCROLL_STEP, behavior: 'smooth' }], [{ left: -CATEGORY_SCROLL_STEP, behavior: 'smooth' }]]);
+		expect(scrollBy.mock.calls).toEqual([
+			[{ left: CATEGORY_SCROLL_STEP, behavior: 'smooth' }],
+			[{ left: -CATEGORY_SCROLL_STEP, behavior: 'smooth' }],
+		]);
 	});
 });
 
@@ -102,7 +121,10 @@ describe('RankedAgents', () => {
 	it('shows the top list with positions and switches tabs', async () => {
 		const user = userEvent.setup();
 		renderWithProviders(<RankedAgents />, {
-			mocks: [tabMock('top', [agent(1), agent(2)]), tabMock('free', [agent(3, { productTitle: 'Inbox Sorter', productPricing: 'FREE', productPrice: null })])],
+			mocks: [
+				tabMock('top', [agent(1), agent(2)]),
+				tabMock('free', [agent(3, { productTitle: 'Inbox Sorter', productPricing: 'FREE', productPrice: null })]),
+			],
 			auth: { status: 'guest' },
 		});
 
@@ -110,7 +132,10 @@ describe('RankedAgents', () => {
 		const cards = within(top).getAllByRole('listitem');
 		expect(cards).toHaveLength(2);
 		expect(within(cards[0]).getByLabelText('Number 1 in this list')).toBeInTheDocument();
-		expect(within(cards[0]).getByRole('link', { name: 'View Agent 1' })).toHaveAttribute('href', `/agents/${agent(1)._id}`);
+		expect(within(cards[0]).getByRole('link', { name: 'View Agent 1' })).toHaveAttribute(
+			'href',
+			`/agents/${agent(1)._id}`,
+		);
 		expect(within(cards[0]).getByText('by @seed_nova')).toBeInTheDocument();
 		expect(screen.getByRole('tab', { name: 'Top-ranked' })).toHaveAttribute('aria-selected', 'true');
 
@@ -130,13 +155,21 @@ describe('RankedAgents', () => {
 describe('RankedCreators', () => {
 	it('lists the top creators with rank badges and counts', async () => {
 		renderWithProviders(<RankedCreators />, {
-			mocks: [{ request: { query: CreatorsListQuery, variables: topCreatorsVariables() }, result: { data: { getCreators: { __typename: 'Members', list: [creator(0), creator(1)], metaCounter: [] } } } }],
+			mocks: [
+				{
+					request: { query: CreatorsListQuery, variables: topCreatorsVariables() },
+					result: { data: { getCreators: { __typename: 'Members', list: [creator(0), creator(1)], metaCounter: [] } } },
+				},
+			],
 			auth: { status: 'guest' },
 		});
 		const list = await screen.findByRole('list', { name: 'Top Creators' });
 		const cards = within(list).getAllByRole('listitem');
 		expect(within(cards[0]).getByLabelText('Rank 1')).toHaveTextContent('1');
-		expect(within(cards[0]).getByRole('link', { name: 'Creator 0' })).toHaveAttribute('href', `/members/${creator(0)._id}`);
+		expect(within(cards[0]).getByRole('link', { name: 'Creator 0' })).toHaveAttribute(
+			'href',
+			`/members/${creator(0)._id}`,
+		);
 		expect(cards[0]).toHaveTextContent('2 agents1 follower3 likes');
 	});
 
@@ -157,11 +190,19 @@ describe('BriefsFeed', () => {
 
 	it('shows each open brief once to screen readers and Tab', async () => {
 		renderWithProviders(<BriefsFeed />, {
-			mocks: [{ request: { query: BriefsListQuery, variables: latestBriefsVariables() }, result: { data: { getBriefs: { __typename: 'Briefs', list: [brief(0), brief(1)], metaCounter: [] } } } }],
+			mocks: [
+				{
+					request: { query: BriefsListQuery, variables: latestBriefsVariables() },
+					result: { data: { getBriefs: { __typename: 'Briefs', list: [brief(0), brief(1)], metaCounter: [] } } },
+				},
+			],
 			auth: { status: 'guest' },
 		});
 		const links = await screen.findAllByRole('link', { name: /Brief \d/ });
-		expect(links.map((link) => link.getAttribute('href'))).toEqual([`/briefs/${brief(0)._id}`, `/briefs/${brief(1)._id}`]);
+		expect(links.map((link) => link.getAttribute('href'))).toEqual([
+			`/briefs/${brief(0)._id}`,
+			`/briefs/${brief(1)._id}`,
+		]);
 		const hidden = document.querySelectorAll('a[aria-hidden="true"]');
 		expect(hidden).toHaveLength(6);
 		hidden.forEach((link) => expect(link).toHaveAttribute('tabindex', '-1'));
@@ -171,7 +212,12 @@ describe('BriefsFeed', () => {
 
 	it('is left out without open briefs', async () => {
 		const { container } = renderWithProviders(<BriefsFeed />, {
-			mocks: [{ request: { query: BriefsListQuery, variables: latestBriefsVariables() }, result: { data: { getBriefs: { __typename: 'Briefs', list: [], metaCounter: [] } } } }],
+			mocks: [
+				{
+					request: { query: BriefsListQuery, variables: latestBriefsVariables() },
+					result: { data: { getBriefs: { __typename: 'Briefs', list: [], metaCounter: [] } } },
+				},
+			],
 			auth: { status: 'guest' },
 		});
 		await new Promise((resolve) => setTimeout(resolve, 20));
@@ -210,7 +256,9 @@ describe('Faq', () => {
 		await user.click(brief);
 		expect(brief).toHaveAttribute('aria-expanded', 'true');
 		expect(pricing).toHaveAttribute('aria-expanded', 'false');
-		expect(screen.getByRole('region', { name: 'What is a brief?' })).toHaveTextContent(/Budget and deadline are optional/);
+		expect(screen.getByRole('region', { name: 'What is a brief?' })).toHaveTextContent(
+			/Budget and deadline are optional/,
+		);
 
 		await user.click(brief);
 		expect(brief).toHaveAttribute('aria-expanded', 'false');

@@ -230,6 +230,31 @@
 		"limitGuest": "You've used today's free questions. Log in to continue.",
 		"limitMember": "You've used today's questions. Come back tomorrow.",
 		"login": "Log in",
-		"retry": "Try again"
+		"retry": "Try again",
+		"pill": "Ask AI anything",
+		"pillVoice": "Ask AI or start a call",
+		"call": {
+			"start": "Talk to the AI assistant",
+			"hangUp": "End call",
+			"interrupt": "Let me talk",
+			"backToChat": "Back to chat",
+			"phase": {
+				"off": "",
+				"connecting": "Connecting…",
+				"listening": "Listening… just talk",
+				"thinking": "Thinking…",
+				"speaking": "Speaking…",
+				"ended": ""
+			},
+			"ended": {
+				"denied": "The microphone is blocked. Allow it in your browser, or type your question.",
+				"unavailable": "Voice isn't available right now. Please type your question.",
+				"questionsGuest": "You've used today's free questions. Log in to continue.",
+				"questionsMember": "You've used today's questions. Come back tomorrow.",
+				"voiceGuest": "You've used today's voice questions. Log in for more, or type.",
+				"voiceMember": "You've used today's voice questions. You can still type.",
+				"error": "Something went wrong with the call. Please try again or type."
+			}
+		}
 	}
 }

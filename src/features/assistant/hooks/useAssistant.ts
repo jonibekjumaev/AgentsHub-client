@@ -8,6 +8,7 @@ import {
 	previousQuestionOf,
 	remainingOf,
 	toAssistantLocale,
+	type AssistantAnswer,
 	type AssistantTurn,
 } from '../lib/assistant';
 
@@ -21,6 +22,10 @@ export type AssistantState = {
 	retry: (turnId: number) => Promise<void>;
 	/** A new conversation: no turns, no previous question. */
 	reset: () => void;
+	/** D-56: a spoken question and its answer join the conversation as one turn (no request: the call made it). */
+	addTurn: (question: string, answer: AssistantAnswer) => void;
+	/** The question a follow-up is read against, now (the call reads it before each recording). */
+	previousQuestion: () => string | undefined;
 };
 
 /**
@@ -78,5 +83,15 @@ export const useAssistant = (): AssistantState => {
 
 	const reset = useCallback(() => setTurns([]), []);
 
-	return { turns, pending: loading, remaining: remainingOf(turns), ask, retry, reset };
+	const addTurn = useCallback((question: string, answer: AssistantAnswer) => {
+		const id = nextId.current++;
+		const turn: AssistantTurn = { id, question, answer, error: null };
+		// the ref too: the call reads the previous question right after, before React renders
+		turnsRef.current = [...turnsRef.current, turn].slice(-ASSISTANT_TURNS_KEPT);
+		setTurns(turnsRef.current);
+	}, []);
+
+	const previousQuestion = useCallback(() => previousQuestionOf(turnsRef.current), []);
+
+	return { turns, pending: loading, remaining: remainingOf(turns), ask, retry, reset, addTurn, previousQuestion };
 };

@@ -26,6 +26,12 @@ export const env = {
 	/** Public origin of this site: canonical and hreflang URLs (shared/layout/Seo). */
 	siteUrl: requiredUrl('NEXT_PUBLIC_SITE_URL', process.env.NEXT_PUBLIC_SITE_URL),
 	isProduction: process.env.NODE_ENV === 'production',
+	/**
+	 * D-56, development only: show the assistant's phone button even when the API has no speech key, to look at the
+	 * call screens. Without a key the first question ends the call with "Voice isn't available". Never on in production.
+	 */
+	assistantVoicePreview:
+		process.env.NODE_ENV !== 'production' && process.env.NEXT_PUBLIC_ASSISTANT_VOICE_PREVIEW === '1',
 } as const;
 
 export type Env = typeof env;
