@@ -133,7 +133,7 @@ export const shadows = {
 } as const;
 
 /**
- * Home hero (agentshub-hero design): decorative layers, orbit rings and the example agent cards.
+ * Home hero (agentshub-hero design): decorative layers and the example row.
  * Only the hero uses these; everything else in the hero reads the regular colors above.
  */
 export const hero = {
@@ -142,25 +142,11 @@ export const hero = {
 	dotsMask: 'radial-gradient(ellipse 62% 55% at 50% 32%, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 78%)',
 	auroraIndigo: 'rgba(99, 102, 241, 0.2)',
 	auroraSky: 'rgba(56, 189, 248, 0.16)',
-	/** Fades the carousel out at the left and right edges. */
+	/** Fades the example row out at the left and right edges. */
 	edgeMask: 'linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%)',
-	ringDashed: 'rgba(67, 56, 202, 0.22)',
-	ringSolid: 'rgba(67, 56, 202, 0.16)',
-	/** Signal dots travelling on the outer ring: [dot, glow / trail]. */
-	signals: {
-		indigo: ['#4F46E5', 'rgba(79, 70, 229, 0.45)', 'rgba(79, 70, 229, 0.55)', 'rgba(79, 70, 229, 0)'],
-		green: ['#12B76A', 'rgba(18, 183, 106, 0.45)', 'rgba(18, 183, 106, 0.55)', 'rgba(18, 183, 106, 0)'],
-		amber: ['#F79009', 'rgba(247, 144, 9, 0.45)', 'rgba(247, 144, 9, 0.55)', 'rgba(247, 144, 9, 0)'],
-	},
 	liveDot: '#12B76A',
-	livePulse: 'rgba(18, 183, 106, 0.45)',
-	livePulseEnd: 'rgba(18, 183, 106, 0)',
 	badgeBorder: '#DCDDFB',
-	cardRadius: '18px',
-	cardShadow: '0 1px 2px rgba(16, 24, 40, 0.06), 0 14px 34px rgba(55, 48, 163, 0.12)',
-	cardOutput: '#F8F9FC',
-	cardOutputBorder: '#EEF0F6',
-	/** Icon tile per example card: [background, icon color]. */
+	/** Icon tile per example: [background, icon color]. */
 	tints: {
 		indigo: ['#EEF0FF', '#4338CA'],
 		orange: ['#FFF1E6', '#B54708'],
@@ -176,7 +162,6 @@ export const hero = {
 } as const;
 
 export type HeroTint = keyof typeof hero.tints;
-export type HeroSignal = keyof typeof hero.signals;
 
 /**
  * Home page sections (agentshub-home design): the dark "night" sections, the footer, category tints and
@@ -186,31 +171,19 @@ export const home = {
 	night: '#1E1B4B',
 	nightText: '#C7D2FE',
 	nightTextSoft: '#E0E7FF',
-	nightLine: 'rgba(199, 210, 254, 0.18)',
-	nightLineStrong: 'rgba(199, 210, 254, 0.55)',
-	nightFill: 'rgba(255, 255, 255, 0.06)',
 	nightFillStrong: 'rgba(255, 255, 255, 0.12)',
-	nightDots: 'radial-gradient(rgba(199, 210, 254, 0.14) 1px, transparent 1.4px)',
 	nightGlow: 'rgba(129, 140, 248, 0.28)',
-	nightShadow: '0 30px 60px rgba(8, 6, 40, 0.45)',
 	footer: '#101828',
 	footerText: '#CBD5E1',
 	footerMuted: '#98A2B3',
 	footerLine: '#1F2A3D',
 	footerButtonBorder: '#344054',
 	dashedBorder: '#A5ACF0',
-	topBorder: '#C7CBF5',
 	topShadow: '0 18px 40px rgba(55, 48, 163, 0.14)',
 	cardShadow: '0 1px 2px rgba(16, 24, 40, 0.04)',
-	topCreatorBg: '#F5F6FF',
 	rankChip: 'rgba(255, 255, 255, 0.9)',
-	/** Fades a vertically scrolling list in and out at the top and bottom edges. */
-	fadeYFeed: 'linear-gradient(180deg, transparent, #000 10%, #000 88%, transparent)',
 	softLine: 'rgba(16, 24, 40, 0.1)',
-	invoiceNumber: '#067647',
 	heart: '#C01048',
-	/** The demo lead score bar ("What can agents do for you?"): [bar, number]. */
-	scoreHot: ['#C01048', '#C01048'],
 	/** A rank badge after #3 (#1–3 use rankMedals): [background, text]. */
 	medalOther: ['#EAECF0', '#344054'],
 	ctaText: '#E0E7FF',
@@ -265,6 +238,8 @@ export const briefFeed = {
 	openPill: { bg: '#E8F7EF', text: '#067647', dot: '#12B76A' },
 	pastPill: { bg: '#FEF3F2', text: '#B42318', dot: '#F04438' },
 	liveBadge: { bg: 'rgba(18, 183, 106, 0.16)', border: 'rgba(110, 231, 183, 0.35)', text: '#D1FADF', dot: '#32D583' },
+	/** The same badge on a light background (the home briefs section). */
+	liveBadgeLight: { bg: '#E6F4F2', border: '#BFE6DD', text: '#0F766E', dot: '#12B76A' },
 	rowDivider: '#EEF0F4',
 	rowHover: '#FAFAFF',
 	/** Past-deadline rows, when shown. */

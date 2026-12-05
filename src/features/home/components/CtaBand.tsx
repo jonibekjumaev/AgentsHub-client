@@ -10,7 +10,7 @@ const spin = keyframes`
 	to { transform: rotate(360deg); }
 `;
 
-/** Big indigo band: one headline, two paths (post a brief / sell an agent), a slowly turning orbit. */
+/** The page's one strong block, after the FAQ: an indigo band with one headline, two paths (post a brief / sell an agent) and a slowly turning orbit. */
 export const CtaBand = () => {
 	const { t } = useTranslation('home');
 	return (
@@ -22,7 +22,7 @@ export const CtaBand = () => {
 					display: 'flex',
 					flexDirection: 'column',
 					gap: 8,
-					p: 'clamp(36px, 6vw, 72px)',
+					p: 'clamp(32px, 5vw, 60px)',
 					borderRadius: home.radius.band,
 					bgcolor: 'primary.main',
 					color: colors.white,
@@ -55,7 +55,7 @@ export const CtaBand = () => {
 				<SectionTitle
 					id="home-cta"
 					tone="dark"
-					sx={{ position: 'relative', maxWidth: 760, fontSize: 'clamp(38px, 5.4vw, 76px)', lineHeight: 0.98, letterSpacing: '-0.04em' }}
+					sx={{ position: 'relative', maxWidth: 700, fontSize: 'clamp(32px, 4vw, 54px)', lineHeight: 1, letterSpacing: '-0.035em' }}
 				>
 					{t('home:cta.title')}
 				</SectionTitle>

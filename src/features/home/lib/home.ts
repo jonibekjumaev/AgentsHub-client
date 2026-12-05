@@ -5,16 +5,25 @@ import { AgentCategory, BriefStatus, Direction, ProductPricing } from '@/gql/enu
  * Every list is fetched at build / ISR time without a token (public data only).
  */
 export const HOME_AGENTS = 6;
-export const HOME_BRIEFS = 6;
-export const HOME_CREATORS = 6;
-/** Agent names shown on a category card. */
+export const HOME_BRIEFS = 3;
+/** Agent names shown on a category tile. */
 export const CATEGORY_AGENT_NAMES = 3;
+
+/**
+ * Below both of these, a home agent card says "New" instead of "1 like · 2 views": small numbers on a showcase
+ * read as "nobody is here". The agent page always shows the real counts.
+ */
+export const STATS_MIN_LIKES = 10;
+export const STATS_MIN_VIEWS = 100;
+
+export const showsAgentStats = (agent: { productLikes: number; productViews: number }): boolean =>
+	agent.productLikes >= STATS_MIN_LIKES || agent.productViews >= STATS_MIN_VIEWS;
 
 /** The tabs above the home agents grid. */
 export const HOME_AGENT_TABS = ['top', 'newest', 'free'] as const;
-export type HomeAgentTab = (typeof HOME_AGENT_TABS)[number];
+export type HomeAgentTab = typeof HOME_AGENT_TABS[number];
 
-/** Order of the category slider (the same eight the catalog filters by). */
+/** Order of the category tiles (the same eight the catalog filters by). */
 export const HOME_CATEGORIES: AgentCategory[] = [
 	AgentCategory.CustomerSupport,
 	AgentCategory.Sales,
@@ -37,16 +46,21 @@ export const homeAgentsVariables = (tab: HomeAgentTab) => ({
 	},
 });
 
-/** Open briefs only, newest first (the feed shows them as they are; no deadline filter). */
+/**
+ * The newest briefs a creator can still answer: open and not past their deadline (an expired brief on the
+ * home page reads as "this place is dead").
+ */
 export const latestBriefsVariables = () => ({
-	input: { page: 1, limit: HOME_BRIEFS, sort: 'createdAt', direction: Direction.Desc, search: { briefStatus: BriefStatus.Open } },
+	input: {
+		page: 1,
+		limit: HOME_BRIEFS,
+		sort: 'createdAt',
+		direction: Direction.Desc,
+		search: { briefStatus: BriefStatus.Open, hidePastDeadline: true },
+	},
 });
 
-export const topCreatorsVariables = () => ({
-	input: { page: 1, limit: HOME_CREATORS, sort: 'memberRank', direction: Direction.Desc, search: {} },
-});
-
-/** A few top-ranked agent names for one category card. */
+/** A few top-ranked agent names for one category tile. */
 export const categoryAgentsVariables = (category: AgentCategory) => ({
 	input: {
 		page: 1,

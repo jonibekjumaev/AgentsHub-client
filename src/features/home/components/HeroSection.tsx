@@ -1,13 +1,14 @@
 import { useState, type FormEvent } from 'react';
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
-import { Box, Button, Link, OutlinedInput, Typography } from '@mui/material';
+import { Box, Button, Link, OutlinedInput, Typography, useMediaQuery } from '@mui/material';
 import { keyframes } from '@mui/material/styles';
 import { Trans, useTranslation } from 'next-i18next';
 import { agentsHref, parseAgentFilters } from '@/features/agents';
 import { POST_BRIEF_HREF } from '@/features/briefs';
 import { colors, hero, radiusPx } from '@/theme/tokens';
-import { AgentCarousel } from './AgentCarousel';
+import { HeroSamples } from './HeroSamples';
+import { TrustLine } from './TrustLine';
 
 /** Slow drift of the two blurred "aurora" blobs behind the text. */
 const driftA = keyframes`
@@ -26,15 +27,17 @@ const noMotion = { '@media (prefers-reduced-motion: reduce)': { animation: 'none
 const SEARCH_MAX = 100;
 
 /**
- * Home hero (agentshub-hero design): badge, headline, search, the two side links and the turning
- * example-agents carousel, over a glow, a faded dot grid and two drifting aurora blobs.
- * `paused` (the carousel's Pause button) also freezes every CSS animation inside the section.
+ * Home hero: badge, headline, one-line subtitle, search, the two side links, one compact row of example agents,
+ * and the white strip of promises (TrustLine), over a glow, a faded dot grid and two drifting aurora blobs.
+ * Kept to about one screen so the real agents start right below it. `paused` (the example row's Pause button)
+ * also freezes every CSS animation inside the section.
  */
 export const HeroSection = () => {
 	const { t } = useTranslation('home');
 	const router = useRouter();
 	const [text, setText] = useState('');
 	const [paused, setPaused] = useState(false);
+	const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
 
 	const onSubmit = (event: FormEvent) => {
 		event.preventDefault();
@@ -102,8 +105,8 @@ export const HeroSection = () => {
 					maxWidth: 900,
 					mx: 'auto',
 					px: { xs: 4, sm: 6 },
-					pt: { xs: 12, md: 18 },
-					pb: 2,
+					pt: { xs: 10, md: 10 },
+					pb: 0,
 					display: 'flex',
 					flexDirection: 'column',
 					alignItems: 'center',
@@ -175,7 +178,12 @@ export const HeroSection = () => {
 				</Box>
 			</Box>
 
-			<AgentCarousel paused={paused} onTogglePaused={() => setPaused((value) => !value)} />
+			<Box sx={{ mt: 7.5 }}>
+				<HeroSamples paused={paused} reducedMotion={reducedMotion} onTogglePaused={() => setPaused((value) => !value)} />
+			</Box>
+			<Box sx={{ mt: 6.5 }}>
+				<TrustLine />
+			</Box>
 		</Box>
 	);
 };

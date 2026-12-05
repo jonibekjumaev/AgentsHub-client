@@ -12,7 +12,7 @@
 		"search": "Search agents",
 		"postBrief": "Post a brief",
 		"sell": "Sell your agent",
-		"carouselLabel": "Example agents at work",
+		"samplesLabel": "Example agents at work",
 		"caption": "Example tasks agents can run on AgentsHub",
 		"pause": "Pause animation",
 		"running": "Running",
@@ -20,70 +20,60 @@
 		"cards": {
 			"support": {
 				"name": "Support Agent",
-				"category": "Customer Service",
 				"output": "Answered 312 customer questions today",
 				"metricLabel": "Avg reply",
 				"metricValue": "8 sec"
 			},
 			"social": {
 				"name": "Social Media Agent",
-				"category": "Marketing",
 				"output": "Created and scheduled 20 posts this week",
 				"metricLabel": "Reach",
 				"metricValue": "+18%"
 			},
 			"invoice": {
 				"name": "Invoice Agent",
-				"category": "Finance",
 				"output": "Processed 45 invoices automatically",
 				"metricLabel": "Paid",
 				"metricValue": "6 days faster"
 			},
 			"leads": {
 				"name": "Lead Qualifier",
-				"category": "Sales",
 				"output": "Scored 48 new leads, 11 marked hot",
 				"metricLabel": "Hot leads",
 				"metricValue": "+23%"
 			},
 			"inbox": {
 				"name": "Email Inbox Agent",
-				"category": "Productivity",
 				"output": "Sorted 540 emails and drafted 32 replies",
 				"metricLabel": "Time saved",
 				"metricValue": "2.5 hrs/day"
 			},
 			"shop": {
 				"name": "E-commerce Agent",
-				"category": "Online Store",
 				"output": "Recommended products to 900 shoppers",
 				"metricLabel": "Avg order",
 				"metricValue": "+14%"
 			},
 			"scheduler": {
 				"name": "Appointment Scheduler",
-				"category": "Operations",
 				"output": "Booked 27 appointments and sent reminders",
 				"metricLabel": "No-shows",
 				"metricValue": "−35%"
 			},
 			"recruiting": {
 				"name": "Recruiting Agent",
-				"category": "HR",
 				"output": "Screened 120 CVs and shortlisted 8",
 				"metricLabel": "Hiring time",
 				"metricValue": "−50%"
 			},
 			"followUp": {
 				"name": "Sales Follow-up Agent",
-				"category": "Sales",
 				"output": "Sent 64 personalized follow-up messages",
 				"metricLabel": "Meetings booked",
 				"metricValue": "9 this week"
 			},
 			"analyst": {
 				"name": "Business Analyst",
-				"category": "Data & Reports",
 				"output": "Built your weekly sales report",
 				"metricLabel": "Delivered",
 				"metricValue": "Mondays 9:00"
@@ -109,25 +99,7 @@
 		"title": "Agents Category",
 		"text": "Pick what you need done. The same categories work for agents and for briefs.",
 		"listLabel": "Agent categories",
-		"previous": "Previous categories",
-		"next": "Next categories",
-		"noAgents": "No agents yet",
 		"postBrief": "Post a brief for one",
-		"agentCount_one": "{{count}} agent",
-		"agentCount_other": "{{count}} agents",
-		"preview": {
-			"question": "Where is my order?",
-			"answer": "Shipped today, arrives Friday.",
-			"hot": "Hot",
-			"warm": "Warm",
-			"cold": "Cold",
-			"campaign": "Spring sale",
-			"draft": "DRAFT",
-			"trigger": "New order",
-			"action": "Update sheet",
-			"done": "Notify",
-			"lesson": "Lesson 3"
-		},
 		"items": {
 			"CUSTOMER_SUPPORT": "Answer customers around the clock.",
 			"SALES": "Find leads and follow up on time.",
@@ -154,32 +126,30 @@
 		"likes_other": "{{formatted}} likes",
 		"views_one": "{{formatted}} view",
 		"views_other": "{{formatted}} views",
-		"view": "View agent",
-		"viewLabel": "View {{title}}",
 		"loading": "Loading agents…",
 		"errorTitle": "We couldn't load these agents",
 		"emptyTitle": "No agents in this list yet",
 		"emptyText": "List an agent and it starts collecting likes from day one.",
-		"all": "Browse all agents"
+		"all": "Browse all agents",
+		"new": "New",
+		"allCount_one": "Browse {{formatted}} agent",
+		"allCount_other": "Browse all {{formatted}} agents",
+		"slot": {
+			"free": "Have a free agent?",
+			"any": "Built an agent?",
+			"text": "List it and it shows up in this list."
+		}
 	},
 	"briefs": {
 		"title": "Businesses are asking for",
-		"text": "Open briefs from the community. Hover to pause the feed.",
 		"all": "All briefs",
 		"open": "Open",
-		"noComments": "No comments yet"
-	},
-	"creators": {
-		"title": "Top Creators",
-		"text": "Ranked by likes on their agents. Follow a creator to see their new agents first.",
-		"all": "All creators",
-		"position": "Rank {{position}}",
-		"agents_one": "agent",
-		"agents_other": "agents",
-		"followers_one": "follower",
-		"followers_other": "followers",
-		"likes_one": "like",
-		"likes_other": "likes"
+		"noComments": "No comments yet",
+		"listLabel": "Open briefs",
+		"invite": {
+			"title": "Need an agent too?",
+			"text": "Describe the job in a brief and creators see it today."
+		}
 	},
 	"how": {
 		"title": "How AgentsHub works for you",
@@ -187,148 +157,43 @@
 			"title": "For businesses",
 			"step1": {
 				"title": "Search or browse agents",
-				"text": "Filter by category, price type and tags.",
-				"panel": {
-					"kicker": "Search",
-					"title": "Answer customer emails",
-					"rows": [
-						{
-							"k": "HelpDesk Copilot",
-							"v": "$49 / mo"
-						},
-						{
-							"k": "Matches in Customer support",
-							"v": "1 agent"
-						},
-						{
-							"k": "Price types",
-							"v": "Free, one-time, monthly"
-						}
-					],
-					"button": "View agent"
-				}
+				"text": "Filter by category, price type and tags."
 			},
 			"step2": {
 				"title": "No match? Post a brief",
-				"text": "Describe the need. Budget and deadline are optional.",
-				"panel": {
-					"kicker": "New brief",
-					"title": "Shipment status updates in Slack",
-					"rows": [
-						{
-							"k": "Category",
-							"v": "Automation"
-						},
-						{
-							"k": "Budget",
-							"v": "$1,200"
-						},
-						{
-							"k": "Deadline",
-							"v": "Optional"
-						}
-					],
-					"button": "Post brief"
-				}
+				"text": "Describe the need. Budget and deadline are optional."
 			},
 			"step3": {
 				"title": "Contact the creator directly",
-				"text": "Agree on the details by email or WhatsApp.",
-				"panel": {
-					"kicker": "Creator",
-					"title": "Nova Labs",
-					"rows": [
-						{
-							"k": "Email",
-							"v": "Shown after sign-in"
-						},
-						{
-							"k": "WhatsApp",
-							"v": "Shown after sign-in"
-						},
-						{
-							"k": "Agents listed",
-							"v": "3"
-						}
-					],
-					"button": "Contact creator"
-				}
+				"text": "Agree on the details by email or WhatsApp."
+			},
+			"cta": {
+				"primary": "Browse agents",
+				"secondary": "Post a brief",
+				"note": "Signing up is free."
 			}
 		},
 		"creator": {
 			"title": "For creators",
 			"step1": {
 				"title": "List your agent",
-				"text": "Add screenshots, a demo link and a clear price.",
-				"panel": {
-					"kicker": "New listing",
-					"title": "Blog Drafter",
-					"rows": [
-						{
-							"k": "Category",
-							"v": "Content"
-						},
-						{
-							"k": "Price",
-							"v": "$29 / mo"
-						},
-						{
-							"k": "Demo link",
-							"v": "Added"
-						}
-					],
-					"button": "Publish listing"
-				}
+				"text": "Add screenshots, a demo link and a clear price."
 			},
 			"step2": {
 				"title": "Answer open briefs",
-				"text": "Ask questions in the comments, then reach out.",
-				"panel": {
-					"kicker": "Open brief",
-					"title": "Delivery delay analysis",
-					"rows": [
-						{
-							"k": "Budget",
-							"v": "Open to offers"
-						},
-						{
-							"k": "Your comment",
-							"v": "Which carriers do you use?"
-						},
-						{
-							"k": "Comments",
-							"v": "1"
-						}
-					],
-					"button": "Post comment"
-				}
+				"text": "Ask questions in the comments, then reach out."
 			},
 			"step3": {
 				"title": "Grow your rank",
-				"text": "Likes and views from other members move you up each night.",
-				"panel": {
-					"kicker": "Leaderboard",
-					"title": "Pixel Writer is #1 tonight",
-					"rows": [
-						{
-							"k": "Agents",
-							"v": "2"
-						},
-						{
-							"k": "Followers",
-							"v": "3"
-						},
-						{
-							"k": "Likes",
-							"v": "1"
-						}
-					],
-					"button": "See leaderboard"
-				}
+				"text": "Likes and views from other members move you up each night."
+			},
+			"cta": {
+				"primary": "Sell your agent",
+				"secondary": "Open briefs",
+				"note": "Listing is free."
 			}
 		},
-		"sidesLabel": "Choose your side",
-		"example": "Example"
+		"sidesLabel": "Choose your side"
 	},
 	"cta": {
 		"title": "Tell creators what to build next.",
@@ -336,25 +201,6 @@
 		"action": "Post a brief"
 	},
 	"sellAgent": "Sell your agent",
-	"work": {
-		"title": "What can agents do for you?",
-		"chat": {
-			"title": "Answers customers while you sleep"
-		},
-		"leads": {
-			"title": "Finds the leads worth calling"
-		},
-		"calendar": {
-			"title": "Books appointments and sends reminders"
-		},
-		"invoices": {
-			"title": "Sends invoices on time",
-			"thisMonth": "this month"
-		},
-		"cta": {
-			"title": "Built an agent like these?"
-		}
-	},
 	"faq": {
 		"title": "Good questions",
 		"text": "Not covered here? Ask in the community. Creators and businesses answer there.",

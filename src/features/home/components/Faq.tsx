@@ -77,13 +77,13 @@ const FaqItem = ({ id, open, onToggle }: { id: (typeof FAQ_KEYS)[number]; open: 
 	);
 };
 
-/** "Good questions": a short intro on the left, an accordion on the right (first answer open). */
+/** "Good questions": a short intro on the left, an accordion on the right (first answer open). The closing CTA follows it. */
 export const Faq = () => {
 	const { t } = useTranslation('home');
 	const [open, setOpen] = useState<number>(0);
 	return (
-		<Box component="section" aria-labelledby="home-faq" sx={{ bgcolor: 'surface', borderTop: 1, borderColor: 'borderSoft' }}>
-			<Box sx={{ ...frameSx, py: { xs: 16, md: 24 }, display: 'flex', flexWrap: 'wrap', gap: 14 }}>
+		<Box component="section" aria-labelledby="home-faq">
+			<Box sx={{ ...frameSx, pb: { xs: 14, md: 18 }, display: 'flex', flexWrap: 'wrap', gap: 14 }}>
 				<Box sx={{ flex: '1 1 320px', display: 'flex', flexDirection: 'column', gap: 3.5 }}>
 					<SectionTitle id="home-faq">{t('home:faq.title')}</SectionTitle>
 					<Typography sx={{ maxWidth: 340, fontSize: 17, lineHeight: 1.55, color: 'bodySoft' }}>{t('home:faq.text')}</Typography>

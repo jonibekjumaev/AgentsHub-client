@@ -118,6 +118,8 @@ type Documents = {
     "\n\tquery MyFollowingIds($input: FollowInquiry!) {\n\t\tgetMemberFollowings(input: $input) {\n\t\t\tlist {\n\t\t\t\t_id\n\t\t\t\tfollowingId\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n": typeof types.MyFollowingIdsDocument,
     "\n\tquery Followers($input: FollowInquiry!) {\n\t\tgetMemberFollowers(input: $input) {\n\t\t\tlist {\n\t\t\t\t_id\n\t\t\t\tfollowerId\n\t\t\t\tfollowerData {\n\t\t\t\t\t...FollowMember\n\t\t\t\t}\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n": typeof types.FollowersDocument,
     "\n\tquery Followings($input: FollowInquiry!) {\n\t\tgetMemberFollowings(input: $input) {\n\t\t\tlist {\n\t\t\t\t_id\n\t\t\t\tfollowingId\n\t\t\t\tfollowingData {\n\t\t\t\t\t...FollowMember\n\t\t\t\t}\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n": typeof types.FollowingsDocument,
+    "\n\tfragment HomeAgent on Product {\n\t\t...AgentCard\n\t\tproductDesc\n\t}\n": typeof types.HomeAgentFragmentDoc,
+    "\n\tquery HomeAgents($input: ProductsInquiry!) {\n\t\tgetProducts(input: $input) {\n\t\t\tlist {\n\t\t\t\t...HomeAgent\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n": typeof types.HomeAgentsDocument,
     "\n\tfragment NotificationFields on Notification {\n\t\t_id\n\t\tnotificationType\n\t\tnotificationStatus\n\t\tnotificationGroup\n\t\tnotificationTitle\n\t\tnotificationDesc\n\t\tauthorId\n\t\treceiverId\n\t\tproductId\n\t\tbriefId\n\t\tarticleId\n\t\tcreatedAt\n\t\tauthorData {\n\t\t\t_id\n\t\t\tmemberNick\n\t\t\tmemberFullName\n\t\t\tmemberImage\n\t\t}\n\t}\n": typeof types.NotificationFieldsFragmentDoc,
     "\n\tquery NotificationUnreadCount {\n\t\tgetNotificationUnreadCount\n\t}\n": typeof types.NotificationUnreadCountDocument,
     "\n\tquery MyNotifications($input: NotificationsInquiry!) {\n\t\tgetMyNotifications(input: $input) {\n\t\t\tlist {\n\t\t\t\t...NotificationFields\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n": typeof types.MyNotificationsDocument,
@@ -243,6 +245,8 @@ const documents: Documents = {
     "\n\tquery MyFollowingIds($input: FollowInquiry!) {\n\t\tgetMemberFollowings(input: $input) {\n\t\t\tlist {\n\t\t\t\t_id\n\t\t\t\tfollowingId\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n": types.MyFollowingIdsDocument,
     "\n\tquery Followers($input: FollowInquiry!) {\n\t\tgetMemberFollowers(input: $input) {\n\t\t\tlist {\n\t\t\t\t_id\n\t\t\t\tfollowerId\n\t\t\t\tfollowerData {\n\t\t\t\t\t...FollowMember\n\t\t\t\t}\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n": types.FollowersDocument,
     "\n\tquery Followings($input: FollowInquiry!) {\n\t\tgetMemberFollowings(input: $input) {\n\t\t\tlist {\n\t\t\t\t_id\n\t\t\t\tfollowingId\n\t\t\t\tfollowingData {\n\t\t\t\t\t...FollowMember\n\t\t\t\t}\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n": types.FollowingsDocument,
+    "\n\tfragment HomeAgent on Product {\n\t\t...AgentCard\n\t\tproductDesc\n\t}\n": types.HomeAgentFragmentDoc,
+    "\n\tquery HomeAgents($input: ProductsInquiry!) {\n\t\tgetProducts(input: $input) {\n\t\t\tlist {\n\t\t\t\t...HomeAgent\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n": types.HomeAgentsDocument,
     "\n\tfragment NotificationFields on Notification {\n\t\t_id\n\t\tnotificationType\n\t\tnotificationStatus\n\t\tnotificationGroup\n\t\tnotificationTitle\n\t\tnotificationDesc\n\t\tauthorId\n\t\treceiverId\n\t\tproductId\n\t\tbriefId\n\t\tarticleId\n\t\tcreatedAt\n\t\tauthorData {\n\t\t\t_id\n\t\t\tmemberNick\n\t\t\tmemberFullName\n\t\t\tmemberImage\n\t\t}\n\t}\n": types.NotificationFieldsFragmentDoc,
     "\n\tquery NotificationUnreadCount {\n\t\tgetNotificationUnreadCount\n\t}\n": types.NotificationUnreadCountDocument,
     "\n\tquery MyNotifications($input: NotificationsInquiry!) {\n\t\tgetMyNotifications(input: $input) {\n\t\t\tlist {\n\t\t\t\t...NotificationFields\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n": types.MyNotificationsDocument,
@@ -694,6 +698,14 @@ export function graphql(source: "\n\tquery Followers($input: FollowInquiry!) {\n
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n\tquery Followings($input: FollowInquiry!) {\n\t\tgetMemberFollowings(input: $input) {\n\t\t\tlist {\n\t\t\t\t_id\n\t\t\t\tfollowingId\n\t\t\t\tfollowingData {\n\t\t\t\t\t...FollowMember\n\t\t\t\t}\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n"): (typeof documents)["\n\tquery Followings($input: FollowInquiry!) {\n\t\tgetMemberFollowings(input: $input) {\n\t\t\tlist {\n\t\t\t\t_id\n\t\t\t\tfollowingId\n\t\t\t\tfollowingData {\n\t\t\t\t\t...FollowMember\n\t\t\t\t}\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n\tfragment HomeAgent on Product {\n\t\t...AgentCard\n\t\tproductDesc\n\t}\n"): (typeof documents)["\n\tfragment HomeAgent on Product {\n\t\t...AgentCard\n\t\tproductDesc\n\t}\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n\tquery HomeAgents($input: ProductsInquiry!) {\n\t\tgetProducts(input: $input) {\n\t\t\tlist {\n\t\t\t\t...HomeAgent\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n"): (typeof documents)["\n\tquery HomeAgents($input: ProductsInquiry!) {\n\t\tgetProducts(input: $input) {\n\t\t\tlist {\n\t\t\t\t...HomeAgent\n\t\t\t}\n\t\t\tmetaCounter {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

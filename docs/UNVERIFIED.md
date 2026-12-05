@@ -142,7 +142,7 @@ Names taken from Nestar + FRONTEND_MIGRATION.md, not from the live schema.
 - [ ] As CREATOR / USER: `/admin/*` shows the 404 from RequireRole
 
 ### S10 Home, static pages, SEO
-- [ ] `/`: hero search → `/agents?q=…`, category links, top agents / latest briefs / top creators (sections hide when empty)
+- [ ] `/` (compact order): hero search → `/agents?q=…`, the example row pauses; top agents right after the hero (tinted cover without an image, “New” under 10 likes / 100 views, invite card in a short row); category tiles; how it works tabs; open briefs not past their deadline + invite card; FAQ, then the CTA
 - [ ] `/faq`, `/about` in en / ko / uz
 - [ ] `/sitemap.xml` and `/robots.txt` (robots says `Disallow: /` outside production)
 - [ ] Footer links to /faq and /about now resolve

@@ -25,12 +25,14 @@ type Stats = OpenBriefStatsQuery['getOpenBriefStats'];
 
 /**
  * "● 3 briefs open now, $2,450.50 in posted budgets" (D-44). Hidden with no open brief; the budget part is
- * left out when no open brief has a fixed budget. The dot pulses, except under reduced motion.
+ * left out when no open brief has a fixed budget. The dot pulses, except under reduced motion. `tone` picks the
+ * colors for the background it sits on: the dark /briefs search band, or a light section (the home page).
  */
-export const LiveBadge = ({ stats }: { stats: Stats | undefined }) => {
+export const LiveBadge = ({ stats, tone = 'dark' }: { stats: Stats | undefined; tone?: 'dark' | 'light' }) => {
 	const { t } = useTranslation('briefs');
 	const format = useFormat();
 	if (!stats || stats.openNow === 0) return null;
+	const palette = tone === 'light' ? briefFeed.liveBadgeLight : briefFeed.liveBadge;
 	const count = { count: stats.openNow, formatted: format.number(stats.openNow) };
 	return (
 		<Box
@@ -43,11 +45,11 @@ export const LiveBadge = ({ stats }: { stats: Stats | undefined }) => {
 				px: 3.5,
 				py: 1.5,
 				borderRadius: radiusPx.pill,
-				bgcolor: briefFeed.liveBadge.bg,
-				border: `1px solid ${briefFeed.liveBadge.border}`,
+				bgcolor: palette.bg,
+				border: `1px solid ${palette.border}`,
 				fontSize: 14,
 				fontWeight: 600,
-				color: briefFeed.liveBadge.text,
+				color: palette.text,
 			}}
 		>
 			<Box
@@ -58,7 +60,7 @@ export const LiveBadge = ({ stats }: { stats: Stats | undefined }) => {
 					width: 8,
 					height: 8,
 					borderRadius: '50%',
-					bgcolor: briefFeed.liveBadge.dot,
+					bgcolor: palette.dot,
 					'@keyframes briefsLive': { '0%, 100%': { opacity: 1 }, '50%': { opacity: 0.35 } },
 					animation: 'briefsLive 1.6s ease-in-out infinite',
 					'@media (prefers-reduced-motion: reduce)': { animation: 'none' },
