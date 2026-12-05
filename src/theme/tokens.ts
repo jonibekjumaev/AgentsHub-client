@@ -2,6 +2,9 @@
  * Design tokens — docs/DESIGN.md §2. The MUI theme reads only from here.
  */
 
+/** Third-party brand marks shown next to their links (the Telegram contact, D-59). */
+export const brands = { telegram: '#229ED9' } as const;
+
 export const colors = {
 	ground: '#F6F7F9',
 	surface: '#FFFFFF',

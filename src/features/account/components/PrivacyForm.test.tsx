@@ -22,7 +22,7 @@ const accountMock = (memberType: string, memberBrowsePrivately: boolean | null):
 				memberImage: '',
 				memberPhone: '+998901234567',
 				memberEmail: null,
-				memberWhatsapp: null,
+				memberTelegram: null,
 				memberDesc: null,
 				memberBrowsePrivately,
 			},

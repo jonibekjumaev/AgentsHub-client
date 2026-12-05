@@ -23,17 +23,17 @@ type LoadMoreProps = {
 	showingLabel: string;
 	shown: number;
 	total: number;
-	/** Results of this page still hidden; 0 shows the pagination instead of the button. */
-	hidden: number;
-	showMoreLabel: string;
-	onShowMore: () => void;
+	/** Results of this page still hidden; 0 (or none: a page shown whole) shows the pagination instead of the button. */
+	hidden?: number;
+	showMoreLabel?: string;
+	onShowMore?: () => void;
 	page: number;
 	pageCount: number;
 	getHref: (page: number) => string;
 };
 
 /** Below the results: "Showing X of Y", a thin progress bar, then "Show N more" or the page links. */
-export const LoadMore = ({ showingLabel, shown, total, hidden, showMoreLabel, onShowMore, page, pageCount, getHref }: LoadMoreProps) => (
+export const LoadMore = ({ showingLabel, shown, total, hidden = 0, showMoreLabel, onShowMore, page, pageCount, getHref }: LoadMoreProps) => (
 	<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3.5, pt: 3 }}>
 		<Typography sx={{ fontSize: 14, color: 'bodySoft' }}>{showingLabel}</Typography>
 		<Box aria-hidden="true" sx={{ width: 220, height: 4, borderRadius: '999px', bgcolor: 'border', overflow: 'hidden' }}>

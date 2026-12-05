@@ -28,7 +28,6 @@
 		"priceHint": "Applies to one-time and monthly prices. Free and custom agents are left out.",
 		"priceDisabledHint": "Free and custom agents have no price. Pick one-time or subscription to filter by price.",
 		"priceRangeError": "Min must not be greater than max.",
-		"tags": "Tags",
 		"tagPlaceholder": "Add a tag and press Enter",
 		"tagHint": "Agents must have every tag you add.",
 		"tagLimit": "You can add up to {{max}} tags.",
@@ -41,10 +40,9 @@
 	},
 	"card": {
 		"by": "by @{{nick}}",
-		"likes_one": "{{count}} like",
-		"likes_other": "{{count}} likes",
 		"views_one": "{{formatted}} view",
-		"views_other": "{{formatted}} views"
+		"views_other": "{{formatted}} views",
+		"tags": "Tags"
 	},
 	"empty": {
 		"pageTitle": "This page is empty",
@@ -100,11 +98,11 @@
 		},
 		"contacts": {
 			"guestTitle": "Contacts are for members",
-			"guestText": "Log in to see this creator’s email and WhatsApp. It keeps creators safe from spam.",
+			"guestText": "Log in to see this creator’s email and Telegram. It keeps creators safe from spam.",
 			"login": "Log in to contact",
 			"loading": "Loading contacts…",
 			"email": "Email",
-			"whatsapp": "WhatsApp",
+			"telegram": "Telegram",
 			"visible": "Visible because you are signed in.",
 			"none": "This creator hasn’t added contact details yet.",
 			"error": "We couldn’t load the contacts"
@@ -247,9 +245,6 @@
 		"all": "All",
 		"maxPrice": "Max price",
 		"anyPrice": "Any",
-		"layout": "Layout",
-		"grid": "Grid view",
-		"list": "List view",
 		"pricing": {
 			"FREE": "Free",
 			"ONE_TIME": "One-time",
@@ -258,14 +253,24 @@
 		}
 	},
 	"catalog": {
-		"open": "Open",
+		"row": {
+			"demo": "Live demo",
+			"updated": "Updated {{when}}",
+			"comments_one": "{{count}} comment",
+			"comments_other": "{{count}} comments",
+			"details": "View details",
+			"pricing": {
+				"FREE": "Free to use",
+				"ONE_TIME": "One-time payment",
+				"SUBSCRIPTION": "Monthly subscription",
+				"CUSTOM": "Quoted per project"
+			}
+		},
 		"like_one": "Like {{title}}, {{count}} like",
 		"like_other": "Like {{title}}, {{count}} likes",
 		"unlike_one": "Unlike {{title}}, {{count}} like",
 		"unlike_other": "Unlike {{title}}, {{count}} likes",
-		"showing": "Showing {{shown}} of {{total}}",
-		"showMore_one": "Show {{count}} more",
-		"showMore_other": "Show {{count}} more",
+		"showing": "Showing {{from}}–{{to}} of {{total}}",
 		"results_one": "agent",
 		"results_other": "agents",
 		"resultsFor_one": "agent for “{{text}}”",

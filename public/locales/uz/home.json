@@ -84,7 +84,7 @@
 		"label": "Nega AgentsHub",
 		"contacts": {
 			"title": "Kontaktlar maxfiy.",
-			"short": "Email va WhatsApp faqat tizimga kirgan aʼzolarga koʻrinadi."
+			"short": "Email va Telegram faqat tizimga kirgan aʼzolarga koʻrinadi."
 		},
 		"pricing": {
 			"title": "Aniq narxlar.",
@@ -121,17 +121,10 @@
 			"newest": "Eng yangi",
 			"free": "Bepul"
 		},
-		"position": "Bu roʻyxatda {{position}}-oʻrin",
-		"by": "@{{nick}} tomonidan",
-		"likes_one": "{{formatted}} layk",
-		"likes_other": "{{formatted}} layk",
-		"views_one": "{{formatted}} koʻrish",
-		"views_other": "{{formatted}} koʻrish",
 		"loading": "Agentlar yuklanmoqda…",
 		"errorTitle": "Bu agentlarni yuklab boʻlmadi",
 		"emptyTitle": "Bu roʻyxatda hali agent yoʻq",
 		"emptyText": "Agent joylang — u birinchi kundan layk yigʻa boshlaydi.",
-		"new": "Yangi",
 		"allCount_one": "Barcha {{formatted}} ta agent",
 		"allCount_other": "Barcha {{formatted}} ta agent",
 		"slot": {
@@ -165,7 +158,7 @@
 			},
 			"step3": {
 				"title": "Kreator bilan bogʻlaning",
-				"text": "Tafsilotlarni email yoki WhatsApp orqali kelishing."
+				"text": "Tafsilotlarni email yoki Telegram orqali kelishing."
 			},
 			"cta": {
 				"primary": "Agentlarni koʻrish",
@@ -211,7 +204,7 @@
 				"a": "Har bir agent bepul, bir martalik, oylik yoki kelishilgan, doim USD da. Yakuniy tafsilotlarni kreator bilan toʻgʻridan-toʻgʻri kelishasiz."
 			},
 			"contacts": {
-				"q": "Email va WhatsApp ni kim koʻradi?",
+				"q": "Email va Telegramni kim koʻradi?",
 				"a": "Faqat tizimga kirgan aʼzolar. Kirmagan mehmonlar kontaktlaringizni hech qachon koʻrmaydi."
 			},
 			"ranking": {

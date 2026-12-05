@@ -12,7 +12,7 @@ export const MeQuery = graphql(`
 			memberImage
 			memberPhone
 			memberEmail
-			memberWhatsapp
+			memberTelegram
 		}
 	}
 `);

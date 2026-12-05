@@ -36,12 +36,6 @@
 			"menuLabel": "{{title}} uchun amallar",
 			"viewPublic": "Ommaviy sahifani koʻrish"
 		},
-		"top": {
-			"title": "Eng koʻp koʻrilgan agentlar",
-			"subtitle": "Chiziqlar har bir agentni eng koʻp koʻrilgani bilan solishtiradi.",
-			"loading": "Top agentlar yuklanmoqda…",
-			"paused": "Toʻxtatilgan"
-		},
 		"steps": {
 			"title": "Keyingi qadamlar",
 			"progress": "{{total}} tadan {{done}} tasi bajarildi",
@@ -50,7 +44,7 @@
 			"items": {
 				"photo": "Profil rasmini qoʻshing",
 				"bio": "Qisqa bio yozing",
-				"contact": "WhatsApp yoki e-mail qoʻshing",
+				"contact": "Telegram yoki e-mail qoʻshing",
 				"agent": "Birinchi agentingizni qoʻshing",
 				"article": "Birinchi maqolangizni yozing"
 			}

@@ -9,18 +9,18 @@ describe('aiWriting (D-58)', () => {
 	});
 
 	it('sends only what the brief form already holds, trimmed', () => {
-		expect(toBriefDraftInput('  lost orders on WhatsApp ', { title: '  ', content: '' }, AssistantLocale.Uz)).toEqual({
-			notes: 'lost orders on WhatsApp',
+		expect(toBriefDraftInput('  lost orders on Telegram ', { title: '  ', content: '' }, AssistantLocale.Uz)).toEqual({
+			notes: 'lost orders on Telegram',
 			locale: 'UZ',
 		});
 		expect(
 			toBriefDraftInput(
-				'lost orders on WhatsApp',
+				'lost orders on Telegram',
 				{ title: ' Order bot ', content: 'We bake cakes.' },
 				AssistantLocale.En,
 			),
 		).toEqual({
-			notes: 'lost orders on WhatsApp',
+			notes: 'lost orders on Telegram',
 			locale: 'EN',
 			currentTitle: 'Order bot',
 			currentContent: 'We bake cakes.',

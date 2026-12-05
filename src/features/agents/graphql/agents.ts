@@ -1,6 +1,10 @@
 import { graphql } from '@/gql';
 
-/** What an AgentCard shows (DESIGN §3). Public fields only: no contacts. */
+/**
+ * What an AgentCard shows: category, title, description, tags, demo, creator and price. productImages and
+ * productViews are not on the card itself; the creator's agent table (ProfileAgents) reads them from this fragment.
+ * Public fields only: no contacts.
+ */
 export const AgentCardFragment = graphql(`
 	fragment AgentCard on Product {
 		_id
@@ -8,12 +12,16 @@ export const AgentCardFragment = graphql(`
 		productCategory
 		productPricing
 		productPrice
+		productDesc
+		productTags
+		productDemoUrl
 		productImages
 		productLikes
 		productViews
 		memberData {
 			_id
 			memberNick
+			memberImage
 		}
 	}
 `);
@@ -32,26 +40,16 @@ export const AgentsListQuery = graphql(`
 	}
 `);
 
-/** One result of the /agents catalog: the card fields plus a description line and the caller's like. */
+/** One row of the /agents catalog: the card fields, comments, last update and the caller's like. */
 export const CatalogAgentFragment = graphql(`
 	fragment CatalogAgent on Product {
-		_id
-		productTitle
-		productCategory
-		productPricing
-		productPrice
-		productDesc
-		productImages
-		productLikes
-		productViews
+		...AgentCard
+		productComments
+		updatedAt
 		meLiked {
 			memberId
 			likeRefId
 			myFavorite
-		}
-		memberData {
-			_id
-			memberNick
 		}
 	}
 `);

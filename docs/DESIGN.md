@@ -147,7 +147,7 @@ Uploaded image replaces initials.
 
 ## 4. Content rules
 
-- **Contacts** (phone, email, WhatsApp) render only for logged-in ACTIVE members, with caption
+- **Contacts** (phone, email, Telegram) render only for logged-in ACTIVE members, with caption
   "Visible because you are signed in." Guests see a "Log in to see contacts" prompt instead (D-07/D-23).
 - **Login error** is always the single message "Wrong member nick or password." (D-27).
 - **Plain text only** for descriptions, briefs, articles, comments. Render with `white-space: pre-line`, no HTML.

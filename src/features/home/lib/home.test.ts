@@ -1,17 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import {
-	STATS_MIN_LIKES,
-	STATS_MIN_VIEWS,
-	categoryAgentsVariables,
-	homeAgentsVariables,
-	latestBriefsVariables,
-	showsAgentStats,
-} from './home';
+import { categoryAgentsVariables, homeAgentsVariables, latestBriefsVariables } from './home';
 
 describe('home list variables', () => {
-	it('asks for six agents per tab: ranked, newest, free', () => {
+	it('asks for eight agents per tab: ranked, newest, free', () => {
 		expect(homeAgentsVariables('top')).toEqual({
-			input: { page: 1, limit: 6, sort: 'productRank', direction: 'DESC', search: {} },
+			input: { page: 1, limit: 8, sort: 'productRank', direction: 'DESC', search: {} },
 		});
 		expect(homeAgentsVariables('newest').input.sort).toBe('createdAt');
 		expect(homeAgentsVariables('free').input).toMatchObject({ sort: 'productRank', search: { pricingList: ['FREE'] } });
@@ -36,11 +29,3 @@ describe('home list variables', () => {
 	});
 });
 
-describe('showsAgentStats', () => {
-	it('shows the counts from 10 likes or 100 views, otherwise the card says "New"', () => {
-		expect(showsAgentStats({ productLikes: 1, productViews: 3 })).toBe(false);
-		expect(showsAgentStats({ productLikes: STATS_MIN_LIKES - 1, productViews: STATS_MIN_VIEWS - 1 })).toBe(false);
-		expect(showsAgentStats({ productLikes: STATS_MIN_LIKES, productViews: 0 })).toBe(true);
-		expect(showsAgentStats({ productLikes: 0, productViews: STATS_MIN_VIEWS })).toBe(true);
-	});
-});

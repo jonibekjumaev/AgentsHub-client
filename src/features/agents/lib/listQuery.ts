@@ -8,15 +8,13 @@ import type { ProductsInquiry } from '@/gql/graphql';
  * URL query ⇄ AgentFilters ⇄ getProducts input, used by getServerSideProps and the page alike,
  * so the SSR cache entry and the browser query always have identical variables.
  *
- * URL shape: ?q=support&category=customer-support&pricing=subscription&min=10&max=100&tag=telegram&sort=rank&page=2&view=list
+ * URL shape: ?q=support&category=customer-support&pricing=subscription&min=10&max=100&tag=telegram&sort=rank&page=2
  * Lists repeat the key (category=sales&category=marketing); a comma list is accepted too.
  * Any invalid value falls back to its default on its own — one bad param never resets the others.
  */
 
-/** One page of /agents: 20 agents + the "Post a brief" tile = 7 full rows of 3. */
-export const AGENTS_PAGE_SIZE = 20;
-/** Shown before "Show more" opens the rest of the page (3 rows of 3). */
-export const AGENTS_FIRST_SHOWN = 9;
+/** One page of /agents: 15 agents, one per row (each is read in full), then the page links. */
+export const AGENTS_PAGE_SIZE = 15;
 /** The max-price slider: 0 … 1000 in steps of 10; the far end means "any price". */
 export const PRICE_SLIDER_MAX = 1000;
 export const PRICE_SLIDER_STEP = 10;
@@ -275,10 +273,3 @@ export const agentsListVariables = (filters: AgentFilters) => ({ input: toProduc
  * those reuses the cached counts.
  */
 export const agentFacetsVariables = (filters: AgentFilters) => ({ input: toProductsInquiry(filters).search });
-
-// ---------- layout (not a filter: it never resets the page) ----------
-
-export const AGENT_VIEWS = ['grid', 'list'] as const;
-export type AgentView = (typeof AGENT_VIEWS)[number];
-
-export const parseAgentView = (query: ParsedUrlQuery): AgentView => (single(query.view) === 'list' ? 'list' : 'grid');

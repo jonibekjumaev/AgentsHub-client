@@ -18,10 +18,10 @@ const member: Me = {
 	memberImage: '',
 	memberPhone: '+998901234567',
 	memberEmail: null,
-	memberWhatsapp: null,
+	memberTelegram: null,
 };
 
-const viewerMock = (memberEmail: string | null, memberWhatsapp: string | null): MockedResponse => ({
+const viewerMock = (memberEmail: string | null, memberTelegram: string | null): MockedResponse => ({
 	request: { query: AgentViewerQuery, variables: { productId: AGENT_ID } },
 	result: {
 		data: {
@@ -30,7 +30,7 @@ const viewerMock = (memberEmail: string | null, memberWhatsapp: string | null): 
 				_id: AGENT_ID,
 				productViews: 2301,
 				meLiked: [],
-				memberData: { __typename: 'Member', _id: CREATOR_ID, memberEmail, memberWhatsapp },
+				memberData: { __typename: 'Member', _id: CREATOR_ID, memberEmail, memberTelegram },
 			},
 		},
 	},
@@ -62,13 +62,13 @@ describe('CreatorContacts', () => {
 	it('loads and links the contacts for a signed-in member', async () => {
 		renderWithProviders(<CreatorContacts agentId={AGENT_ID} />, {
 			auth: { status: 'member', me: member },
-			mocks: [viewerMock('hello@nova.dev', '+998901112233')],
+			mocks: [viewerMock('hello@nova.dev', 'nova_labs')],
 		});
 
 		expect(screen.getByRole('status', { name: 'Loading contacts…' })).toBeInTheDocument();
 		const email = await screen.findByRole('link', { name: 'hello@nova.dev' });
 		expect(email).toHaveAttribute('href', 'mailto:hello@nova.dev');
-		expect(screen.getByRole('link', { name: '+998901112233' })).toHaveAttribute('href', 'https://wa.me/998901112233');
+		expect(screen.getByRole('link', { name: '@nova_labs' })).toHaveAttribute('href', 'https://t.me/nova_labs');
 		expect(screen.getByText('Visible because you are signed in.')).toBeInTheDocument();
 	});
 

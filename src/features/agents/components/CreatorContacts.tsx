@@ -1,12 +1,12 @@
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
 import { Box, Button, Link, Skeleton, Stack, Typography } from '@mui/material';
-import { LockOutlined as LockOutlinedIcon, MailOutline as MailOutlineIcon, WhatsApp as WhatsAppIcon } from '@mui/icons-material';
+import { LockOutlined as LockOutlinedIcon, MailOutline as MailOutlineIcon, Telegram as TelegramIcon } from '@mui/icons-material';
 import { useTranslation } from 'next-i18next';
+import { telegramHandle, telegramHref } from '@/shared/lib/telegram';
 import { ErrorState } from '@/shared/ui/ErrorState';
-import { radiusPx } from '@/theme/tokens';
+import { brands, radiusPx } from '@/theme/tokens';
 import { useAgentViewer } from '../hooks/useAgentViewer';
-import { whatsappHref } from '../lib/detail';
 
 const boxSx = {
 	display: 'flex',
@@ -50,7 +50,7 @@ const GuestPrompt = () => {
 	);
 };
 
-/** Members: the creator's email / WhatsApp, fetched in the browser with the token (CLAUDE.md rule 11). */
+/** Members: the creator's email / Telegram, fetched in the browser with the token (CLAUDE.md rule 11). */
 const MemberContacts = ({ viewer }: { viewer: ReturnType<typeof useAgentViewer> }) => {
 	const { t } = useTranslation('agents');
 	const { data, error, refetch } = viewer;
@@ -61,8 +61,8 @@ const MemberContacts = ({ viewer }: { viewer: ReturnType<typeof useAgentViewer> 
 	}
 
 	const email = data?.getProduct.memberData?.memberEmail;
-	const whatsapp = data?.getProduct.memberData?.memberWhatsapp;
-	if (!email && !whatsapp) {
+	const telegram = data?.getProduct.memberData?.memberTelegram;
+	if (!email && !telegram) {
 		return (
 			<Box sx={boxSx}>
 				<Typography variant="meta" sx={{ color: 'bodySoft' }}>
@@ -96,12 +96,12 @@ const MemberContacts = ({ viewer }: { viewer: ReturnType<typeof useAgentViewer> 
 						`mailto:${email}`,
 						email,
 					)}
-				{whatsapp &&
+				{telegram &&
 					row(
-						<WhatsAppIcon aria-hidden="true" sx={{ color: 'success.main', fontSize: 20 }} />,
-						t('agents:detail.contacts.whatsapp'),
-						whatsappHref(whatsapp),
-						whatsapp,
+						<TelegramIcon aria-hidden="true" sx={{ color: brands.telegram, fontSize: 20 }} />,
+						t('agents:detail.contacts.telegram'),
+						telegramHref(telegram),
+						telegramHandle(telegram),
 					)}
 			</Box>
 			<Typography variant="caption" component="p">

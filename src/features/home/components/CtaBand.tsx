@@ -4,7 +4,7 @@ import { keyframes } from '@mui/material/styles';
 import { useTranslation } from 'next-i18next';
 import { POST_BRIEF_HREF } from '@/features/briefs';
 import { colors, home } from '@/theme/tokens';
-import { SectionTitle, focusRingSx, frameSx, noMotionSx } from './kit';
+import { Reveal, SectionTitle, focusRingSx, frameSx, noMotionSx } from './kit';
 
 const spin = keyframes`
 	to { transform: rotate(360deg); }
@@ -15,7 +15,7 @@ export const CtaBand = () => {
 	const { t } = useTranslation('home');
 	return (
 		<Box component="section" aria-labelledby="home-cta" sx={{ ...frameSx, pb: { xs: 16, md: 24 } }}>
-			<Box
+			<Reveal
 				sx={{
 					position: 'relative',
 					overflow: 'hidden',
@@ -89,7 +89,7 @@ export const CtaBand = () => {
 						</Button>
 					</Box>
 				</Box>
-			</Box>
+			</Reveal>
 		</Box>
 	);
 };

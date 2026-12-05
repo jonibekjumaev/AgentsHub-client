@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { briefHref, isDeadlinePassed, isObjectId, summarize, whatsappHref } from './detail';
+import { briefHref, isDeadlinePassed, isObjectId, summarize } from './detail';
 
 describe('brief detail helpers', () => {
 	it('checks ids and builds links', () => {
 		expect(isObjectId('6ac7992dd87bde19b9216d01')).toBe(true);
 		expect(isObjectId('nope')).toBe(false);
 		expect(briefHref('6ac7992dd87bde19b9216d01')).toBe('/briefs/6ac7992dd87bde19b9216d01');
-		expect(whatsappHref('+998 90 123-45-67')).toBe('https://wa.me/998901234567');
 	});
 
 	it('summarizes to one line at a word', () => {

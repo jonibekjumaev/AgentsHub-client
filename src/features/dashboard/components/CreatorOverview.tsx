@@ -11,7 +11,7 @@ import {
 	VisibilityOutlined as VisibilityOutlinedIcon,
 } from '@mui/icons-material';
 import { useTranslation } from 'next-i18next';
-import { CreatorAgentsQuery, NEW_AGENT_PATH, RecentAgents, TopAgents, myAgentsVariables } from '@/features/agents';
+import { CreatorAgentsQuery, NEW_AGENT_PATH, RecentAgents, myAgentsVariables } from '@/features/agents';
 import { NEW_ARTICLE_PATH } from '@/features/community';
 import { useFormat } from '@/shared/lib/format';
 import { EmptyState } from '@/shared/ui/EmptyState';
@@ -177,31 +177,21 @@ export const CreatorOverview = () => {
 				</Box>
 			)}
 
-			{me && !hasAgents ? (
-				<Box sx={{ display: 'grid', gap: 5, gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, 1fr) 340px' } }}>
-					<EmptyState
-						icon={<SmartToyOutlinedIcon />}
-						title={t('dashboard:myAgents.empty.title')}
-						text={t('dashboard:myAgents.empty.text')}
-						action={{ label: t('dashboard:myAgents.empty.action'), href: NEW_AGENT_PATH }}
-					/>
+			{/* The agents (or the invitation to list one) across the full width, the next steps under them. */}
+			{me ? (
+				<Stack spacing={5}>
+					{hasAgents ? (
+						<RecentAgents />
+					) : (
+						<EmptyState
+							icon={<SmartToyOutlinedIcon />}
+							title={t('dashboard:myAgents.empty.title')}
+							text={t('dashboard:myAgents.empty.text')}
+							action={{ label: t('dashboard:myAgents.empty.action'), href: NEW_AGENT_PATH }}
+						/>
+					)}
 					<NextSteps items={steps} />
-				</Box>
-			) : me ? (
-				<Box
-					sx={{
-						display: 'grid',
-						gap: 5,
-						alignItems: 'start',
-						gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, 1fr) 340px' },
-					}}
-				>
-					<RecentAgents />
-					<Stack spacing={5}>
-						<TopAgents />
-						<NextSteps items={steps} />
-					</Stack>
-				</Box>
+				</Stack>
 			) : null}
 		</Stack>
 	);

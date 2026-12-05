@@ -7,11 +7,10 @@ import { FilterToolbar, type FacetCounts } from './FilterToolbar';
 
 const renderToolbar = (filters: Partial<AgentFilters> = {}, counts: FacetCounts = null) => {
 	const onChange = vi.fn();
-	const onView = vi.fn();
-	renderWithProviders(<FilterToolbar filters={{ ...DEFAULT_FILTERS, ...filters }} onChange={onChange} counts={counts} view="grid" onView={onView} />, {
+	renderWithProviders(<FilterToolbar filters={{ ...DEFAULT_FILTERS, ...filters }} onChange={onChange} counts={counts} />, {
 		auth: { status: 'guest' },
 	});
-	return { onChange, onView };
+	return { onChange };
 };
 
 const slider = () => screen.getByRole('slider');
@@ -68,13 +67,5 @@ describe('FilterToolbar', () => {
 	it('disables the max price when only Free / Custom are picked (D-03)', () => {
 		renderToolbar({ pricing: ['FREE', 'CUSTOM'] });
 		expect(slider()).toBeDisabled();
-	});
-
-	it('switches the layout', async () => {
-		const user = userEvent.setup();
-		const { onView } = renderToolbar();
-		expect(screen.getByRole('button', { name: 'Grid view' })).toHaveAttribute('aria-pressed', 'true');
-		await user.click(screen.getByRole('button', { name: 'List view' }));
-		expect(onView).toHaveBeenCalledWith('list');
 	});
 });

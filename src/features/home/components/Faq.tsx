@@ -4,7 +4,7 @@ import { Box, Button, ButtonBase, Typography } from '@mui/material';
 import { Add as AddIcon } from '@mui/icons-material';
 import { useTranslation } from 'next-i18next';
 import { colors } from '@/theme/tokens';
-import { SectionTitle, focusRingSx, frameSx, outlineButtonSx } from './kit';
+import { Reveal, SectionTitle, focusRingSx, frameSx, outlineButtonSx } from './kit';
 
 export const FAQ_KEYS = ['pricing', 'contacts', 'ranking', 'brief', 'sell'] as const;
 
@@ -84,18 +84,18 @@ export const Faq = () => {
 	return (
 		<Box component="section" aria-labelledby="home-faq">
 			<Box sx={{ ...frameSx, pb: { xs: 14, md: 18 }, display: 'flex', flexWrap: 'wrap', gap: 14 }}>
-				<Box sx={{ flex: '1 1 320px', display: 'flex', flexDirection: 'column', gap: 3.5 }}>
+				<Reveal sx={{ flex: '1 1 320px', display: 'flex', flexDirection: 'column', gap: 3.5 }}>
 					<SectionTitle id="home-faq">{t('home:faq.title')}</SectionTitle>
 					<Typography sx={{ maxWidth: 340, fontSize: 17, lineHeight: 1.55, color: 'bodySoft' }}>{t('home:faq.text')}</Typography>
 					<Button component={NextLink} href="/community" variant="outlined" sx={{ ...outlineButtonSx, alignSelf: 'flex-start', mt: 1.5, ...focusRingSx }}>
 						{t('home:faq.community')}
 					</Button>
-				</Box>
-				<Box sx={{ flex: '999 1 560px', minWidth: 0, borderTop: 1, borderColor: 'border' }}>
+				</Reveal>
+				<Reveal delay={0.15} sx={{ flex: '999 1 560px', minWidth: 0, borderTop: 1, borderColor: 'border' }}>
 					{FAQ_KEYS.map((id, index) => (
 						<FaqItem key={id} id={id} open={open === index} onToggle={() => setOpen(open === index ? -1 : index)} />
 					))}
-				</Box>
+				</Reveal>
 			</Box>
 		</Box>
 	);

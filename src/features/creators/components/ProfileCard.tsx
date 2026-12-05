@@ -12,7 +12,7 @@ import {
 	LockOutlined as LockOutlinedIcon,
 	MailOutline as MailOutlineIcon,
 	VisibilityOutlined as VisibilityOutlinedIcon,
-	WhatsApp as WhatsAppIcon,
+	Telegram as TelegramIcon,
 } from '@mui/icons-material';
 import { useTranslation } from 'next-i18next';
 import { useAuth } from '@/auth';
@@ -21,11 +21,12 @@ import { InviteToBriefButton } from '@/features/offers';
 import { MemberStatus, MemberType } from '@/gql/enums';
 import type { MemberProfileQuery as MemberProfileData } from '@/gql/graphql';
 import { useFormat } from '@/shared/lib/format';
+import { telegramHandle, telegramHref } from '@/shared/lib/telegram';
 import { Avatar } from '@/shared/ui/Avatar';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { useToast } from '@/shared/ui/toast';
 import { visuallyHidden } from '@/shared/ui/visuallyHidden';
-import { gradients, radiusPx, shadows } from '@/theme/tokens';
+import { brands, gradients, radiusPx, shadows } from '@/theme/tokens';
 import { MemberViewerQuery } from '../graphql/creators';
 
 type Member = MemberProfileData['getMember'];
@@ -144,8 +145,8 @@ const ContactsBox = ({ viewer }: { viewer: Viewer }) => {
 		if (viewer.error) return <ErrorState error={viewer.error} title={t('creators:profile.contacts.error')} onRetry={() => void viewer.refetch()} />;
 		return <Skeleton variant="rounded" height={72} aria-hidden="true" />;
 	}
-	const { memberEmail: email, memberWhatsapp: whatsapp } = viewer.data.getMember;
-	if (!email && !whatsapp) {
+	const { memberEmail: email, memberTelegram: telegram } = viewer.data.getMember;
+	if (!email && !telegram) {
 		return (
 			<Box sx={contactBoxSx}>
 				<Typography variant="body2" sx={{ color: 'bodySoft' }}>
@@ -156,12 +157,12 @@ const ContactsBox = ({ viewer }: { viewer: Viewer }) => {
 	}
 	return (
 		<Box sx={contactBoxSx}>
-			{whatsapp && (
+			{telegram && (
 				<ContactRow
-					icon={<WhatsAppIcon />}
-					label={t('creators:profile.contacts.whatsapp')}
-					value={whatsapp}
-					href={`https://wa.me/${whatsapp.replace(/\D/g, '')}`}
+					icon={<TelegramIcon sx={{ color: brands.telegram }} />}
+					label={t('creators:profile.contacts.telegram')}
+					value={telegramHandle(telegram)}
+					href={telegramHref(telegram)}
 				/>
 			)}
 			{email && <ContactRow icon={<MailOutlineIcon />} label={t('creators:profile.contacts.email')} value={email} href={`mailto:${email}`} />}

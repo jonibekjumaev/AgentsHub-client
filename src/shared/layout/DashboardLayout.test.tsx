@@ -17,7 +17,7 @@ const member = (memberType: Me['memberType']): Me => ({
 	memberImage: '',
 	memberPhone: '+998901234567',
 	memberEmail: null,
-	memberWhatsapp: null,
+	memberTelegram: null,
 });
 
 const countsOf = (chatUnread: number): MockedResponse => ({

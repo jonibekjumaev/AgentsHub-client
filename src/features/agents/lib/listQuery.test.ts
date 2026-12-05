@@ -5,7 +5,6 @@ import {
 	DEFAULT_FILTERS,
 	PRICE_MAX,
 	agentFacetsVariables,
-	parseAgentView,
 	agentsHref,
 	defaultAgentSort,
 	sortForText,
@@ -230,18 +229,6 @@ describe('agentFacetsVariables (D-43)', () => {
 		const current = filters({ text: 'bot', categories: ['SALES'], pricing: ['FREE'], sort: 'rank', page: 3 });
 		expect(agentFacetsVariables(current)).toEqual({ input: toProductsInquiry(current).search });
 		expect(agentFacetsVariables(filters({ sort: 'views', page: 2 }))).toEqual({ input: {} });
-	});
-});
-
-describe('parseAgentView', () => {
-	it.each<[ParsedUrlQuery, 'grid' | 'list']>([
-		[{ view: 'list' }, 'list'],
-		[{}, 'grid'],
-		[{ view: 'grid' }, 'grid'],
-		[{ view: 'cards' }, 'grid'],
-		[{ view: ['list', 'grid'] }, 'list'],
-	])('%o → %s', (query, expected) => {
-		expect(parseAgentView(query)).toBe(expected);
 	});
 });
 

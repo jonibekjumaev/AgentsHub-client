@@ -1,4 +1,12 @@
 {
+	"agentCard": {
+		"by": "by @{{nick}}",
+		"position": "Number {{position}} in this list",
+		"tags": "Tags",
+		"moreTags_one": "{{count}} more tag",
+		"moreTags_other": "{{count}} more tags",
+		"demo": "Demo"
+	},
 	"deletedMember": "Deleted member",
 	"app": {
 		"name": "AgentsHub",
@@ -48,6 +56,9 @@
 		"copyright": "© {{year}} AgentsHub",
 		"prices": "All prices in USD.",
 		"tagline": "Where businesses find AI agents and creators get them built.",
+		"founder": "Founder",
+		"contact": "Contact",
+		"email": "Email",
 		"columns": {
 			"marketplace": "Marketplace",
 			"creators": "For creators",
@@ -281,7 +292,7 @@
 				"teaser": "Tell it your problem in your own words; it writes a clear brief that creators understand.",
 				"notesLabel": "What do you need, in your own words?",
 				"notesHint": "A few sentences are enough: what takes your time, which tools you use, what the agent should do.",
-				"placeholder": "e.g. We take cake orders on WhatsApp and lose some. I want something that answers customers and writes orders to a Google Sheet."
+				"placeholder": "e.g. We take cake orders on Telegram and lose some. I want something that answers customers and writes orders to a Google Sheet."
 			},
 			"agent": {
 				"teaser": "Describe your agent roughly; it writes the title, description and tags for your listing.",

@@ -159,10 +159,10 @@ describe('AssistantWidget (D-54)', () => {
 			brief: {
 				__typename: 'AssistantBriefDraft',
 				title: 'Clinic booking bot',
-				content: 'We need bookings over WhatsApp.',
+				content: 'We need bookings over Telegram.',
 			} as AssistantAnswer['brief'],
 		});
-		const formHref = '/dashboard/briefs/new?title=Clinic+booking+bot&content=We+need+bookings+over+WhatsApp.';
+		const formHref = '/dashboard/briefs/new?title=Clinic+booking+bot&content=We+need+bookings+over+Telegram.';
 
 		const guest = renderWithProviders(<AssistantWidget />, { mocks: [askMock('clinic', draft)] });
 		await openPanel();

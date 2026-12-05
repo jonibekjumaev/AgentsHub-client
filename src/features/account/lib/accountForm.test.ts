@@ -6,7 +6,7 @@ const initial: AccountFormValues = {
 	memberFullName: 'Nova Labs',
 	memberPhone: '+998901234567',
 	memberEmail: 'hello@nova.test',
-	memberWhatsapp: '',
+	memberTelegram: '',
 	memberDesc: '',
 	memberImage: 'uploads/member/a.png',
 };
@@ -17,22 +17,23 @@ const issues = (schema: { safeParse: (value: unknown) => { success: boolean; err
 };
 
 describe('accountFormSchema', () => {
-	it('normalizes phone numbers people type (D-25)', () => {
-		expect(accountFormSchema.parse({ ...initial, memberPhone: '+998 90 123-45-67', memberWhatsapp: ' +998 (93) 555 12 34' })).toMatchObject({
+	it('normalizes the phone number and the Telegram username people type (D-25, D-59)', () => {
+		expect(accountFormSchema.parse({ ...initial, memberPhone: '+998 90 123-45-67', memberTelegram: ' https://t.me/JumaevJonibek ' })).toMatchObject({
 			memberPhone: '+998901234567',
-			memberWhatsapp: '+998935551234',
+			memberTelegram: 'JumaevJonibek',
 		});
+		expect(accountFormSchema.parse({ ...initial, memberTelegram: '@JumaevJonibek' }).memberTelegram).toBe('JumaevJonibek');
 	});
 
 	it('checks every field with its key', () => {
 		expect(
-			issues(accountFormSchema, { ...initial, memberNick: 'ab', memberFullName: 'Al', memberPhone: '010123', memberEmail: 'nope', memberWhatsapp: '123' }),
+			issues(accountFormSchema, { ...initial, memberNick: 'ab', memberFullName: 'Al', memberPhone: '010123', memberEmail: 'nope', memberTelegram: '123' }),
 		).toEqual({
 			memberNick: 'auth:validation.nickLength',
 			memberFullName: 'account:errors.fullNameLength',
 			memberPhone: 'auth:validation.phoneFormat',
 			memberEmail: 'account:errors.email',
-			memberWhatsapp: 'account:errors.whatsappFormat',
+			memberTelegram: 'account:errors.telegramFormat',
 		});
 	});
 });

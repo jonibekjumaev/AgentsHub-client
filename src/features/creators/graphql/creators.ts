@@ -143,7 +143,7 @@ export const MemberViewerQuery = graphql(`
 			_id
 			memberViews
 			memberEmail
-			memberWhatsapp
+			memberTelegram
 			meFollowed {
 				followingId
 				followerId

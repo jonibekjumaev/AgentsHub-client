@@ -26,9 +26,6 @@ export const isExternalHttpUrl = (value: string | null | undefined): value is st
 	}
 };
 
-/** WhatsApp is stored as E.164 (+998…); wa.me wants the digits only (FRONTEND_MIGRATION §3.1). */
-export const whatsappHref = (phone: string): string => `https://wa.me/${phone.replace(/\D/g, '')}`;
-
 /** "More from @nick": one more than shown, so the current agent can be left out. */
 export const MORE_FROM_SHOWN = 3;
 

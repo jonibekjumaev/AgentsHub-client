@@ -36,12 +36,6 @@
 			"menuLabel": "{{title}} 작업",
 			"viewPublic": "공개 페이지 보기"
 		},
-		"top": {
-			"title": "조회수 상위 에이전트",
-			"subtitle": "막대는 가장 많이 조회된 에이전트와 비교한 값입니다.",
-			"loading": "상위 에이전트를 불러오는 중…",
-			"paused": "일시중지"
-		},
 		"steps": {
 			"title": "다음 단계",
 			"progress": "{{total}}개 중 {{done}}개 완료",
@@ -50,7 +44,7 @@
 			"items": {
 				"photo": "프로필 사진 추가",
 				"bio": "짧은 소개 작성",
-				"contact": "WhatsApp 또는 이메일 추가",
+				"contact": "Telegram 또는 이메일 추가",
 				"agent": "첫 에이전트 추가",
 				"article": "첫 글 작성"
 			}

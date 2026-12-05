@@ -71,7 +71,7 @@ describe('HeroSection (home hero)', () => {
 		renderWithProviders(<HeroSection />);
 		const promises = within(screen.getByRole('list', { name: 'Why AgentsHub' })).getAllByRole('listitem');
 		expect(promises.map((item) => item.textContent)).toEqual([
-			'Contacts stay private. Email and WhatsApp are shown only to signed-in members.',
+			'Contacts stay private. Email and Telegram are shown only to signed-in members.',
 			'Clear pricing. Free, one-time, monthly or custom, in USD.',
 			'Fair ranking. Real likes and views decide, not volume.',
 		]);

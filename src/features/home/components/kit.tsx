@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react';
-import { Typography } from '@mui/material';
+import type { ElementType, HTMLAttributes, ReactNode } from 'react';
+import { Box, Typography } from '@mui/material';
 import { keyframes, type SxProps, type Theme } from '@mui/material/styles';
 import { colors, fonts, home } from '@/theme/tokens';
+import { useInView } from '../hooks/useInView';
 
 /** Small shared pieces of the home sections (agentshub-home design). */
 
@@ -62,21 +63,47 @@ export const SectionTitle = ({ id, children, size = 'md', tone = 'light', sx }: 
 export { CategoryIcon, categoryTint } from '@/shared/ui/CategoryIcon';
 
 const pop = keyframes`
-	from { opacity: 0; transform: translateY(24px) scale(0.98); }
+	from { opacity: 0; transform: translateY(32px) scale(0.98); }
 	to { opacity: 1; transform: none; }
 `;
 
-/**
- * Entrance of the cards in a grid: hidden until the grid is in view, then each card rises in with a
- * 0.12s step. Reduced motion: shown at once, no movement.
- */
-export const revealSx = (inView: boolean, index: number) =>
+/** One entrance: slow and soft (a second, easing out). */
+export const REVEAL_SECONDS = 1;
+/** The step between cards of one grid. */
+export const REVEAL_STEP = 0.2;
+
+/** Hidden until `inView`, then it rises in after `delay` seconds. Reduced motion: shown at once, no movement. */
+export const revealAtSx = (inView: boolean, delay: number) =>
 	({
 		...(inView
-			? { animation: `${pop} 0.6s cubic-bezier(.2,.7,.2,1) ${index * 0.12}s both` }
-			: { opacity: 0, transform: 'translateY(24px) scale(0.98)' }),
+			? { animation: `${pop} ${REVEAL_SECONDS}s cubic-bezier(.22,.61,.36,1) ${delay}s both` }
+			: { opacity: 0, transform: 'translateY(32px) scale(0.98)' }),
 		'@media (prefers-reduced-motion: reduce)': { animation: 'none', opacity: 1, transform: 'none' },
 	}) as const;
+
+/** Entrance of the cards in a grid: hidden until the grid is in view, then each card rises in one step after the last. */
+export const revealSx = (inView: boolean, index: number) => revealAtSx(inView, index * REVEAL_STEP);
+
+type RevealProps = {
+	children: ReactNode;
+	/** Seconds after this element comes into view. */
+	delay?: number;
+	component?: ElementType;
+	sx?: SxProps<Theme>;
+} & Omit<HTMLAttributes<HTMLElement>, 'children'>;
+
+/**
+ * Wraps one part of a section so it rises in when the visitor scrolls to it (each part watches itself, so a part
+ * lower down waits until it is reached). Use `delay` to step the items of one row.
+ */
+export const Reveal = ({ children, delay = 0, component = 'div', sx, ...rest }: RevealProps) => {
+	const { ref, inView } = useInView<HTMLElement>();
+	return (
+		<Box ref={ref} component={component} {...rest} sx={[revealAtSx(inView, delay), ...(Array.isArray(sx) ? sx : [sx])]}>
+			{children}
+		</Box>
+	);
+};
 
 /** 3 columns → 2 under 1024px → 1 under 640px. */
 export const grid3Sx = {

@@ -72,7 +72,7 @@
 			"visible": "Tizimga kirganingiz uchun koʻrinadi.",
 			"label": "Kontaktlar",
 			"hidden": "Mehmonlar uchun yashirilgan",
-			"whatsapp": "WhatsApp",
+			"telegram": "Telegram",
 			"email": "Email",
 			"copy": "{{label}} ni nusxalash",
 			"copied": "{{label}} nusxalandi"

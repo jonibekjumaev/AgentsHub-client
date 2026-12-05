@@ -16,16 +16,16 @@ import type { BriefCardFragment } from '@/gql/graphql';
 import { useFormat } from '@/shared/lib/format';
 import { colors, home } from '@/theme/tokens';
 import { latestBriefsVariables } from '../lib/home';
-import { SectionTitle, categoryTint, focusRingSx, frameSx, outlineButtonSx } from './kit';
+import { Reveal, SectionTitle, categoryTint, focusRingSx, frameSx, outlineButtonSx } from './kit';
 
 /** One open brief: status, category, title, one line of the text, who and when; budget and deadline on the right. */
-const BriefItem = ({ brief }: { brief: BriefCardFragment }) => {
+const BriefItem = ({ brief, index }: { brief: BriefCardFragment; index: number }) => {
 	const { t } = useTranslation(['home', 'briefs', 'common']);
 	const format = useFormat();
 	const [tint, ink] = categoryTint(brief.briefCategory);
 
 	return (
-		<Box component="li">
+		<Reveal component="li" delay={index * 0.1}>
 			<Box
 				component={NextLink}
 				href={briefHref(brief._id)}
@@ -126,7 +126,7 @@ const BriefItem = ({ brief }: { brief: BriefCardFragment }) => {
 					<BriefDeadline brief={brief} />
 				</Box>
 			</Box>
-		</Box>
+		</Reveal>
 	);
 };
 
@@ -146,7 +146,7 @@ export const BriefsList = () => {
 			aria-labelledby="home-briefs"
 			sx={{ ...frameSx, pb: { xs: 14, md: 18 }, display: 'flex', flexDirection: 'column', gap: 6.5 }}
 		>
-			<Box
+			<Reveal
 				sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 3.5 }}
 			>
 				<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 3 }}>
@@ -158,17 +158,18 @@ export const BriefsList = () => {
 				<Button component={NextLink} href="/briefs" variant="outlined" sx={{ ...outlineButtonSx, ...focusRingSx }}>
 					{t('home:briefs.all')}
 				</Button>
-			</Box>
+			</Reveal>
 			<Box
 				component="ul"
 				aria-label={t('home:briefs.listLabel')}
 				sx={{ m: 0, p: 0, listStyle: 'none', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 3 }}
 			>
-				{briefs.map((brief) => (
-					<BriefItem key={brief._id} brief={brief} />
+				{briefs.map((brief, index) => (
+					<BriefItem key={brief._id} brief={brief} index={index} />
 				))}
-				<Box
+				<Reveal
 					component="li"
+					delay={briefs.length * 0.1}
 					sx={{
 						display: 'flex',
 						flexWrap: 'wrap',
@@ -191,7 +192,7 @@ export const BriefsList = () => {
 					<Button component={NextLink} href={POST_BRIEF_HREF} sx={{ minHeight: 42, px: 5, ...focusRingSx }}>
 						{t('home:hero.postBrief')}
 					</Button>
-				</Box>
+				</Reveal>
 			</Box>
 		</Box>
 	);

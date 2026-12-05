@@ -11,7 +11,7 @@ export const AccountQuery = graphql(`
 			memberImage
 			memberPhone
 			memberEmail
-			memberWhatsapp
+			memberTelegram
 			memberDesc
 			memberBrowsePrivately
 		}
@@ -31,7 +31,7 @@ export const UpdateAccountMutation = graphql(`
 			memberImage
 			memberPhone
 			memberEmail
-			memberWhatsapp
+			memberTelegram
 			memberDesc
 		}
 	}

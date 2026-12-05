@@ -1,6 +1,7 @@
 import * as z from 'zod/mini';
 import { E164_PHONE, NICK_MAX, NICK_MIN, PASSWORD_MAX_BYTES, PASSWORD_MIN, normalizePhone } from '@/features/auth';
 import type { AccountQuery, MemberUpdate } from '@/gql/graphql';
+import { TELEGRAM_USERNAME, normalizeTelegram } from '@/shared/lib/telegram';
 
 /** §3.1 limits. memberDesc has no documented limit; 500 keeps the profile header readable (UNVERIFIED.md). */
 export const FULL_NAME_MIN = 3;
@@ -17,7 +18,7 @@ export const AccountErrorMessage = {
 
 /** The start of the format messages ("Phone number must be in international format, …"). */
 export const PHONE_FORMAT_PREFIX = 'Phone number must be in international format';
-export const WHATSAPP_FORMAT_PREFIX = 'WhatsApp number must be in international format';
+export const TELEGRAM_FORMAT_PREFIX = 'Telegram username must be';
 export const EMAIL_INVALID_PREFIX = 'Please provide a valid email';
 
 export type AccountFormValues = {
@@ -25,7 +26,7 @@ export type AccountFormValues = {
 	memberFullName: string;
 	memberPhone: string;
 	memberEmail: string;
-	memberWhatsapp: string;
+	memberTelegram: string;
 	memberDesc: string;
 	/** Stored path, '' = no picture (D-15). */
 	memberImage: string;
@@ -60,7 +61,11 @@ export const accountFormSchema = z.object({
 	memberEmail: z
 		.string()
 		.check(z.trim(), z.refine((value) => value === '' || (value.length <= EMAIL_MAX && EMAIL.test(value)), key('email'))),
-	memberWhatsapp: phone(false, key('whatsappFormat')),
+	// "@name" or a t.me link is kept as the bare username (D-59).
+	memberTelegram: z.pipe(
+		z.pipe(z.string(), z.transform(normalizeTelegram)),
+		z.string().check(z.refine((value) => value === '' || TELEGRAM_USERNAME.test(value), key('telegramFormat'))),
+	),
 	memberDesc: z.string().check(z.trim(), z.maxLength(DESC_MAX, key('descLength'))),
 	memberImage: z.string(),
 });
@@ -72,7 +77,7 @@ export const fromAccount = (member: AccountQuery['getMe']): AccountFormValues =>
 	memberFullName: member.memberFullName ?? '',
 	memberPhone: member.memberPhone ?? '',
 	memberEmail: member.memberEmail ?? '',
-	memberWhatsapp: member.memberWhatsapp ?? '',
+	memberTelegram: member.memberTelegram ?? '',
 	memberDesc: member.memberDesc ?? '',
 	memberImage: member.memberImage ?? '',
 });
@@ -89,7 +94,7 @@ export const toMemberUpdate = (initial: AccountFormValues, form: ValidAccountFor
 	if (form.memberFullName !== initial.memberFullName) update.memberFullName = optional(form.memberFullName);
 	if (form.memberPhone !== initial.memberPhone) update.memberPhone = form.memberPhone;
 	if (form.memberEmail !== initial.memberEmail) update.memberEmail = optional(form.memberEmail);
-	if (form.memberWhatsapp !== initial.memberWhatsapp) update.memberWhatsapp = optional(form.memberWhatsapp);
+	if (form.memberTelegram !== initial.memberTelegram) update.memberTelegram = optional(form.memberTelegram);
 	if (form.memberDesc !== initial.memberDesc) update.memberDesc = optional(form.memberDesc);
 	if (form.memberImage !== initial.memberImage) update.memberImage = form.memberImage;
 	return Object.keys(update).length > 0 ? update : null;

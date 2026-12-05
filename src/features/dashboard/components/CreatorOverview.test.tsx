@@ -15,7 +15,7 @@ type Stats = {
 	memberFullName: string | null;
 	memberImage: string;
 	memberDesc: string | null;
-	memberWhatsapp: string | null;
+	memberTelegram: string | null;
 	memberEmail: string | null;
 	memberArticles: number;
 };
@@ -31,7 +31,7 @@ const statsMock = (patch: Partial<Stats> = {}): MockedResponse => ({
 				memberFullName: 'Nova Labs',
 				memberImage: 'uploads/member/a.png',
 				memberDesc: 'We build support agents.',
-				memberWhatsapp: null,
+				memberTelegram: null,
 				memberEmail: 'hi@nova.dev',
 				memberProducts: 4,
 				memberArticles: 2,
@@ -117,13 +117,17 @@ describe('Creator overview (/dashboard)', () => {
 	it('lists the missing profile steps with where to fix them', async () => {
 		renderWithProviders(<DashboardHome />, {
 			auth: { status: 'member', me: creator },
-			mocks: [statsMock({ memberImage: '', memberEmail: null, memberWhatsapp: null, memberArticles: 0 }), agentsMock(3, 1)],
+			mocks: [statsMock({ memberImage: '', memberEmail: null, memberTelegram: null, memberArticles: 0 }), agentsMock(3, 1)],
 		});
 
 		const steps = await screen.findByRole('region', { name: 'Next steps' });
 		expect(within(steps).getByText('2 of 5 done')).toBeInTheDocument();
+		// Under the agents, not beside them; the "Top agents by views" card is gone.
+		const recent = await screen.findByRole('region', { name: 'Your agents' });
+		expect(recent.compareDocumentPosition(steps) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		expect(screen.queryByRole('region', { name: 'Top agents by views' })).not.toBeInTheDocument();
 		expect(within(steps).getByRole('link', { name: 'Add a profile photo' })).toHaveAttribute('href', '/dashboard/settings');
-		expect(within(steps).getByRole('link', { name: 'Add WhatsApp or e-mail' })).toHaveAttribute('href', '/dashboard/settings');
+		expect(within(steps).getByRole('link', { name: 'Add Telegram or e-mail' })).toHaveAttribute('href', '/dashboard/settings');
 		expect(within(steps).getByRole('link', { name: 'Write your first article' })).toHaveAttribute('href', '/dashboard/articles/new');
 		// Done steps are text, not links.
 		expect(within(steps).queryByRole('link', { name: 'Write a short bio' })).not.toBeInTheDocument();

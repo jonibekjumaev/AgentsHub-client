@@ -58,55 +58,65 @@ describe('AgentsCatalog', () => {
 		mockRouter.setCurrentUrl('/agents');
 	});
 
-	it('shows skeletons while loading, then the first 9 agents with the total', async () => {
+	it('shows skeletons while loading, then the whole page, one agent per row, with the total', async () => {
 		renderCatalog([listMock(at('/agents'), agentsOf(14), 14, { delay: 30 })]);
 
 		expect(screen.getByRole('status', { name: 'Loading agents…' })).toHaveAttribute('aria-busy', 'true');
 
 		const list = await results();
-		expect(within(list).getAllByRole('article')).toHaveLength(9);
-		expect(screen.getByText('Showing 9 of 14')).toBeInTheDocument();
+		expect(within(list).getAllByRole('article')).toHaveLength(14);
+		expect(screen.getByText('Showing 1–14 of 14')).toBeInTheDocument();
 		expect(summary()).toHaveTextContent('14 agents');
-		// The brief tile waits until the whole page is shown.
-		expect(screen.queryByRole('link', { name: 'Post a brief' })).not.toBeInTheDocument();
-	});
-
-	it('"Show more" opens the rest of the page without a new request, then the brief tile', async () => {
-		const user = userEvent.setup();
-		renderCatalog([listMock(at('/agents'), agentsOf(14))]);
-		await results();
-
-		await user.click(screen.getByRole('button', { name: 'Show 5 more' }));
-
-		expect(within(await results()).getAllByRole('article')).toHaveLength(14);
-		expect(screen.getByText('Showing 14 of 14')).toBeInTheDocument();
+		// No "Show more" step and no layout switch: the page is shown whole.
+		expect(screen.queryByRole('button', { name: /^Show \d+ more/ })).not.toBeInTheDocument();
+		expect(screen.queryByRole('button', { name: 'Grid view' })).not.toBeInTheDocument();
 		expect(screen.getByRole('link', { name: 'Post a brief' })).toHaveAttribute('href', '/dashboard/briefs/new');
 		// One page only: no pagination.
 		expect(screen.queryByRole('navigation', { name: 'Pagination' })).not.toBeInTheDocument();
 	});
 
-	it('shows the pagination after "Show more", with the filters and the list layout in the links', async () => {
-		const user = userEvent.setup();
-		const filters = at('/agents?category=sales&sort=rank&view=list');
-		renderCatalog([listMock(filters, agentsOf(20), 45)]);
-		await results();
-		expect(screen.queryByRole('navigation', { name: 'Pagination' })).not.toBeInTheDocument();
+	it('shows a row with the full detail: category, demo, every tag, creator, update, comments, price model', async () => {
+		renderCatalog([
+			listMock(at('/agents'), [
+				makeCatalogAgent({ productTags: ['support', 'tickets', 'zendesk', 'slack'], productComments: 2 }),
+				makeCatalogAgent({ productDemoUrl: null, productComments: 0, productPricing: 'CUSTOM', productPrice: null }, 1),
+			]),
+		]);
+		const [first, second] = within(await results()).getAllByRole('article');
 
-		await user.click(screen.getByRole('button', { name: 'Show 11 more' }));
+		expect(within(first).getByRole('heading', { level: 2, name: 'SupportPilot 0' })).toBeInTheDocument();
+		expect(within(first).getByRole('link', { name: 'SupportPilot 0' })).toHaveAttribute('href', '/agents/6ac7992dd87bde19b9216c00');
+		expect(first).toHaveTextContent('Customer support');
+		expect(within(first).getByText('Live demo')).toBeInTheDocument();
+		const tags = within(first).getByRole('list', { name: 'Tags' });
+		expect(within(tags).getAllByRole('listitem').map((item) => item.textContent)).toEqual(['support', 'tickets', 'zendesk', 'slack']);
+		expect(first).toHaveTextContent('by @nova_labs');
+		expect(first).toHaveTextContent(/Updated .+ ago/);
+		expect(first).toHaveTextContent('2 comments');
+		expect(first).toHaveTextContent('Monthly subscription');
+		expect(within(first).getByRole('button', { name: 'Like SupportPilot 0, 12 likes' })).toBeInTheDocument();
 
+		expect(within(second).queryByText('Live demo')).not.toBeInTheDocument();
+		expect(second).not.toHaveTextContent('comment');
+		expect(second).toHaveTextContent('Quoted per project');
+	});
+
+	it('shows 15 per page, then the page links with the filters in them', async () => {
+		const filters = at('/agents?category=sales&sort=rank');
+		renderCatalog([listMock(filters, agentsOf(15), 45)]);
+
+		expect(within(await results()).getAllByRole('article')).toHaveLength(15);
 		const pagination = await screen.findByRole('navigation', { name: 'Pagination' });
-		expect(within(pagination).getByRole('link', { name: 'Page 2' })).toHaveAttribute(
-			'href',
-			'/agents?category=sales&sort=rank&page=2&view=list',
-		);
+		expect(within(pagination).getByRole('link', { name: 'Page 2' })).toHaveAttribute('href', '/agents?category=sales&sort=rank&page=2');
+		expect(within(pagination).getByRole('link', { name: 'Page 3' })).toBeInTheDocument();
 		expect(within(pagination).getByRole('link', { name: 'Page 1' })).toHaveAttribute('aria-current', 'page');
-		expect(screen.getByText('Showing 20 of 45')).toBeInTheDocument();
+		expect(screen.getByText('Showing 1–15 of 45')).toBeInTheDocument();
 	});
 
 	it('counts the shown agents from the start of the page on page 2', async () => {
-		renderCatalog([listMock(at('/agents?page=2'), agentsOf(20, 20), 45)]);
+		renderCatalog([listMock(at('/agents?page=2'), agentsOf(15, 15), 45)]);
 		await results();
-		expect(screen.getByText('Showing 29 of 45')).toBeInTheDocument();
+		expect(screen.getByText('Showing 16–30 of 45')).toBeInTheDocument();
 	});
 
 	it('shows the live counts and disables an option with no results (D-43)', async () => {
@@ -209,19 +219,6 @@ describe('AgentsCatalog', () => {
 		expect(mockRouter.asPath).toBe('/agents');
 	});
 
-	it('switches to the list layout through the URL and keeps the filters', async () => {
-		const user = userEvent.setup();
-		renderCatalog([listMock(at('/agents?pricing=free'), agentsOf(2))]);
-		await results();
-
-		await user.click(screen.getByRole('button', { name: 'List view' }));
-		expect(mockRouter.asPath).toBe('/agents?pricing=free&view=list');
-		expect(screen.getByRole('button', { name: 'List view' })).toHaveAttribute('aria-pressed', 'true');
-
-		await user.click(screen.getByRole('button', { name: 'Grid view' }));
-		expect(mockRouter.asPath).toBe('/agents?pricing=free');
-	});
-
 	it('debounces the search box into the URL', async () => {
 		const user = userEvent.setup();
 		renderCatalog([listMock(at('/agents'), agentsOf(2))]);
@@ -242,7 +239,7 @@ describe('AgentsCatalog', () => {
 	});
 
 	it('shows skeletons during a non-shallow navigation (pagination)', async () => {
-		renderCatalog([listMock(at('/agents'), agentsOf(20), 30)]);
+		renderCatalog([listMock(at('/agents'), agentsOf(15), 30)]);
 		await results();
 
 		act(() => {

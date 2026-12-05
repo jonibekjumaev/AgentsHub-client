@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Box, ButtonBase } from '@mui/material';
-import { GridViewOutlined as GridViewOutlinedIcon, ViewAgendaOutlined as ViewAgendaOutlinedIcon } from '@mui/icons-material';
+import { Box } from '@mui/material';
 import { useTranslation } from 'next-i18next';
 import type { AgentCategory, ProductPricing } from '@/gql/enums';
 import { useFormat } from '@/shared/lib/format';
 import { CategoryRail, FilterBarRow, FilterDivider, SortSelect, StickyFilterBar, ToggleChip, focusVisibleSx } from '@/shared/ui/catalog';
-import { catalog, colors, home } from '@/theme/tokens';
+import { catalog } from '@/theme/tokens';
 import type { FilterPatch } from '../../hooks/useAgentFilters';
 import {
 	AGENT_PRICINGS,
@@ -14,7 +13,6 @@ import {
 	isPriceFilterApplicable,
 	type AgentFilters,
 	type AgentSort,
-	type AgentView,
 } from '../../lib/listQuery';
 
 /** Order of the sort menu (design): the defaults first. "Best match" is only offered while searching (D-52). */
@@ -105,15 +103,13 @@ type FilterToolbarProps = {
 	filters: AgentFilters;
 	onChange: (patch: FilterPatch) => void;
 	counts: FacetCounts;
-	view: AgentView;
-	onView: (view: AgentView) => void;
 };
 
 /**
- * Sticky toolbar: the category rail (multi-select, live counts), pricing chips, max price, sort and the
- * grid / list switch. An option with 0 results is disabled (a real `disabled`, not only faded).
+ * Sticky toolbar: the category rail (multi-select, live counts), pricing chips, max price and sort.
+ * An option with 0 results is disabled (a real `disabled`, not only faded).
  */
-export const FilterToolbar = ({ filters, onChange, counts, view, onView }: FilterToolbarProps) => {
+export const FilterToolbar = ({ filters, onChange, counts }: FilterToolbarProps) => {
 	const { t } = useTranslation(['agents', 'common']);
 	const toggle = <T,>(list: T[], value: T) => (list.includes(value) ? list.filter((item) => item !== value) : [...list, value]);
 
@@ -148,41 +144,12 @@ export const FilterToolbar = ({ filters, onChange, counts, view, onView }: Filte
 					</>
 				}
 				end={
-					<>
-						<SortSelect
-							label={t('agents:list.sortLabel')}
-							value={filters.sort}
-							options={sortMenuFor(filters.text).map((sort) => ({ value: sort, label: t(`agents:list.sort.${sort}`) }))}
-							onChange={(sort) => onChange({ sort })}
-						/>
-						<Box
-							role="group"
-							aria-label={t('agents:toolbar.layout')}
-							sx={{ display: 'flex', p: '3px', borderRadius: '10px', bgcolor: 'surface', border: 1, borderColor: 'border' }}
-						>
-							{(['grid', 'list'] as const).map((item) => {
-								const active = item === view;
-								return (
-									<ButtonBase
-										key={item}
-										aria-label={t(`agents:toolbar.${item}`)}
-										aria-pressed={active}
-										onClick={() => onView(item)}
-										sx={{
-											width: 40,
-											height: 34,
-											borderRadius: '7px',
-											bgcolor: active ? home.footer : 'transparent',
-											color: active ? colors.white : 'bodySoft',
-											...focusVisibleSx,
-										}}
-									>
-										{item === 'grid' ? <GridViewOutlinedIcon sx={{ fontSize: 17 }} /> : <ViewAgendaOutlinedIcon sx={{ fontSize: 17 }} />}
-									</ButtonBase>
-								);
-							})}
-						</Box>
-					</>
+					<SortSelect
+						label={t('agents:list.sortLabel')}
+						value={filters.sort}
+						options={sortMenuFor(filters.text).map((sort) => ({ value: sort, label: t(`agents:list.sort.${sort}`) }))}
+						onChange={(sort) => onChange({ sort })}
+					/>
 				}
 			/>
 		</StickyFilterBar>

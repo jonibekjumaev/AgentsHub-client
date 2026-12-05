@@ -12,10 +12,10 @@
 			},
 			"contact": {
 				"q": "Agentni qanday sotib olaman?",
-				"a": "Agentni oching, narxi va demosini koʻring, soʻng kreator bilan email yoki WhatsApp orqali bogʻlaning. Toʻlov va sozlash ular bilan toʻgʻridan-toʻgʻri kelishiladi."
+				"a": "Agentni oching, narxi va demosini koʻring, soʻng kreator bilan email yoki Telegram orqali bogʻlaning. Toʻlov va sozlash ular bilan toʻgʻridan-toʻgʻri kelishiladi."
 			},
 			"contacts": {
-				"q": "Email va WhatsApp raqamimni kim koʻradi?",
+				"q": "Email va Telegram manzilimni kim koʻradi?",
 				"a": "Faqat tizimga kirgan aʼzolar. Mehmonlar kontaktlarni hech qachon koʻrmaydi."
 			},
 			"pricing": {

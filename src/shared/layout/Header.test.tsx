@@ -15,7 +15,7 @@ const creator: Me = {
 	memberImage: '',
 	memberPhone: '+998901234567',
 	memberEmail: null,
-	memberWhatsapp: null,
+	memberTelegram: null,
 };
 
 /** The desktop bar: CSS hides it below md, and jsdom only applies the mobile-first base styles. */

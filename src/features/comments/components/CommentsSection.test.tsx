@@ -32,7 +32,7 @@ const listMock = (list: ReturnType<typeof comment>[], total = list.length, limit
 	result: { data: { getComments: { __typename: 'Comments', list, metaCounter: [{ __typename: 'TotalCounter', total }] } } },
 });
 
-const question = comment(1, ME_ID, 'nova_labs', 'Do you use the WhatsApp Business app?');
+const question = comment(1, ME_ID, 'nova_labs', 'Do you use the Telegram Business app?');
 const answer = comment(2, AUTHOR_ID, 'dilnoza_bakes', 'The Business app for now.');
 
 describe('CommentsSection (§3.8)', () => {
@@ -48,7 +48,7 @@ describe('CommentsSection (§3.8)', () => {
 
 		const list = await screen.findByRole('list', { name: /Questions and answers/ });
 		const [first, second] = within(list).getAllByRole('listitem');
-		expect(first).toHaveTextContent('Do you use the WhatsApp Business app?');
+		expect(first).toHaveTextContent('Do you use the Telegram Business app?');
 		expect(within(first).getByRole('button', { name: 'Delete your comment' })).toBeInTheDocument();
 		expect(within(first).queryByText('Author')).not.toBeInTheDocument();
 		expect(within(second).getByText('Author')).toBeInTheDocument();

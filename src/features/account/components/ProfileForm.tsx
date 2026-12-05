@@ -20,7 +20,7 @@ import {
 	EMAIL_MAX,
 	FULL_NAME_MAX,
 	PHONE_FORMAT_PREFIX,
-	WHATSAPP_FORMAT_PREFIX,
+	TELEGRAM_FORMAT_PREFIX,
 	accountFormSchema,
 	toMemberUpdate,
 	type AccountFormValues,
@@ -74,7 +74,7 @@ export const ProfileForm = ({ memberId, initialValues }: ProfileFormProps) => {
 			return;
 		}
 		if (messages.some((message) => message.startsWith(PHONE_FORMAT_PREFIX))) return field('memberPhone', 'auth:validation.phoneFormat');
-		if (messages.some((message) => message.startsWith(WHATSAPP_FORMAT_PREFIX))) return field('memberWhatsapp', 'account:errors.whatsappFormat');
+		if (messages.some((message) => message.startsWith(TELEGRAM_FORMAT_PREFIX))) return field('memberTelegram', 'account:errors.telegramFormat');
 		if (messages.some((message) => message.startsWith(EMAIL_INVALID_PREFIX))) return field('memberEmail', 'account:errors.email');
 		setFormError(error);
 	};
@@ -169,11 +169,11 @@ export const ProfileForm = ({ memberId, initialValues }: ProfileFormProps) => {
 				/>
 				<RHFTextField
 					control={control}
-					name="memberWhatsapp"
-					label={t('account:profile.whatsapp')}
-					hint={t('auth:signup.phoneHint')}
-					type="tel"
-					inputProps={{ inputMode: 'tel' }}
+					name="memberTelegram"
+					label={t('account:profile.telegram')}
+					hint={t('account:profile.telegramHint')}
+					placeholder="@username"
+					inputProps={{ autoCapitalize: 'none', autoCorrect: 'off', spellCheck: false, maxLength: 64 }}
 				/>
 			</Box>
 			<RHFTextField

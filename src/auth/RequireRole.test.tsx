@@ -14,7 +14,7 @@ const member = (memberType: Me['memberType']): Me => ({
 	memberImage: '',
 	memberPhone: '+998901234567',
 	memberEmail: null,
-	memberWhatsapp: null,
+	memberTelegram: null,
 });
 
 const renderGuarded = (auth: Parameters<typeof mockAuth>[0]) =>

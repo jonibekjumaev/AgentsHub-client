@@ -36,12 +36,6 @@
 			"menuLabel": "Actions for {{title}}",
 			"viewPublic": "View public page"
 		},
-		"top": {
-			"title": "Top agents by views",
-			"subtitle": "Bars compare each agent with your most viewed one.",
-			"loading": "Loading your top agents…",
-			"paused": "Paused"
-		},
 		"steps": {
 			"title": "Next steps",
 			"progress": "{{done}} of {{total}} done",
@@ -50,7 +44,7 @@
 			"items": {
 				"photo": "Add a profile photo",
 				"bio": "Write a short bio",
-				"contact": "Add WhatsApp or e-mail",
+				"contact": "Add Telegram or e-mail",
 				"agent": "Add your first agent",
 				"article": "Write your first article"
 			}

@@ -59,12 +59,12 @@
 			"title": "Toʻgʻridan-toʻgʻri bogʻlanish",
 			"loading": "Kontaktlar yuklanmoqda…",
 			"guestTitle": "Kontaktlar faqat aʼzolar uchun",
-			"guestText": "Muallifning email va WhatsApp raqamini koʻrish uchun tizimga kiring.",
+			"guestText": "Muallifning email va Telegram manzilini koʻrish uchun tizimga kiring.",
 			"login": "Kontaktlarni koʻrish uchun kiring",
 			"error": "Kontaktlarni yuklab boʻlmadi",
 			"none": "Muallif hali kontakt qoʻshmagan. Izohlarda soʻrang.",
 			"email": "Email",
-			"whatsapp": "WhatsApp",
+			"telegram": "Telegram",
 			"visible": "Tizimga kirganingiz uchun koʻrinadi."
 		}
 	},
@@ -164,7 +164,7 @@
 		"leave": "Saqlanmagan oʻzgarishlar bor. Sahifadan chiqasizmi?",
 		"tips": {
 			"title": "Yaxshi brief qanday boʻladi",
-			"task": "Texnologiyani emas, vazifani yozing. “WhatsAppʼdan buyurtma qabul qilish” “GPT bot yasash”dan yaxshiroq.",
+			"task": "Texnologiyani emas, vazifani yozing. “Telegramʼdan buyurtma qabul qilish” “GPT bot yasash”dan yaxshiroq.",
 			"tools": "Ishlatayotgan vositalaringizni ayting: Google Sheets, Telegram, 1C, Instagram.",
 			"numbers": "Raqamlar bering: kuniga nechta xabar, buyurtma yoki fayl.",
 			"lifecycle": "Kreator topgach briefni yopishingiz, koʻproq taklif kerak boʻlsa keyin qayta ochishingiz mumkin."

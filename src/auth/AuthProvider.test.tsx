@@ -15,7 +15,7 @@ const member = (_id: string, memberType: Me['memberType'], memberNick: string): 
 	memberImage: '',
 	memberPhone: '+998901234567',
 	memberEmail: null,
-	memberWhatsapp: null,
+	memberTelegram: null,
 });
 
 const meMock = (me: Me, maxUsageCount: number): MockedResponse => ({

@@ -1,4 +1,4 @@
-export { AgentCard, agentHref } from './components/AgentCard';
+export { AgentCard, agentGridSx, agentHref } from './components/AgentCard';
 export { AgentDetail } from './components/AgentDetail';
 export { AgentDetailSeo } from './components/AgentDetailSeo';
 export { AgentsCatalog } from './components/AgentsCatalog';
@@ -19,7 +19,6 @@ export {
 export { prefetchAgentDetail, type AgentDetailPrefetch } from './lib/prefetchAgentDetail';
 export { MyAgents } from './components/manage/MyAgents';
 export { RecentAgents } from './components/manage/RecentAgents';
-export { TopAgents } from './components/manage/TopAgents';
 export { CreatorAgentsQuery } from './graphql/creatorAgents';
 export { MY_AGENTS_PATH, NEW_AGENT_PATH, myAgentsVariables } from './lib/myAgents';
 export { EditAgent, NewAgent } from './components/form/AgentFormPages';

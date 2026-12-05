@@ -27,5 +27,3 @@ export const isDeadlinePassed = (deadline: string | null | undefined, now: Date 
 	return end.getTime() < now.getTime();
 };
 
-/** WhatsApp is stored as E.164 (+998…); wa.me wants the digits only (FRONTEND_MIGRATION §3.1). */
-export const whatsappHref = (phone: string): string => `https://wa.me/${phone.replace(/\D/g, '')}`;

@@ -1,4 +1,12 @@
 {
+	"agentCard": {
+		"by": "@{{nick}}",
+		"position": "이 목록의 {{position}}위",
+		"tags": "태그",
+		"moreTags_one": "태그 {{count}}개 더",
+		"moreTags_other": "태그 {{count}}개 더",
+		"demo": "데모"
+	},
 	"deletedMember": "탈퇴한 회원",
 	"app": {
 		"name": "AgentsHub",
@@ -48,6 +56,9 @@
 		"copyright": "© {{year}} AgentsHub",
 		"prices": "모든 가격은 USD 기준입니다.",
 		"tagline": "비즈니스가 AI 에이전트를 찾고 크리에이터가 만드는 곳.",
+		"founder": "창립자",
+		"contact": "연락처",
+		"email": "이메일",
 		"columns": {
 			"marketplace": "마켓플레이스",
 			"creators": "크리에이터",

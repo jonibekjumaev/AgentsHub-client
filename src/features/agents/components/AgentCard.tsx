@@ -1,107 +1,287 @@
-import Image from 'next/image';
 import NextLink from 'next/link';
-import { Box, Card, CardContent, Divider, Link, Stack, Typography } from '@mui/material';
-import { FavoriteBorder as FavoriteBorderIcon, SmartToyOutlined as SmartToyOutlinedIcon } from '@mui/icons-material';
+import { Box, Typography } from '@mui/material';
+import { PlayArrowRounded as PlayArrowRoundedIcon } from '@mui/icons-material';
 import { useTranslation } from 'next-i18next';
 import type { AgentCardFragment } from '@/gql/graphql';
-import { useFormat } from '@/shared/lib/format';
-import { mediaUrl } from '@/shared/lib/media';
-import { cardHoverSx } from '@/shared/ui/cardHover';
-import { CategoryChip } from '@/shared/ui/CategoryChip';
+import { Avatar } from '@/shared/ui/Avatar';
+import { CategoryIcon, categoryTint } from '@/shared/ui/CategoryIcon';
 import { PriceTag } from '@/shared/ui/PriceTag';
+import { medalColors } from '@/shared/ui/medal';
 import { visuallyHidden } from '@/shared/ui/visuallyHidden';
+import { fonts, home } from '@/theme/tokens';
 
 export const agentHref = (agentId: string) => `/agents/${agentId}`;
+
+/** Tags shown on a card, one fewer next to "Demo" (one row of chips at four columns); the rest become "+n". */
+export const CARD_TAGS_SHOWN = 2;
+
+/** 4 columns → 3 under 1200px → 2 under 900px → 1 under 560px. For a ul/ol of AgentCards. */
+export const agentGridSx = {
+	m: 0,
+	p: 0,
+	listStyle: 'none',
+	display: 'grid',
+	gap: 5,
+	gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+	'@media (max-width: 1200px)': { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' },
+	'@media (max-width: 900px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
+	'@media (max-width: 560px)': { gridTemplateColumns: 'minmax(0, 1fr)' },
+	'& > li': { minWidth: 0, display: 'flex' },
+} as const;
 
 type AgentCardProps = {
 	agent: AgentCardFragment;
 	/** Heading level of the title, to fit the page outline. */
 	headingLevel?: 'h2' | 'h3';
+	/** Position in a ranked list (home "Top"): a medal badge in the top right corner. */
+	rank?: number;
 };
 
-/** 16:10 cover: the first uploaded image, or a placeholder icon on accentSoft. */
-const Cover = ({ image }: { image: string | undefined }) => {
-	const src = mediaUrl(image);
+const RankBadge = ({ position }: { position: number }) => {
+	const { t } = useTranslation('common');
+	const [bg, fg] = medalColors(position);
 	return (
 		<Box
+			component="span"
 			sx={{
-				position: 'relative',
-				aspectRatio: '16 / 10',
-				bgcolor: 'accentSoft',
-				color: 'primary.main',
-				display: 'grid',
-				placeItems: 'center',
-				overflow: 'hidden',
+				flex: 'none',
+				px: 2.25,
+				py: 0.75,
+				borderRadius: '9px',
+				bgcolor: bg,
+				color: fg,
+				fontFamily: fonts.display,
+				fontSize: 13,
+				fontWeight: 800,
+				lineHeight: 1.2,
 			}}
 		>
-			{src ? (
-				// Decorative: the title right below names the agent. Lazy by default; resized by next/image.
-				<Image src={src} alt="" fill sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 300px" style={{ objectFit: 'cover' }} />
-			) : (
-				<SmartToyOutlinedIcon aria-hidden="true" sx={{ fontSize: 40 }} />
+			<span aria-hidden="true">#{position}</span>
+			<Box component="span" sx={visuallyHidden}>
+				{t('common:agentCard.position', { position })}
+			</Box>
+		</Box>
+	);
+};
+
+/** The first `shown` tags, then "+n". Nothing when the agent has no tags. */
+const Tags = ({ tags, shown }: { tags: readonly string[]; shown: number }) => {
+	const { t } = useTranslation('common');
+	if (tags.length === 0) return null;
+	const rest = tags.length - shown;
+	const chipSx = {
+		px: 2.25,
+		py: 0.5,
+		borderRadius: '8px',
+		bgcolor: 'neutralSoft',
+		color: 'body',
+		fontSize: 12,
+		fontWeight: 600,
+		lineHeight: 1.5,
+	} as const;
+	return (
+		<Box
+			component="ul"
+			aria-label={t('common:agentCard.tags')}
+			sx={{ m: 0, p: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: 1.5 }}
+		>
+			{tags.slice(0, shown).map((tag) => (
+				<Box
+					component="li"
+					key={tag}
+					sx={{ ...chipSx, maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+				>
+					{tag}
+				</Box>
+			))}
+			{rest > 0 && (
+				<Box component="li" sx={chipSx}>
+					<span aria-hidden="true">+{rest}</span>
+					<Box component="span" sx={visuallyHidden}>
+						{t('common:agentCard.moreTags', { count: rest })}
+					</Box>
+				</Box>
 			)}
 		</Box>
 	);
 };
 
 /**
- * DESIGN §3 AgentCard: cover, category chip, title (link), "by @nick", divider, PriceTag + likes/views.
- * The title link is stretched over the whole card, so the card is one tab stop and one click target.
+ * Text-first agent card for the home showcase, saved agents and creator profiles (/agents lists the richer
+ * CatalogRow). No cover: creators rarely upload one, and a picture says less about an agent than what it
+ * does. Top: category tile and name, and the rank on a ranked list. Then title, two lines of description, "Demo" (when there is a demo link) and tags.
+ * Bottom: creator and price. The title link stretches over the whole card, so the card is one tab stop and
+ * one click target.
  */
-export const AgentCard = ({ agent, headingLevel = 'h2' }: AgentCardProps) => {
-	const { t } = useTranslation(['agents', 'common']);
-	const format = useFormat();
-	const nick = agent.memberData?.memberNick;
+export const AgentCard = ({ agent, headingLevel = 'h2', rank }: AgentCardProps) => {
+	const { t } = useTranslation('common');
+	const [tint, ink] = categoryTint(agent.productCategory);
+	const creator = agent.memberData;
 
 	return (
-		<Card
+		<Box
 			component="article"
 			sx={{
 				position: 'relative',
+				width: '100%',
+				height: '100%',
+				boxSizing: 'border-box',
 				display: 'flex',
 				flexDirection: 'column',
-				height: '100%',
-				...cardHoverSx,
-				'&:focus-within': { outline: 2, outlineColor: 'primary.main', outlineStyle: 'solid', outlineOffset: 2 },
+				gap: 3,
+				p: 5,
+				bgcolor: 'surface',
+				border: 1,
+				borderColor: 'border',
+				borderRadius: home.radius.card,
+				boxShadow: home.cardShadow,
+				transition: 'transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease',
+				'&:hover': { transform: 'translateY(-3px)', borderColor: 'accentBorder', boxShadow: home.topShadow },
+				'&:hover .agent-title': { color: 'primary.main' },
+				'&:has(a:focus-visible)': { outline: `3px solid ${home.focusRing}`, outlineOffset: '3px' },
+				'@media (prefers-reduced-motion: reduce)': { transition: 'none', '&:hover': { transform: 'none' } },
 			}}
 		>
-			<Cover image={agent.productImages[0]} />
-			<CardContent sx={{ p: 4, display: 'flex', flexDirection: 'column', gap: 2, flex: 1, '&:last-child': { pb: 4 } }}>
-				<Box>
-					<CategoryChip category={agent.productCategory} />
+			<Box sx={{ display: 'flex', alignItems: 'center', gap: 2.5, minHeight: 40 }}>
+				<Box
+					aria-hidden="true"
+					sx={{
+						flex: 'none',
+						width: 40,
+						height: 40,
+						display: 'grid',
+						placeItems: 'center',
+						borderRadius: '11px',
+						bgcolor: tint,
+						color: ink,
+					}}
+				>
+					<CategoryIcon category={agent.productCategory} size={21} />
 				</Box>
-				<Typography variant="h3" component={headingLevel} sx={{ overflowWrap: 'anywhere' }}>
-					<Link
-						component={NextLink}
-						href={agentHref(agent._id)}
-						underline="none"
-						sx={{
-							color: 'ink',
-							fontWeight: 800,
-							'&:hover': { color: 'primary.main' },
-							'&:focus-visible': { outline: 'none' },
-							// Stretched link: the whole card is clickable; the card draws the focus ring.
-							'&::after': { content: '""', position: 'absolute', inset: 0 },
-						}}
-					>
-						{agent.productTitle}
-					</Link>
+				<Typography
+					component="span"
+					sx={{
+						flex: 1,
+						minWidth: 0,
+						fontSize: 13,
+						fontWeight: 700,
+						color: ink,
+						overflow: 'hidden',
+						textOverflow: 'ellipsis',
+						whiteSpace: 'nowrap',
+					}}
+				>
+					{t(`common:enums.AgentCategory.${agent.productCategory}`)}
 				</Typography>
-				<Typography variant="meta">{nick ? t('agents:card.by', { nick }) : t('common:deletedMember')}</Typography>
-				<Divider sx={{ mt: 'auto' }} />
-				<Stack direction="row" alignItems="center" justifyContent="space-between" flexWrap="wrap" gap={2}>
-					<PriceTag pricing={agent.productPricing} price={agent.productPrice} />
-					<Typography variant="caption" component="p" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1 }}>
-						<FavoriteBorderIcon aria-hidden="true" sx={{ fontSize: 14 }} />
-						<span aria-hidden="true">{format.compact(agent.productLikes)}</span>
-						<Box component="span" sx={visuallyHidden}>
-							{t('agents:card.likes', { count: agent.productLikes })}
+				{rank !== undefined && <RankBadge position={rank} />}
+			</Box>
+
+			<Typography
+				variant="h3"
+				component={headingLevel}
+				sx={{ fontSize: 19, lineHeight: 1.25, fontWeight: 700, letterSpacing: '-0.015em', overflowWrap: 'anywhere' }}
+			>
+				<Box
+					component={NextLink}
+					href={agentHref(agent._id)}
+					className="agent-title"
+					sx={{
+						color: 'ink',
+						textDecoration: 'none',
+						transition: 'color 150ms',
+						'&::after': { content: '""', position: 'absolute', inset: 0, zIndex: 1, borderRadius: 'inherit' },
+						'&:focus-visible': { outline: 'none' },
+					}}
+				>
+					{agent.productTitle}
+				</Box>
+			</Typography>
+
+			<Typography
+				sx={{
+					minHeight: '3em',
+					fontSize: 14,
+					lineHeight: 1.5,
+					color: 'bodySoft',
+					display: '-webkit-box',
+					WebkitLineClamp: 2,
+					WebkitBoxOrient: 'vertical',
+					overflow: 'hidden',
+					overflowWrap: 'anywhere',
+				}}
+			>
+				{agent.productDesc}
+			</Typography>
+
+			{(agent.productDemoUrl || (agent.productTags?.length ?? 0) > 0) && (
+				<Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1.5 }}>
+					{agent.productDemoUrl && (
+						<Box
+							component="span"
+							sx={{
+								display: 'inline-flex',
+								alignItems: 'center',
+								gap: 0.5,
+								pl: 1.25,
+								pr: 2.25,
+								py: 0.5,
+								borderRadius: '8px',
+								bgcolor: 'successSoft',
+								color: 'success.main',
+								fontSize: 12,
+								fontWeight: 700,
+								lineHeight: 1.5,
+							}}
+						>
+							<PlayArrowRoundedIcon aria-hidden="true" sx={{ fontSize: 16 }} />
+							{t('common:agentCard.demo')}
 						</Box>
-						<span aria-hidden="true">·</span>
-						{t('agents:card.views', { count: agent.productViews, formatted: format.compact(agent.productViews) })}
+					)}
+					<Tags tags={agent.productTags ?? []} shown={agent.productDemoUrl ? CARD_TAGS_SHOWN - 1 : CARD_TAGS_SHOWN} />
+				</Box>
+			)}
+
+			<Box
+				sx={{
+					mt: 'auto',
+					pt: 3.5,
+					display: 'flex',
+					alignItems: 'center',
+					gap: 2,
+					borderTop: 1,
+					borderColor: 'borderSoft',
+				}}
+			>
+				{creator ? (
+					<>
+						{/* The nick next to it names the creator. */}
+						<Box aria-hidden="true" sx={{ display: 'flex', flex: 'none' }}>
+							<Avatar memberId={creator._id} name={creator.memberNick} image={creator.memberImage} size={24} />
+						</Box>
+						<Typography
+							component="span"
+							sx={{
+								flex: 1,
+								minWidth: 0,
+								fontSize: 13,
+								color: 'muted',
+								overflow: 'hidden',
+								textOverflow: 'ellipsis',
+								whiteSpace: 'nowrap',
+							}}
+						>
+							{t('common:agentCard.by', { nick: creator.memberNick })}
+						</Typography>
+					</>
+				) : (
+					<Typography component="span" sx={{ flex: 1, minWidth: 0, fontSize: 13, color: 'muted' }}>
+						{t('common:deletedMember')}
 					</Typography>
-				</Stack>
-			</CardContent>
-		</Card>
+				)}
+				<Box sx={{ flex: 'none' }}>
+					<PriceTag pricing={agent.productPricing} price={agent.productPrice} />
+				</Box>
+			</Box>
+		</Box>
 	);
 };

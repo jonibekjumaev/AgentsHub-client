@@ -7,8 +7,8 @@ export const AUTHOR_ID = '6ac7992dd87bde19b9216d99';
 export const makeBrief = (patch: Partial<BriefCardFragment> = {}, index = 0) => ({
 	__typename: 'Brief' as const,
 	_id: `6ac7992dd87bde19b9216d${String(index + 10).padStart(2, '0')}`,
-	briefTitle: `WhatsApp orders for a bakery ${index}`,
-	briefContent: 'Customers order by WhatsApp. I need an agent that takes the order and sends it to our sheet.',
+	briefTitle: `Telegram orders for a bakery ${index}`,
+	briefContent: 'Customers order by Telegram. I need an agent that takes the order and sends it to our sheet.',
 	briefCategory: 'SALES' as const,
 	briefStatus: 'OPEN' as const,
 	briefBudget: 500 as number | null,
@@ -27,7 +27,7 @@ export const makeBrief = (patch: Partial<BriefCardFragment> = {}, index = 0) => 
 export const makeBriefDetail = (patch: Record<string, unknown> = {}) => ({
 	__typename: 'Brief' as const,
 	_id: BRIEF_ID,
-	briefTitle: 'AI agent to take WhatsApp orders for a bakery',
+	briefTitle: 'AI agent to take Telegram orders for a bakery',
 	briefContent: 'We are a small bakery.\nI need an agent that confirms orders and adds a row to our sheet.',
 	briefCategory: 'SALES' as const,
 	briefStatus: 'OPEN' as const,

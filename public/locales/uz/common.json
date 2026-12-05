@@ -1,4 +1,12 @@
 {
+	"agentCard": {
+		"by": "@{{nick}}",
+		"position": "Bu roʻyxatda {{position}}-oʻrin",
+		"tags": "Teglar",
+		"moreTags_one": "Yana {{count}} ta teg",
+		"moreTags_other": "Yana {{count}} ta teg",
+		"demo": "Demo"
+	},
 	"deletedMember": "Oʻchirilgan aʼzo",
 	"app": {
 		"name": "AgentsHub",
@@ -48,6 +56,9 @@
 		"copyright": "© {{year}} AgentsHub",
 		"prices": "Barcha narxlar AQSh dollarida.",
 		"tagline": "Bizneslar AI agent topadigan, kreatorlar ularni yaratadigan joy.",
+		"founder": "Asoschi",
+		"contact": "Aloqa",
+		"email": "Email",
 		"columns": {
 			"marketplace": "Marketplace",
 			"creators": "Kreatorlar uchun",
@@ -281,7 +292,7 @@
 				"teaser": "Muammoingizni oʻz soʻzlaringiz bilan ayting, u creatorlar tushunadigan aniq brief yozib beradi.",
 				"notesLabel": "Sizga nima kerak? Oʻz soʻzlaringiz bilan yozing",
 				"notesHint": "Bir necha gap yetarli: nimaga vaqtingiz ketyapti, qaysi vositalardan foydalanasiz, agent nima qilishi kerak.",
-				"placeholder": "Masalan: Tort buyurtmalarini WhatsAppʼda olamiz, baʼzilari yoʻqolib ketadi. Mijozlarga javob beradigan va buyurtmalarni Google Sheetʼga yozadigan narsa kerak."
+				"placeholder": "Masalan: Tort buyurtmalarini Telegramʼda olamiz, baʼzilari yoʻqolib ketadi. Mijozlarga javob beradigan va buyurtmalarni Google Sheetʼga yozadigan narsa kerak."
 			},
 			"agent": {
 				"teaser": "Agentingizni qisqacha tasvirlang, u eʼloningiz uchun nom, tavsif va teglarni yozib beradi.",

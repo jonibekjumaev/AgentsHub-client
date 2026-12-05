@@ -2,18 +2,28 @@ import { Box, Card, CardContent, Divider, Skeleton, Stack } from '@mui/material'
 import { useTranslation } from 'next-i18next';
 import { radiusPx } from '@/theme/tokens';
 
-/** Mirrors AgentCard: 16:10 image, category chip, title, "by @nick", divider, price + meta. */
+/** Mirrors AgentCard: category tile and name, title, two lines of description, tags, then creator and price. */
 export const CardSkeleton = () => (
 	<Card aria-hidden="true">
-		<Skeleton variant="rectangular" sx={{ aspectRatio: '16 / 10', height: 'auto' }} />
-		<CardContent sx={{ p: 4 }}>
-			<Skeleton variant="rounded" width={96} height={22} sx={{ borderRadius: radiusPx.pill }} />
-			<Skeleton variant="text" width="80%" sx={{ mt: 2, fontSize: 17 }} />
-			<Skeleton variant="text" width="40%" sx={{ fontSize: 13 }} />
-			<Divider sx={{ my: 3 }} />
-			<Stack direction="row" justifyContent="space-between">
+		<CardContent sx={{ p: 5, '&:last-child': { pb: 5 } }}>
+			<Stack direction="row" spacing={2.5} alignItems="center">
+				<Skeleton variant="rounded" width={40} height={40} sx={{ borderRadius: '11px' }} />
+				<Skeleton variant="text" width={96} sx={{ fontSize: 13 }} />
+			</Stack>
+			<Skeleton variant="text" width="75%" sx={{ mt: 3, fontSize: 19 }} />
+			<Skeleton variant="text" width="100%" sx={{ fontSize: 14 }} />
+			<Skeleton variant="text" width="85%" sx={{ fontSize: 14 }} />
+			<Stack direction="row" spacing={1.5} sx={{ mt: 2 }}>
+				<Skeleton variant="rounded" width={56} height={22} sx={{ borderRadius: '8px' }} />
+				<Skeleton variant="rounded" width={64} height={22} sx={{ borderRadius: '8px' }} />
+			</Stack>
+			<Divider sx={{ my: 3.5 }} />
+			<Stack direction="row" justifyContent="space-between" alignItems="center">
+				<Stack direction="row" spacing={2} alignItems="center">
+					<Skeleton variant="circular" width={24} height={24} />
+					<Skeleton variant="text" width={80} sx={{ fontSize: 13 }} />
+				</Stack>
 				<Skeleton variant="text" width={56} sx={{ fontSize: 15 }} />
-				<Skeleton variant="text" width={88} sx={{ fontSize: 13 }} />
 			</Stack>
 		</CardContent>
 	</Card>

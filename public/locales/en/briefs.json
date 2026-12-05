@@ -59,12 +59,12 @@
 			"title": "Contact directly",
 			"loading": "Loading contacts…",
 			"guestTitle": "Contacts are for members",
-			"guestText": "Log in to see the author's email and WhatsApp.",
+			"guestText": "Log in to see the author's email and Telegram.",
 			"login": "Log in to see contacts",
 			"error": "Couldn't load the contacts",
 			"none": "The author hasn't added any contacts yet. Ask in the comments.",
 			"email": "Email",
-			"whatsapp": "WhatsApp",
+			"telegram": "Telegram",
 			"visible": "Visible because you are signed in."
 		}
 	},
@@ -164,7 +164,7 @@
 		"leave": "You have unsaved changes. Leave this page?",
 		"tips": {
 			"title": "What makes a good brief",
-			"task": "Describe the task, not the technology. “Take orders from WhatsApp” beats “build a GPT bot”.",
+			"task": "Describe the task, not the technology. “Take orders from Telegram” beats “build a GPT bot”.",
 			"tools": "Name the tools you already use: Google Sheets, Telegram, 1C, Instagram.",
 			"numbers": "Give numbers: how many messages, orders or files per day.",
 			"lifecycle": "You can close the brief when you find a creator, and reopen it later if you need more offers."

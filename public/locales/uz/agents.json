@@ -28,7 +28,6 @@
 		"priceHint": "Bir martalik va oylik narxlarga qoʻllanadi. Bepul va kelishilgan narxli agentlar kirmaydi.",
 		"priceDisabledHint": "Bepul va kelishilgan narxli agentlarda narx yoʻq. Narx boʻyicha filtrlash uchun bir martalik yoki obunani tanlang.",
 		"priceRangeError": "Minimal narx maksimaldan katta boʻlmasligi kerak.",
-		"tags": "Teglar",
 		"tagPlaceholder": "Teg yozing va Enter bosing",
 		"tagHint": "Faqat siz qoʻshgan barcha teglarga ega agentlar koʻrsatiladi.",
 		"tagLimit": "Koʻpi bilan {{max}} ta teg qoʻshish mumkin.",
@@ -41,10 +40,9 @@
 	},
 	"card": {
 		"by": "@{{nick}}",
-		"likes_one": "{{count}} ta like",
-		"likes_other": "{{count}} ta like",
 		"views_one": "{{formatted}} marta koʻrilgan",
-		"views_other": "{{formatted}} marta koʻrilgan"
+		"views_other": "{{formatted}} marta koʻrilgan",
+		"tags": "Teglar"
 	},
 	"empty": {
 		"pageTitle": "Bu sahifa boʻsh",
@@ -100,11 +98,11 @@
 		},
 		"contacts": {
 			"guestTitle": "Kontaktlar faqat aʼzolar uchun",
-			"guestText": "Bu kreatorning email va WhatsApp raqamini koʻrish uchun tizimga kiring. Bu kreatorlarni spamdan himoya qiladi.",
+			"guestText": "Bu kreatorning email va Telegram manzilini koʻrish uchun tizimga kiring. Bu kreatorlarni spamdan himoya qiladi.",
 			"login": "Bogʻlanish uchun kirish",
 			"loading": "Kontaktlar yuklanmoqda…",
 			"email": "Email",
-			"whatsapp": "WhatsApp",
+			"telegram": "Telegram",
 			"visible": "Tizimga kirganingiz uchun koʻrinmoqda.",
 			"none": "Bu kreator hali kontakt maʼlumotlarini qoʻshmagan.",
 			"error": "Kontaktlarni yuklab boʻlmadi"
@@ -247,9 +245,6 @@
 		"all": "Hammasi",
 		"maxPrice": "Maks. narx",
 		"anyPrice": "Istalgan",
-		"layout": "Koʻrinish",
-		"grid": "Toʻr koʻrinishi",
-		"list": "Roʻyxat koʻrinishi",
 		"pricing": {
 			"FREE": "Bepul",
 			"ONE_TIME": "Bir martalik",
@@ -258,14 +253,24 @@
 		}
 	},
 	"catalog": {
-		"open": "Ochish",
+		"row": {
+			"demo": "Jonli demo",
+			"updated": "{{when}} yangilangan",
+			"comments_one": "{{count}} ta izoh",
+			"comments_other": "{{count}} ta izoh",
+			"details": "Batafsil",
+			"pricing": {
+				"FREE": "Bepul",
+				"ONE_TIME": "Bir martalik toʻlov",
+				"SUBSCRIPTION": "Oylik obuna",
+				"CUSTOM": "Loyiha boʻyicha narx"
+			}
+		},
 		"like_one": "{{title}} ga layk, {{count}} layk",
 		"like_other": "{{title}} ga layk, {{count}} layk",
 		"unlike_one": "{{title}} laykini olish, {{count}} layk",
 		"unlike_other": "{{title}} laykini olish, {{count}} layk",
-		"showing": "{{total}} tadan {{shown}} tasi",
-		"showMore_one": "Yana {{count}} tasini koʻrsatish",
-		"showMore_other": "Yana {{count}} tasini koʻrsatish",
+		"showing": "{{total}} tadan {{from}}–{{to}}",
 		"results_one": "ta agent",
 		"results_other": "ta agent",
 		"resultsFor_one": "ta agent: “{{text}}”",

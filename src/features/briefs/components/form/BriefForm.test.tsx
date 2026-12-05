@@ -11,7 +11,7 @@ import { NewBrief } from './BriefFormPages';
 
 const user = { _id: '6ac7992dd87bde19b9216d99', memberType: 'USER', memberStatus: 'ACTIVE', memberNick: 'dilnoza_bakes' } as Me;
 const NEW_ID = '6ac7992dd87bde19b9216d55';
-const CONTENT = 'Customers order by WhatsApp. Confirm the order and add a row to our sheet.';
+const CONTENT = 'Customers order by Telegram. Confirm the order and add a row to our sheet.';
 
 const createMock = (input: Record<string, unknown>): MockedResponse => ({
 	request: { query: CreateBriefMutation, variables: { input } },
@@ -38,10 +38,10 @@ describe('NewBrief (S5)', () => {
 		const ui = userEvent.setup();
 		renderWithProviders(<NewBrief />, {
 			auth: { status: 'member', me: user },
-			mocks: [createMock({ briefTitle: 'WhatsApp orders', briefCategory: 'SALES', briefContent: CONTENT })],
+			mocks: [createMock({ briefTitle: 'Telegram orders', briefCategory: 'SALES', briefContent: CONTENT })],
 		});
 
-		await ui.type(screen.getByRole('textbox', { name: /Title/ }), '  WhatsApp orders ');
+		await ui.type(screen.getByRole('textbox', { name: /Title/ }), '  Telegram orders ');
 		await ui.selectOptions(screen.getByRole('combobox', { name: /Category/ }), 'SALES');
 		await ui.type(screen.getByRole('textbox', { name: /What do you need/ }), CONTENT);
 		await ui.click(screen.getByRole('checkbox', { name: 'Open to offers (no fixed budget)' }));
@@ -49,7 +49,7 @@ describe('NewBrief (S5)', () => {
 		await ui.click(screen.getByRole('button', { name: 'Publish brief' }));
 
 		await waitFor(() => expect(mockRouter.asPath).toBe(`/briefs/${NEW_ID}`));
-		expect(screen.getByText('“WhatsApp orders” is published.')).toBeInTheDocument();
+		expect(screen.getByText('“Telegram orders” is published.')).toBeInTheDocument();
 	});
 
 	it('starts the title from ?title= (an /agents search with no results)', () => {
@@ -60,7 +60,7 @@ describe('NewBrief (S5)', () => {
 });
 
 describe('NewBrief: Write with AI (D-58)', () => {
-	const NOTES = 'We lose cake orders on WhatsApp';
+	const NOTES = 'We lose cake orders on Telegram';
 	const enabledMock: MockedResponse = {
 		request: { query: AiWritingEnabledQuery },
 		result: { data: { aiWritingEnabled: true } },
@@ -93,7 +93,7 @@ describe('NewBrief: Write with AI (D-58)', () => {
 				draftMock({
 					status: 'DRAFTED',
 					remainingToday: 19,
-					draft: { __typename: 'AiBriefDraft', briefTitle: 'WhatsApp order bot', briefCategory: 'SALES', briefContent: CONTENT },
+					draft: { __typename: 'AiBriefDraft', briefTitle: 'Telegram order bot', briefCategory: 'SALES', briefContent: CONTENT },
 				}),
 			],
 		});
@@ -104,11 +104,11 @@ describe('NewBrief: Write with AI (D-58)', () => {
 		await ui.type(notes, NOTES);
 		await ui.click(screen.getByRole('button', { name: 'Write a draft' }));
 
-		expect(await screen.findByText('WhatsApp order bot')).toBeInTheDocument();
+		expect(await screen.findByText('Telegram order bot')).toBeInTheDocument();
 		expect(screen.getByText('19 drafts left today')).toBeInTheDocument();
 		await ui.click(screen.getByRole('button', { name: 'Use this draft' }));
 
-		expect(screen.getByRole('textbox', { name: /Title/ })).toHaveValue('WhatsApp order bot');
+		expect(screen.getByRole('textbox', { name: /Title/ })).toHaveValue('Telegram order bot');
 		expect(screen.getByRole('combobox', { name: /Category/ })).toHaveValue('SALES');
 		expect(screen.getByRole('textbox', { name: /What do you need/ })).toHaveValue(CONTENT);
 		expect(mockRouter.asPath).toBe('/dashboard/briefs/new');

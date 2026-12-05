@@ -271,7 +271,7 @@ describe('AgentForm: Write with AI (D-58)', () => {
 		expect(screen.getByRole('textbox', { name: /^Title/ })).toHaveValue('ShopPilot');
 		expect(screen.getByRole('combobox', { name: /^Category/ })).toHaveValue('CUSTOMER_SUPPORT');
 		expect(screen.getByRole('textbox', { name: /^Description/ })).toHaveValue(DESC);
-		expect(screen.getByText('telegram')).toBeInTheDocument();
-		expect(screen.getByText('support')).toBeInTheDocument();
+		expect(screen.getByRole('button', { name: 'Remove tag telegram' })).toBeInTheDocument();
+		expect(screen.getByRole('button', { name: 'Remove tag support' })).toBeInTheDocument();
 	});
 });

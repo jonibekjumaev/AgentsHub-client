@@ -7,10 +7,10 @@ import { useTranslation } from 'next-i18next';
 import { AgentsListQuery, agentsHref, parseAgentFilters } from '@/features/agents';
 import type { AgentCategory } from '@/gql/enums';
 import { CATEGORY_AGENT_NAMES, HOME_CATEGORIES, categoryAgentsVariables } from '../lib/home';
-import { CategoryIcon, SectionTitle, categoryTint, focusRingSx, frameSx } from './kit';
+import { CategoryIcon, Reveal, SectionTitle, categoryTint, focusRingSx, frameSx } from './kit';
 
 /** One category: icon, name, one line on what it does, and the names of its top agents (real ones). */
-const CategoryTile = ({ category }: { category: AgentCategory }) => {
+const CategoryTile = ({ category, index }: { category: AgentCategory; index: number }) => {
 	const { t } = useTranslation(['home', 'common']);
 	// Filled at build time (pages/index getStaticProps), so this reads the cache.
 	const { data } = useQuery(AgentsListQuery, { variables: categoryAgentsVariables(category) });
@@ -18,7 +18,8 @@ const CategoryTile = ({ category }: { category: AgentCategory }) => {
 	const [tint, ink] = categoryTint(category);
 
 	return (
-		<Box component="li" sx={{ display: 'flex', minWidth: 0 }}>
+		// Tiles of one row rise in one after another, each row when it is reached.
+		<Reveal component="li" delay={(index % 4) * 0.1} sx={{ display: 'flex', minWidth: 0 }}>
 			<Box
 				component={NextLink}
 				href={agentsHref({ ...parseAgentFilters({}), categories: [category] })}
@@ -99,7 +100,7 @@ const CategoryTile = ({ category }: { category: AgentCategory }) => {
 					{names.length ? names.join(' · ') : t('home:categories.postBrief')}
 				</Typography>
 			</Box>
-		</Box>
+		</Reveal>
 	);
 };
 
@@ -115,12 +116,12 @@ export const CategoryGrid = () => {
 			aria-labelledby="home-categories"
 			sx={{ ...frameSx, pb: { xs: 14, md: 18 }, display: 'flex', flexDirection: 'column', gap: 7 }}
 		>
-			<Box sx={{ maxWidth: 620, display: 'flex', flexDirection: 'column', gap: 2.5 }}>
+			<Reveal sx={{ maxWidth: 620, display: 'flex', flexDirection: 'column', gap: 2.5 }}>
 				<SectionTitle id="home-categories" sx={{ fontSize: 'clamp(28px, 3.2vw, 42px)' }}>
 					{t('home:categories.title')}
 				</SectionTitle>
 				<Typography sx={{ fontSize: 16, lineHeight: 1.55, color: 'bodySoft' }}>{t('home:categories.text')}</Typography>
-			</Box>
+			</Reveal>
 			<Box
 				component="ul"
 				aria-label={t('home:categories.listLabel')}
@@ -136,8 +137,8 @@ export const CategoryGrid = () => {
 					'@media (max-width: 520px)': { gridTemplateColumns: 'minmax(0, 1fr)' },
 				}}
 			>
-				{HOME_CATEGORIES.map((category) => (
-					<CategoryTile key={category} category={category} />
+				{HOME_CATEGORIES.map((category, index) => (
+					<CategoryTile key={category} category={category} index={index} />
 				))}
 			</Box>
 		</Box>

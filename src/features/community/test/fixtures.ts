@@ -11,7 +11,7 @@ export const member: Me = {
 	memberImage: '',
 	memberPhone: '+998901234567',
 	memberEmail: null,
-	memberWhatsapp: null,
+	memberTelegram: null,
 };
 
 /** A CommunityArticle (the /community feed row, D-46) as the API returns it to a guest. */

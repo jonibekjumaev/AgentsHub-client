@@ -1,10 +1,14 @@
 import NextLink from 'next/link';
 import { Box, Link, Typography } from '@mui/material';
+import { MailOutline as MailOutlineIcon, Telegram as TelegramIcon } from '@mui/icons-material';
 import { useTranslation } from 'next-i18next';
 import { colors, fonts, home } from '@/theme/tokens';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 type FooterLink = { href: string; labelKey: string };
+
+/** Who runs AgentsHub and how to reach them (a name, so not translated). */
+export const FOUNDER = { name: 'Jumaev Jonibek', telegram: 'JumaevJonibek', email: 'jonik1207blask@gmail.com' } as const;
 
 /** Only pages that exist. "Categories" is the slider on the home page. */
 export const FOOTER_COLUMNS: { key: string; titleKey: string; links: FooterLink[] }[] = [
@@ -45,7 +49,12 @@ const linkSx = {
 	'&:focus-visible': { outline: `3px solid ${home.focusRing}`, outlineOffset: '3px' },
 } as const;
 
-/** Dark site footer: brand, three link columns, copyright and the language switcher. */
+/** "Founder" / "Contact" above the founder's details. */
+const labelSx = { fontSize: 12.5, fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', color: home.footerMuted } as const;
+
+const contactSx = { ...linkSx, display: 'inline-flex', alignItems: 'center', gap: 2, alignSelf: 'flex-start', overflowWrap: 'anywhere' } as const;
+
+/** Dark site footer: brand with the founder and contacts, three link columns, copyright and the language switcher. */
 export const Footer = () => {
 	const { t } = useTranslation('common');
 
@@ -62,6 +71,29 @@ export const Footer = () => {
 							{t('common:app.name')}
 						</Box>
 						<Typography sx={{ maxWidth: 320, fontSize: 15, lineHeight: 1.6, color: home.footerText }}>{t('common:footer.tagline')}</Typography>
+						<Box component="address" sx={{ fontStyle: 'normal', display: 'flex', flexDirection: 'column', gap: 3.5, mt: 1 }}>
+							<Box>
+								<Typography component="p" sx={labelSx}>
+									{t('common:footer.founder')}
+								</Typography>
+								<Typography component="p" sx={{ fontSize: 15, fontWeight: 700, color: colors.white }}>
+									{FOUNDER.name}
+								</Typography>
+							</Box>
+							<Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+								<Typography component="p" sx={labelSx}>
+									{t('common:footer.contact')}
+								</Typography>
+								<Link href={`https://t.me/${FOUNDER.telegram}`} target="_blank" rel="noopener noreferrer" underline="none" sx={contactSx}>
+									<TelegramIcon aria-hidden="true" sx={{ fontSize: 18 }} />
+									Telegram: @{FOUNDER.telegram}
+								</Link>
+								<Link href={`mailto:${FOUNDER.email}`} underline="none" sx={contactSx}>
+									<MailOutlineIcon aria-hidden="true" sx={{ fontSize: 18 }} />
+									{t('common:footer.email')}: {FOUNDER.email}
+								</Link>
+							</Box>
+						</Box>
 					</Box>
 					{FOOTER_COLUMNS.map((column) => (
 						<Box

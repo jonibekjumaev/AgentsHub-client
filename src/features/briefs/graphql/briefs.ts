@@ -89,7 +89,7 @@ export const BriefViewerQuery = graphql(`
 			memberData {
 				_id
 				memberEmail
-				memberWhatsapp
+				memberTelegram
 			}
 		}
 	}

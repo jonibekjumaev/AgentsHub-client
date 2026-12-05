@@ -8,10 +8,13 @@ export const makeAgent = (patch: Partial<AgentCardFragment> = {}, index = 0) => 
 	productCategory: 'CUSTOMER_SUPPORT' as const,
 	productPricing: 'SUBSCRIPTION' as const,
 	productPrice: 49,
+	productDesc: 'Answers customer questions from your help center and hands complex tickets to a human.',
+	productTags: ['support', 'tickets', 'zendesk'],
+	productDemoUrl: 'https://demo.example.com/supportpilot',
 	productImages: ['uploads/product/cover.png'],
 	productLikes: 128,
 	productViews: 2300,
-	memberData: { __typename: 'Member' as const, _id: '6ac7992dd87bde19b9216c99', memberNick: 'nova_labs' },
+	memberData: { __typename: 'Member' as const, _id: '6ac7992dd87bde19b9216c99', memberNick: 'nova_labs', memberImage: '' },
 	...patch,
 });
 
@@ -53,6 +56,8 @@ export const makeCatalogAgent = (patch: Record<string, unknown> = {}, index = 0)
 	productImages: [] as string[],
 	productLikes: 12,
 	productDesc: `Answers customer questions, agent ${index}.`,
+	productComments: 0,
+	updatedAt: '2026-10-02T12:00:00.000Z',
 	meLiked: [] as { __typename: 'MeLiked'; memberId: string; likeRefId: string; myFavorite: boolean }[],
 	...patch,
 });

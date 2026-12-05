@@ -8,7 +8,7 @@ const me = (patch: Partial<CreatorStatsQuery['getMe']> = {}): CreatorStatsQuery[
 	memberFullName: null,
 	memberImage: '',
 	memberDesc: null,
-	memberWhatsapp: null,
+	memberTelegram: null,
 	memberEmail: null,
 	memberProducts: 0,
 	memberArticles: 0,
@@ -37,8 +37,8 @@ describe('profileChecklist', () => {
 		]);
 	});
 
-	it('counts WhatsApp or e-mail as a contact', () => {
-		expect(doneKeys({ memberWhatsapp: '+998901234567' })).toEqual(['contact']);
+	it('counts Telegram or e-mail as a contact', () => {
+		expect(doneKeys({ memberTelegram: 'nova_labs' })).toEqual(['contact']);
 		expect(doneKeys({ memberEmail: 'hi@nova.dev' })).toEqual(['contact']);
 	});
 

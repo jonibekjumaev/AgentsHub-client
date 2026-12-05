@@ -53,7 +53,7 @@ Names taken from Nestar + FRONTEND_MIGRATION.md, not from the live schema.
       in the top-ranked list, not the score; profiles show no rank until the backend has a rank position (Step 13a backlog)
 
 ### Account, favorites (S7)
-- [ ] `getMe` has `memberDesc`; `MemberUpdate` accepts `memberDesc`, `memberEmail`, `memberWhatsapp` and `null` to clear them
+- [ ] `getMe` has `memberDesc`; `MemberUpdate` accepts `memberDesc`, `memberEmail`, `memberTelegram` and `null` to clear them
 - [ ] `imageUploader(file, target: "member")` — target name for profile pictures
 - [ ] `changePassword(input: ChangePasswordInput!)` with `currentPassword`, `newPassword`
 - [ ] `getFavorities` / `getVisited` input type is `OrdinaryInquiry` (`page`, `limit`)

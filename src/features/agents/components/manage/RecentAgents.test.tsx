@@ -5,10 +5,9 @@ import mockRouter from 'next-router-mock';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { ProductStatus } from '@/gql/enums';
 import { renderWithProviders } from '@/test/renderWithProviders';
-import { CreatorAgentsQuery, TopCreatorAgentsQuery, UpdateAgentStatusMutation } from '../../graphql/creatorAgents';
-import { myAgentsVariables, topAgentsVariables, viewsShare } from '../../lib/myAgents';
+import { CreatorAgentsQuery, UpdateAgentStatusMutation } from '../../graphql/creatorAgents';
+import { myAgentsVariables } from '../../lib/myAgents';
 import { RecentAgents } from './RecentAgents';
-import { TopAgents } from './TopAgents';
 
 type Row = ReturnType<typeof row>;
 
@@ -133,57 +132,6 @@ describe('RecentAgents (overview "Your agents")', () => {
 			auth: { status: 'member' },
 		});
 		await waitFor(() => expect(screen.queryByLabelText('Loading your agents…')).not.toBeInTheDocument());
-		expect(container).toBeEmptyDOMElement();
-	});
-});
-
-const topMock = (rows: { title: string; views: number; status?: string }[]): MockedResponse => ({
-	request: { query: TopCreatorAgentsQuery, variables: topAgentsVariables() },
-	result: {
-		data: {
-			getCreatorProducts: {
-				__typename: 'Products',
-				list: rows.map((item, index) => ({
-					__typename: 'Product',
-					_id: `6ac7992dd87bde19b9216e${String(index).padStart(2, '0')}`,
-					productTitle: item.title,
-					productStatus: item.status ?? 'ACTIVE',
-					productViews: item.views,
-				})),
-			},
-		},
-	},
-});
-
-describe('TopAgents (overview "Top agents by views")', () => {
-	it('asks for the five most viewed agents', () => {
-		expect(topAgentsVariables()).toEqual({
-			input: { page: 1, limit: 5, sort: 'productViews', direction: 'DESC', search: {} },
-		});
-	});
-
-	it('sizes each bar relative to the most viewed agent', () => {
-		expect(viewsShare(640, 640)).toBe(100);
-		expect(viewsShare(160, 640)).toBe(25);
-		expect(viewsShare(0, 0)).toBe(0);
-	});
-
-	it('lists the agents in rank order with their views and a paused note', async () => {
-		renderWithProviders(<TopAgents />, {
-			mocks: [topMock([{ title: 'SupportPilot', views: 1200 }, { title: 'ReviewReply', views: 300, status: 'PAUSED' }])],
-			auth: { status: 'member' },
-		});
-
-		const card = await screen.findByRole('region', { name: 'Top agents by views' });
-		const items = within(card).getAllByRole('listitem');
-		expect(items.map((item) => within(item).getByRole('link').textContent)).toEqual(['SupportPilot', 'ReviewReply']);
-		expect(within(items[0]).getByText('1.2K views')).toBeInTheDocument();
-		expect(within(items[1]).getByText('Paused')).toBeInTheDocument();
-	});
-
-	it('renders nothing without agents', async () => {
-		const { container } = renderWithProviders(<TopAgents />, { mocks: [topMock([])], auth: { status: 'member' } });
-		await waitFor(() => expect(screen.queryByLabelText('Loading your top agents…')).not.toBeInTheDocument());
 		expect(container).toBeEmptyDOMElement();
 	});
 });

@@ -36,7 +36,7 @@ const viewerMock = (meSaved: boolean | null = false): MockedResponse => ({
 				meSaved,
 				meInvited: false,
 				meOffer: null,
-				memberData: { __typename: 'Member', _id: AUTHOR_ID, memberEmail: 'orders@bakery.test', memberWhatsapp: '+998901234567' },
+				memberData: { __typename: 'Member', _id: AUTHOR_ID, memberEmail: 'orders@bakery.test', memberTelegram: 'bakery_orders' },
 			},
 		},
 	},
@@ -52,7 +52,7 @@ describe('BriefDetail (S4)', () => {
 	it('renders an open brief for a guest per BriefDetail.html', async () => {
 		renderWithProviders(<BriefDetail briefId={BRIEF_ID} />, { mocks: [detailMock(), commentsMock()], auth: { status: 'guest' } });
 
-		expect(await screen.findByRole('heading', { level: 1, name: 'AI agent to take WhatsApp orders for a bakery' })).toBeInTheDocument();
+		expect(await screen.findByRole('heading', { level: 1, name: 'AI agent to take Telegram orders for a bakery' })).toBeInTheDocument();
 		const crumbs = screen.getByRole('navigation', { name: 'Breadcrumb' });
 		expect(within(crumbs).getByRole('link', { name: 'Briefs' })).toHaveAttribute('href', '/briefs');
 
@@ -70,7 +70,7 @@ describe('BriefDetail (S4)', () => {
 	});
 
 	describe('Save (D-47)', () => {
-		const saveButton = () => screen.findByRole('button', { name: /AI agent to take WhatsApp orders for a bakery$/ });
+		const saveButton = () => screen.findByRole('button', { name: /AI agent to take Telegram orders for a bakery$/ });
 
 		it('a creator saves the brief; the button turns into "Saved"', async () => {
 			const user = userEvent.setup();
@@ -86,11 +86,11 @@ describe('BriefDetail (S4)', () => {
 
 			const save = await saveButton();
 			await waitFor(() => expect(save).not.toHaveAttribute('aria-disabled'));
-			expect(save).toHaveAccessibleName('Save brief: AI agent to take WhatsApp orders for a bakery');
+			expect(save).toHaveAccessibleName('Save brief: AI agent to take Telegram orders for a bakery');
 			expect(save).toHaveTextContent('Save');
 
 			await user.click(save);
-			const saved = screen.getByRole('button', { name: 'Remove from saved: AI agent to take WhatsApp orders for a bakery' });
+			const saved = screen.getByRole('button', { name: 'Remove from saved: AI agent to take Telegram orders for a bakery' });
 			expect(saved).toHaveAttribute('aria-pressed', 'true');
 			expect(saved).toHaveTextContent('Saved');
 		});
@@ -136,7 +136,7 @@ describe('BriefDetail (S4)', () => {
 		});
 
 		expect(await screen.findByRole('link', { name: 'orders@bakery.test' })).toHaveAttribute('href', 'mailto:orders@bakery.test');
-		expect(screen.getByRole('link', { name: '+998901234567' })).toHaveAttribute('href', 'https://wa.me/998901234567');
+		expect(screen.getByRole('link', { name: '@bakery_orders' })).toHaveAttribute('href', 'https://t.me/bakery_orders');
 		expect(screen.getByText('Visible because you are signed in.')).toBeInTheDocument();
 		expect(await screen.findByRole('button', { name: 'Post question' })).toBeInTheDocument();
 		const offerCard = screen.getByRole('region', { name: 'Your offer' });
@@ -149,7 +149,7 @@ describe('BriefDetail (S4)', () => {
 			auth: { status: 'guest' },
 		});
 
-		const title = await screen.findByRole('heading', { level: 1, name: 'AI agent to take WhatsApp orders for a bakery' });
+		const title = await screen.findByRole('heading', { level: 1, name: 'AI agent to take Telegram orders for a bakery' });
 		const band = title.closest('header') as HTMLElement;
 		expect(within(band).getByText('Open')).toBeInTheDocument();
 		expect(within(band).getByText('Sales')).toBeInTheDocument();

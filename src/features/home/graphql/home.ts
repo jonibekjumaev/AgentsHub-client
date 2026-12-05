@@ -1,10 +1,9 @@
 import { graphql } from '@/gql';
 
-/** A home agent card: the shared card fields plus the description its body shows (two lines). */
+/** A home agent card: the shared AgentCard fields. */
 export const HomeAgentFragment = graphql(`
 	fragment HomeAgent on Product {
 		...AgentCard
-		productDesc
 	}
 `);
 

@@ -84,7 +84,7 @@
 		"label": "Why AgentsHub",
 		"contacts": {
 			"title": "Contacts stay private.",
-			"short": "Email and WhatsApp are shown only to signed-in members."
+			"short": "Email and Telegram are shown only to signed-in members."
 		},
 		"pricing": {
 			"title": "Clear pricing.",
@@ -120,18 +120,11 @@
 			"newest": "Newest",
 			"free": "Free"
 		},
-		"position": "Number {{position}} in this list",
-		"by": "by @{{nick}}",
-		"likes_one": "{{formatted}} like",
-		"likes_other": "{{formatted}} likes",
-		"views_one": "{{formatted}} view",
-		"views_other": "{{formatted}} views",
 		"loading": "Loading agents…",
 		"errorTitle": "We couldn't load these agents",
 		"emptyTitle": "No agents in this list yet",
 		"emptyText": "List an agent and it starts collecting likes from day one.",
 		"all": "Browse all agents",
-		"new": "New",
 		"allCount_one": "Browse {{formatted}} agent",
 		"allCount_other": "Browse all {{formatted}} agents",
 		"slot": {
@@ -165,7 +158,7 @@
 			},
 			"step3": {
 				"title": "Contact the creator directly",
-				"text": "Agree on the details by email or WhatsApp."
+				"text": "Agree on the details by email or Telegram."
 			},
 			"cta": {
 				"primary": "Browse agents",
@@ -211,7 +204,7 @@
 				"a": "Every agent is free, one-time, monthly or custom, always in USD. You agree on the final details directly with the creator."
 			},
 			"contacts": {
-				"q": "Who can see my email and WhatsApp?",
+				"q": "Who can see my email and Telegram?",
 				"a": "Only signed-in members. Visitors who are not logged in never see your contact details."
 			},
 			"ranking": {

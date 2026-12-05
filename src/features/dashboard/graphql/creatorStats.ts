@@ -14,7 +14,7 @@ export const CreatorStatsQuery = graphql(`
 			memberFullName
 			memberImage
 			memberDesc
-			memberWhatsapp
+			memberTelegram
 			memberEmail
 			memberProducts
 			memberArticles

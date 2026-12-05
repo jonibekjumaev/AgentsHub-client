@@ -6,7 +6,6 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { AgentsListQuery } from '@/features/agents';
 import { BriefsListQuery, OpenBriefStatsQuery } from '@/features/briefs';
 import { renderWithProviders } from '@/test/renderWithProviders';
-import { rankMedals } from '@/theme/tokens';
 import { HomeAgentsQuery } from '../graphql/home';
 import {
 	HOME_CATEGORIES,
@@ -19,7 +18,7 @@ import { BriefsList } from './BriefsList';
 import { CategoryGrid } from './CategoryGrid';
 import { Faq } from './Faq';
 import { HowItWorks } from './HowItWorks';
-import { RankedAgents, medalColors } from './RankedAgents';
+import { RankedAgents } from './RankedAgents';
 
 const agent = (index: number, patch: Record<string, unknown> = {}) => ({
 	__typename: 'Product',
@@ -32,7 +31,9 @@ const agent = (index: number, patch: Record<string, unknown> = {}) => ({
 	productLikes: 1,
 	productViews: 3,
 	productDesc: `Answers the questions of shop ${index}.`,
-	memberData: { __typename: 'Member', _id: '6ac7992dd87bde19b9216c99', memberNick: 'seed_nova' },
+	productTags: [],
+	productDemoUrl: null,
+	memberData: { __typename: 'Member', _id: '6ac7992dd87bde19b9216c99', memberNick: 'seed_nova', memberImage: '' },
 	...patch,
 });
 
@@ -82,7 +83,7 @@ beforeEach(() => {
 });
 
 describe('RankedAgents', () => {
-	it('shows the top list right away: positions, descriptions, and "New" instead of small counts', async () => {
+	it('shows the top list right away as shared agent cards with their positions', async () => {
 		renderWithProviders(<RankedAgents />, {
 			mocks: [tabMock('top', [agent(1), agent(2, { productLikes: 12, productViews: 340 })])],
 			auth: { status: 'guest' },
@@ -90,34 +91,33 @@ describe('RankedAgents', () => {
 
 		const top = await screen.findByRole('list', { name: 'Top-ranked' });
 		const [first, second] = within(top).getAllByRole('listitem');
-		expect(within(first).getByLabelText('Number 1 in this list')).toHaveTextContent('#1');
+		expect(within(first).getByText('Number 1 in this list')).toBeInTheDocument();
+		expect(first).toHaveTextContent('#1');
+		expect(second).toHaveTextContent('#2');
+		expect(within(first).getByRole('heading', { level: 3, name: 'Agent 1' })).toBeInTheDocument();
 		expect(within(first).getByRole('link', { name: 'Agent 1' })).toHaveAttribute('href', `/agents/${agent(1)._id}`);
 		expect(first).toHaveTextContent('by @seed_nova');
 		expect(first).toHaveTextContent('Answers the questions of shop 1.');
 		expect(first).toHaveTextContent('Customer support');
-		// 1 like and 3 views are below the threshold: the card says "New".
-		expect(within(first).getByText('New')).toBeInTheDocument();
-		expect(first).not.toHaveTextContent('1 like');
-		// 12 likes are enough to show the counts.
-		expect(second).toHaveTextContent('12 likes · 340 views');
-		expect(within(second).queryByText('New')).not.toBeInTheDocument();
+		// No like or view counts on the home showcase.
+		expect(second).not.toHaveTextContent('12 likes');
 	});
 
 	it('fills the last row of a short list with an invitation, and keeps the total on the "all" button', async () => {
 		const user = userEvent.setup();
 		renderWithProviders(<RankedAgents />, {
 			mocks: [
-				tabMock('top', [agent(1), agent(2), agent(3), agent(4)]),
-				tabMock('free', [agent(5, { productTitle: 'Inbox Sorter', productPricing: 'FREE', productPrice: null })]),
+				tabMock('top', [agent(1), agent(2), agent(3), agent(4), agent(5)]),
+				tabMock('free', [agent(6, { productTitle: 'Inbox Sorter', productPricing: 'FREE', productPrice: null })]),
 			],
 			auth: { status: 'guest' },
 		});
 
 		const top = await screen.findByRole('list', { name: 'Top-ranked' });
-		expect(within(top).getAllByRole('listitem')).toHaveLength(5);
+		expect(within(top).getAllByRole('listitem')).toHaveLength(6);
 		expect(within(top).getByRole('heading', { name: 'Built an agent?' })).toBeInTheDocument();
 		expect(within(top).getByRole('link', { name: 'Sell your agent' })).toHaveAttribute('href', '/signup');
-		expect(screen.getByRole('link', { name: 'Browse all 4 agents' })).toHaveAttribute('href', '/agents?sort=rank');
+		expect(screen.getByRole('link', { name: 'Browse all 5 agents' })).toHaveAttribute('href', '/agents?sort=rank');
 
 		await user.click(screen.getByRole('tab', { name: 'Free' }));
 		const free = await screen.findByRole('list', { name: 'Free' });
@@ -126,16 +126,16 @@ describe('RankedAgents', () => {
 		expect(within(free).queryByLabelText('Number 1 in this list')).not.toBeInTheDocument();
 		expect(within(free).getByRole('heading', { name: 'Have a free agent?' })).toBeInTheDocument();
 		expect(screen.getByRole('tab', { name: 'Free' })).toHaveAttribute('aria-selected', 'true');
-		expect(screen.getByRole('link', { name: 'Browse all 4 agents' })).toBeInTheDocument();
+		expect(screen.getByRole('link', { name: 'Browse all 5 agents' })).toBeInTheDocument();
 	});
 
 	it('adds no invitation when the rows are full', async () => {
 		renderWithProviders(<RankedAgents />, {
-			mocks: [tabMock('top', [agent(1), agent(2), agent(3)])],
+			mocks: [tabMock('top', [agent(1), agent(2), agent(3), agent(4)])],
 			auth: { status: 'guest' },
 		});
 		const top = await screen.findByRole('list', { name: 'Top-ranked' });
-		expect(within(top).getAllByRole('listitem')).toHaveLength(3);
+		expect(within(top).getAllByRole('listitem')).toHaveLength(4);
 		expect(within(top).queryByRole('heading', { name: 'Built an agent?' })).not.toBeInTheDocument();
 	});
 
@@ -144,12 +144,6 @@ describe('RankedAgents', () => {
 		expect(await screen.findByRole('heading', { name: 'No agents in this list yet' })).toBeInTheDocument();
 		expect(screen.getByRole('link', { name: 'Sell your agent' })).toHaveAttribute('href', '/signup');
 		expect(screen.getByRole('link', { name: 'Browse all agents' })).toBeInTheDocument();
-	});
-
-	it('colors the badges #1–3 gold, silver, bronze (the /creators medals), then light grey', () => {
-		expect(medalColors(1)).toEqual([rankMedals[1].bg, rankMedals[1].text]);
-		expect(medalColors(3)).toEqual([rankMedals[3].bg, rankMedals[3].text]);
-		expect(medalColors(6)).toEqual(['#EAECF0', '#344054']);
 	});
 });
 

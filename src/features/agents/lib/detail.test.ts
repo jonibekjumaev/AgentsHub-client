@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isExternalHttpUrl, isObjectId, summarize, whatsappHref } from './detail';
+import { isExternalHttpUrl, isObjectId, summarize } from './detail';
 
 describe('isObjectId', () => {
 	it.each([
@@ -45,8 +45,3 @@ describe('isExternalHttpUrl', () => {
 	});
 });
 
-describe('whatsappHref', () => {
-	it('keeps the digits only', () => {
-		expect(whatsappHref('+998 90 123-45-67')).toBe('https://wa.me/998901234567');
-	});
-});

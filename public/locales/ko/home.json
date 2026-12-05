@@ -84,7 +84,7 @@
 		"label": "AgentsHub를 쓰는 이유",
 		"contacts": {
 			"title": "연락처는 비공개.",
-			"short": "이메일과 WhatsApp은 로그인한 회원에게만 보입니다."
+			"short": "이메일과 Telegram은 로그인한 회원에게만 보입니다."
 		},
 		"pricing": {
 			"title": "명확한 가격.",
@@ -121,17 +121,10 @@
 			"newest": "최신",
 			"free": "무료"
 		},
-		"position": "이 목록의 {{position}}위",
-		"by": "@{{nick}}",
-		"likes_one": "좋아요 {{formatted}}",
-		"likes_other": "좋아요 {{formatted}}",
-		"views_one": "조회 {{formatted}}",
-		"views_other": "조회 {{formatted}}",
 		"loading": "에이전트를 불러오는 중…",
 		"errorTitle": "에이전트를 불러오지 못했습니다",
 		"emptyTitle": "이 목록에 아직 에이전트가 없습니다",
 		"emptyText": "에이전트를 등록하면 첫날부터 좋아요가 쌓입니다.",
-		"new": "신규",
 		"allCount_one": "에이전트 {{formatted}}개 모두 보기",
 		"allCount_other": "에이전트 {{formatted}}개 모두 보기",
 		"slot": {
@@ -165,7 +158,7 @@
 			},
 			"step3": {
 				"title": "크리에이터에게 직접 연락",
-				"text": "이메일이나 WhatsApp으로 세부 사항을 정하세요."
+				"text": "이메일이나 Telegram으로 세부 사항을 정하세요."
 			},
 			"cta": {
 				"primary": "에이전트 둘러보기",
@@ -211,7 +204,7 @@
 				"a": "모든 에이전트는 무료, 일회성, 월간 또는 협의 가격이며 항상 USD입니다. 최종 조건은 크리에이터와 직접 정합니다."
 			},
 			"contacts": {
-				"q": "제 이메일과 WhatsApp은 누가 볼 수 있나요?",
+				"q": "제 이메일과 Telegram은 누가 볼 수 있나요?",
 				"a": "로그인한 회원만 볼 수 있습니다. 로그인하지 않은 방문자는 연락처를 볼 수 없습니다."
 			},
 			"ranking": {

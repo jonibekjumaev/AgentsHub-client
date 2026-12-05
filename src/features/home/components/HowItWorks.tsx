@@ -5,7 +5,7 @@ import { useTranslation } from 'next-i18next';
 import { agentsHref, parseAgentFilters } from '@/features/agents';
 import { POST_BRIEF_HREF } from '@/features/briefs';
 import { colors, home } from '@/theme/tokens';
-import { SectionTitle, displaySx, focusRingSx, frameSx, outlineButtonSx } from './kit';
+import { Reveal, SectionTitle, displaySx, focusRingSx, frameSx, outlineButtonSx } from './kit';
 
 export const HOW_SIDES = ['business', 'creator'] as const;
 export type HowSide = typeof HOW_SIDES[number];
@@ -27,7 +27,7 @@ export const HowItWorks = () => {
 
 	return (
 		<Box component="section" aria-labelledby="home-how" sx={{ ...frameSx, pb: { xs: 14, md: 18 } }}>
-			<Box
+			<Reveal
 				sx={{
 					p: { xs: 5.5, md: 8 },
 					bgcolor: 'surface',
@@ -105,9 +105,11 @@ export const HowItWorks = () => {
 						}}
 					>
 						{STEPS.map((item) => (
-							<Box
+							// The steps follow the panel in, one after another.
+							<Reveal
 								component="li"
 								key={item}
+								delay={0.2 + item * 0.15}
 								sx={{
 									position: 'relative',
 									pr: 2,
@@ -152,7 +154,7 @@ export const HowItWorks = () => {
 								<Typography sx={{ fontSize: 14.5, lineHeight: 1.55, color: 'bodySoft' }}>
 									{t(`home:how.${side}.step${item}.text`)}
 								</Typography>
-							</Box>
+							</Reveal>
 						))}
 					</Box>
 
@@ -184,7 +186,7 @@ export const HowItWorks = () => {
 						</Typography>
 					</Box>
 				</Box>
-			</Box>
+			</Reveal>
 		</Box>
 	);
 };

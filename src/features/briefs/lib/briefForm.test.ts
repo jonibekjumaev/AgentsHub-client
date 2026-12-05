@@ -16,9 +16,9 @@ import {
 } from './briefForm';
 
 const valid: BriefFormValues = {
-	briefTitle: '  WhatsApp orders  ',
+	briefTitle: '  Telegram orders  ',
 	briefCategory: 'SALES',
-	briefContent: 'Take orders from WhatsApp and add them to our sheet.',
+	briefContent: 'Take orders from Telegram and add them to our sheet.',
 	briefBudget: '500',
 	openToOffers: false,
 	briefDeadline: '',
@@ -38,7 +38,7 @@ const errorsOf = (values: BriefFormValues) => {
 describe('briefFormSchema', () => {
 	it('accepts a valid brief and trims the text', () => {
 		const result = briefFormSchema.parse(valid);
-		expect(result.briefTitle).toBe('WhatsApp orders');
+		expect(result.briefTitle).toBe('Telegram orders');
 	});
 
 	it('reports every rule with its i18n key', () => {
@@ -87,14 +87,14 @@ describe('toBriefInput / toBriefUpdate', () => {
 	it('leaves out an empty budget and deadline on create', () => {
 		const form = briefFormSchema.parse({ ...valid, openToOffers: true });
 		expect(toBriefInput(form)).toEqual({
-			briefTitle: 'WhatsApp orders',
+			briefTitle: 'Telegram orders',
 			briefCategory: 'SALES',
-			briefContent: 'Take orders from WhatsApp and add them to our sheet.',
+			briefContent: 'Take orders from Telegram and add them to our sheet.',
 		});
 	});
 
 	it('sends only changes on update, null to clear, and nothing when unchanged', () => {
-		const initial: BriefFormValues = { ...valid, briefTitle: 'WhatsApp orders', briefDeadline: '2099-11-30' };
+		const initial: BriefFormValues = { ...valid, briefTitle: 'Telegram orders', briefDeadline: '2099-11-30' };
 		expect(
 			toBriefUpdate('id', initial, briefFormSchema.parse({ ...initial, briefDeadline: '2099-01-01' })),
 		).toBeTruthy();

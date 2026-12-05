@@ -157,7 +157,7 @@ describe('LoginForm', { timeout: 15_000 }, () => {
 					memberImage: '',
 					memberPhone: '+998901234567',
 					memberEmail: null,
-					memberWhatsapp: null,
+					memberTelegram: null,
 				},
 			},
 		});

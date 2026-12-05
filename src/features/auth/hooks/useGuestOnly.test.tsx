@@ -15,7 +15,7 @@ const member: Me = {
 	memberImage: '',
 	memberPhone: '+998901234567',
 	memberEmail: null,
-	memberWhatsapp: null,
+	memberTelegram: null,
 };
 
 const Probe = () => <p>{useGuestOnly() ? 'form' : 'skeleton'}</p>;

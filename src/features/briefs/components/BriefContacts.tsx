@@ -1,12 +1,12 @@
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
 import { Box, Button, Link, Skeleton, Stack, Typography } from '@mui/material';
-import { LockOutlined as LockOutlinedIcon, MailOutline as MailOutlineIcon, WhatsApp as WhatsAppIcon } from '@mui/icons-material';
+import { LockOutlined as LockOutlinedIcon, MailOutline as MailOutlineIcon, Telegram as TelegramIcon } from '@mui/icons-material';
 import { useTranslation } from 'next-i18next';
+import { telegramHandle, telegramHref } from '@/shared/lib/telegram';
 import { ErrorState } from '@/shared/ui/ErrorState';
-import { radiusPx } from '@/theme/tokens';
+import { brands, radiusPx } from '@/theme/tokens';
 import { useBriefViewer } from '../hooks/useBriefViewer';
-import { whatsappHref } from '../lib/detail';
 
 const boxSx = {
 	display: 'flex',
@@ -60,8 +60,8 @@ const MemberContacts = ({ viewer }: { viewer: ReturnType<typeof useBriefViewer> 
 	}
 
 	const email = data?.getBrief.memberData?.memberEmail;
-	const whatsapp = data?.getBrief.memberData?.memberWhatsapp;
-	if (!email && !whatsapp) {
+	const telegram = data?.getBrief.memberData?.memberTelegram;
+	if (!email && !telegram) {
 		return (
 			<Box sx={boxSx}>
 				<Typography variant="meta" sx={{ color: 'bodySoft' }}>
@@ -98,12 +98,12 @@ const MemberContacts = ({ viewer }: { viewer: ReturnType<typeof useBriefViewer> 
 						`mailto:${email}`,
 						email,
 					)}
-				{whatsapp &&
+				{telegram &&
 					row(
-						<WhatsAppIcon aria-hidden="true" sx={{ color: 'success.main', fontSize: 20 }} />,
-						t('briefs:detail.contacts.whatsapp'),
-						whatsappHref(whatsapp),
-						whatsapp,
+						<TelegramIcon aria-hidden="true" sx={{ color: brands.telegram, fontSize: 20 }} />,
+						t('briefs:detail.contacts.telegram'),
+						telegramHref(telegram),
+						telegramHandle(telegram),
 					)}
 			</Box>
 			<Typography variant="caption" component="p">

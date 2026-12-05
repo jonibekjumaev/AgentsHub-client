@@ -12,10 +12,10 @@
 			},
 			"contact": {
 				"q": "How do I buy an agent?",
-				"a": "Open the agent, check its price and demo, then contact the creator by email or WhatsApp. Payment and setup are agreed directly with them."
+				"a": "Open the agent, check its price and demo, then contact the creator by email or Telegram. Payment and setup are agreed directly with them."
 			},
 			"contacts": {
-				"q": "Who can see my email and WhatsApp?",
+				"q": "Who can see my email and Telegram?",
 				"a": "Only signed-in members. Guests never see contact details."
 			},
 			"pricing": {

@@ -58,7 +58,7 @@ export const NewAgent = () => {
 		<Frame>
 			<Seo title={t('agents:form.newTitle')} noindex />
 			<PageHeader current={t('agents:form.newCrumb')} title={t('agents:form.newTitle')} subtitle={t('agents:form.newSubtitle')} />
-			<AgentForm mode="create" initialValues={EMPTY_AGENT_FORM} creator={{ _id: me._id, memberNick: me.memberNick }} />
+			<AgentForm mode="create" initialValues={EMPTY_AGENT_FORM} creator={{ _id: me._id, memberNick: me.memberNick, memberImage: me.memberImage }} />
 		</Frame>
 	);
 };
@@ -125,7 +125,7 @@ export const EditAgent = ({ agentId }: { agentId: string }) => {
 				mode="edit"
 				agentId={agent._id}
 				initialValues={fromAgent(agent)}
-				creator={{ _id: me._id, memberNick: me.memberNick }}
+				creator={{ _id: me._id, memberNick: me.memberNick, memberImage: me.memberImage }}
 			/>
 		</Frame>
 	);

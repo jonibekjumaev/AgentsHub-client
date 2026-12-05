@@ -40,8 +40,8 @@ type AgentFormProps = {
 	/** Edit only. */
 	agentId?: string;
 	initialValues: AgentFormValues;
-	/** For the preview card ("by @nick"). */
-	creator: { _id: string; memberNick: string };
+	/** For the preview card (avatar and "by @nick"). */
+	creator: { _id: string; memberNick: string; memberImage: string };
 };
 
 const FIELDS: FieldPath<AgentFormValues>[] = [
@@ -64,7 +64,6 @@ const forgetCreatorLists = (cache: ApolloCache<unknown>) => {
 type LivePreviewProps = {
 	control: Control<AgentFormValues>;
 	agentId?: string;
-	coverPath?: string;
 	creator: AgentFormProps['creator'];
 };
 
@@ -72,11 +71,11 @@ type LivePreviewProps = {
  * md+: a live AgentCard of the form. It watches the fields on its own, so typing re-renders only this card,
  * not the whole form. It repeats the form, so it is inert (no tab stops, skipped by screen readers).
  */
-const LivePreview = ({ control, agentId, coverPath, creator }: LivePreviewProps) => {
+const LivePreview = ({ control, agentId, creator }: LivePreviewProps) => {
 	const { t } = useTranslation('agents');
-	const [title, category, pricing, price] = useWatch({
+	const [title, category, pricing, price, desc, tags, demoUrl] = useWatch({
 		control,
-		name: ['productTitle', 'productCategory', 'productPricing', 'productPrice'],
+		name: ['productTitle', 'productCategory', 'productPricing', 'productPrice', 'productDesc', 'productTags', 'productDemoUrl'],
 	});
 
 	return (
@@ -96,7 +95,10 @@ const LivePreview = ({ control, agentId, coverPath, creator }: LivePreviewProps)
 						productCategory: category || 'OTHER',
 						productPricing: pricing || 'FREE',
 						productPrice: isPaidPricing(pricing) ? parsePrice(price) : null,
-						productImages: coverPath ? [coverPath] : [],
+						productDesc: desc.trim(),
+						productTags: tags,
+						productDemoUrl: demoUrl.trim() || null,
+						productImages: [],
 						productLikes: 0,
 						productViews: 0,
 						memberData: creator,
@@ -213,7 +215,6 @@ export const AgentForm = ({ mode, agentId, initialValues, creator }: AgentFormPr
 	};
 
 	const paid = isPaidPricing(pricing);
-	const firstImage = uploads.items.find((item) => item.status === 'done' && item.path)?.path;
 	const errorText = (name: keyof AgentFormValues) => {
 		const message = formState.errors[name]?.message;
 		return message ? t(message) : undefined;
@@ -407,7 +408,7 @@ export const AgentForm = ({ mode, agentId, initialValues, creator }: AgentFormPr
 				)}
 			</Box>
 
-			<LivePreview control={control} agentId={agentId} coverPath={firstImage ?? undefined} creator={creator} />
+			<LivePreview control={control} agentId={agentId} creator={creator} />
 		</Box>
 	);
 };

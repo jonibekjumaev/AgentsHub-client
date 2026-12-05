@@ -77,7 +77,7 @@ Import alias: `@/` → `src/`.
 - Never read, print or edit `.env`, `.env.local`, `.env.development`. Use `.env.example` to see which keys exist.
 - Never log tokens, passwords or full member objects. No `console.log` left in committed code.
 - Do not decode the JWT on the client to decide who the user is — use the `me`/member query from the server.
-- Contacts (phone, email, WhatsApp) render only for signed-in ACTIVE members.
+- Contacts (phone, email, Telegram) render only for signed-in ACTIVE members.
 - Do not add a dependency without saying why, in the plan, before installing.
 
 ## Workflow

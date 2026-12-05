@@ -59,12 +59,12 @@
 			"title": "직접 연락하기",
 			"loading": "연락처를 불러오는 중…",
 			"guestTitle": "연락처는 회원에게만 보입니다",
-			"guestText": "작성자의 이메일과 WhatsApp을 보려면 로그인하세요.",
+			"guestText": "작성자의 이메일과 Telegram을 보려면 로그인하세요.",
 			"login": "로그인하고 연락처 보기",
 			"error": "연락처를 불러오지 못했습니다",
 			"none": "작성자가 아직 연락처를 추가하지 않았습니다. 댓글로 물어보세요.",
 			"email": "이메일",
-			"whatsapp": "WhatsApp",
+			"telegram": "Telegram",
 			"visible": "로그인했기 때문에 보입니다."
 		}
 	},
@@ -164,7 +164,7 @@
 		"leave": "저장하지 않은 변경 사항이 있습니다. 이 페이지를 떠날까요?",
 		"tips": {
 			"title": "좋은 브리프 작성법",
-			"task": "기술이 아니라 할 일을 설명하세요. “GPT 봇 만들기”보다 “WhatsApp 주문 받기”가 좋습니다.",
+			"task": "기술이 아니라 할 일을 설명하세요. “GPT 봇 만들기”보다 “Telegram 주문 받기”가 좋습니다.",
 			"tools": "이미 쓰는 도구를 적어 주세요: Google Sheets, Telegram, 1C, Instagram.",
 			"numbers": "숫자를 알려 주세요: 하루 메시지, 주문, 파일 수.",
 			"lifecycle": "크리에이터를 찾으면 브리프를 마감하고, 제안이 더 필요하면 나중에 다시 열 수 있습니다."
