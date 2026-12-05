@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Me } from '@/auth';
 import { renderWithProviders } from '@/test/renderWithProviders';
 import { env } from '@/config/env';
+import { SUPPORT_EMAIL } from '@/shared/lib/contact';
 import { AskAssistantMutation, AssistantVoiceEnabledQuery } from '../graphql/assistant';
 import type { AssistantAnswer } from '../lib/assistant';
 import { AssistantWidget } from './AssistantWidget';
@@ -28,6 +29,8 @@ const answer = (overrides: Partial<AssistantAnswer> = {}): AssistantAnswer =>
 		status: 'ANSWERED',
 		answer: 'InstaReply bot answers Instagram orders for cafes.',
 		outOfScope: false,
+		needsDetails: false,
+		contactSupport: false,
 		loginRequired: false,
 		remainingToday: 14,
 		brief: null,
@@ -125,6 +128,31 @@ describe('AssistantWidget (D-54)', () => {
 
 		expect(await screen.findByText('This one is free.')).toBeInTheDocument();
 		expect(screen.getByText('13 questions left today')).toBeInTheDocument();
+	});
+
+	it('shows the support email from the site when only a person can help, with the question in it (D-60)', async () => {
+		renderWithProviders(<AssistantWidget />, {
+			mocks: [askMock('I forgot my password', answer({ answer: 'There is no password reset on the site yet.', picks: [], contactSupport: true }))],
+		});
+		await openPanel();
+		await ask('I forgot my password');
+
+		expect(await screen.findByText('A person can help with this. Write to AgentsHub support:')).toBeInTheDocument();
+		const href = screen.getByRole('link', { name: `Email support: ${SUPPORT_EMAIL}` }).getAttribute('href') ?? '';
+		expect(href.startsWith(`mailto:${SUPPORT_EMAIL}?`)).toBe(true);
+		expect(new URLSearchParams(href.slice(href.indexOf('?') + 1)).get('body')).toBe('My question to the AI assistant: I forgot my password');
+	});
+
+	it('shows no support email and no "see all" for a question back (D-60)', async () => {
+		renderWithProviders(<AssistantWidget />, {
+			mocks: [askMock('I need a bot', answer({ answer: 'What should the bot do, and on which channel?', needsDetails: true, picks: [] }))],
+		});
+		await openPanel();
+		await ask('I need a bot');
+
+		expect(await screen.findByText('What should the bot do, and on which channel?')).toBeInTheDocument();
+		expect(screen.queryByText(SUPPORT_EMAIL)).not.toBeInTheDocument();
+		expect(screen.queryByRole('link', { name: 'See all results' })).not.toBeInTheDocument();
 	});
 
 	it('words a search-only answer itself', async () => {

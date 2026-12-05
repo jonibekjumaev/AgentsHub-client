@@ -5,6 +5,8 @@ const answer = (overrides: Partial<AssistantAnswer> = {}): AssistantAnswer => ({
 	status: 'ANSWERED',
 	answer: 'ok',
 	outOfScope: false,
+	needsDetails: false,
+	contactSupport: false,
 	loginRequired: false,
 	remainingToday: 10,
 	brief: null,

@@ -14,6 +14,8 @@ const answer = (overrides: Partial<AssistantAnswer> = {}): AssistantAnswer =>
 		status: 'ANSWERED',
 		answer: 'InstaReply bot fits.',
 		outOfScope: false,
+		needsDetails: false,
+		contactSupport: false,
 		loginRequired: false,
 		remainingToday: 12,
 		brief: null,

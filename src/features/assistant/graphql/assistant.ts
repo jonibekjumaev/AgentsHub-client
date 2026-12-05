@@ -6,6 +6,8 @@ export const AssistantAnswerFields = graphql(`
 		status
 		answer
 		outOfScope
+		needsDetails
+		contactSupport
 		loginRequired
 		remainingToday
 		brief {

@@ -1,11 +1,12 @@
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
 import { Box, Button, CircularProgress, Link, Stack, Typography } from '@mui/material';
-import { ErrorOutline as ErrorOutlineIcon } from '@mui/icons-material';
+import { ErrorOutline as ErrorOutlineIcon, MailOutline as MailOutlineIcon } from '@mui/icons-material';
 import { useTranslation } from 'next-i18next';
 import { useAuth } from '@/auth';
 import { SEARCH_TEXT_MAX, agentsHref, parseAgentFilters } from '@/features/agents';
 import { canPostBrief, newBriefHref } from '@/features/briefs';
+import { SUPPORT_EMAIL, supportMailto } from '@/shared/lib/contact';
 import { toErrorKey } from '@/shared/lib/errors';
 import { radiusPx } from '@/theme/tokens';
 import { loginHref, type AssistantAnswer, type AssistantTurn } from '../lib/assistant';
@@ -45,6 +46,31 @@ const answerText = (answer: AssistantAnswer, t: (key: string) => string): string
 	return answer.answer;
 };
 
+/**
+ * D-60: only a person can help (a lost password, a dispute, a bug, a question the assistant has no facts for). The
+ * address comes from the site, never from the model; the question is already in the email.
+ */
+const SupportCard = ({ question }: { question: string }) => {
+	const { t } = useTranslation('common');
+	const href = supportMailto(t('common:assistant.supportSubject'), t('common:assistant.supportBody', { question }));
+
+	return (
+		<Stack spacing={1.5} sx={{ alignItems: 'flex-start', p: 3, border: 1, borderColor: 'accentBorder', borderRadius: radiusPx.md }}>
+			<Typography variant="body2">{t('common:assistant.supportIntro')}</Typography>
+			<Link
+				href={href}
+				underline="hover"
+				variant="body2"
+				aria-label={`${t('common:assistant.supportLink')}: ${SUPPORT_EMAIL}`}
+				sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, fontWeight: 700, overflowWrap: 'anywhere' }}
+			>
+				<MailOutlineIcon aria-hidden="true" sx={{ fontSize: 18 }} />
+				{SUPPORT_EMAIL}
+			</Link>
+		</Stack>
+	);
+};
+
 const Answer = ({ turn, answer, onNavigate }: { turn: AssistantTurn; answer: AssistantAnswer; onNavigate: () => void }) => {
 	const { t } = useTranslation('common');
 	const { asPath } = useRouter();
@@ -81,7 +107,7 @@ const Answer = ({ turn, answer, onNavigate }: { turn: AssistantTurn; answer: Ass
 					))}
 				</Stack>
 			)}
-			{answer.picks.length > 0 && !answer.outOfScope && (
+			{answer.picks.length > 0 && !answer.outOfScope && !answer.needsDetails && (
 				<Link
 					component={NextLink}
 					href={agentsHref(parseAgentFilters({ q: turn.question.slice(0, SEARCH_TEXT_MAX) }))}
@@ -93,6 +119,7 @@ const Answer = ({ turn, answer, onNavigate }: { turn: AssistantTurn; answer: Ass
 					{t('common:assistant.seeAll')}
 				</Link>
 			)}
+			{answer.contactSupport && <SupportCard question={turn.question} />}
 			{showBrief && brief && (
 				<Stack spacing={2} sx={{ alignItems: 'flex-start', p: 3, border: 1, borderColor: 'accentBorder', borderRadius: radiusPx.md }}>
 					<Typography variant="body2">{t('common:assistant.briefIntro')}</Typography>

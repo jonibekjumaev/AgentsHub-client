@@ -2,13 +2,13 @@ import NextLink from 'next/link';
 import { Box, Link, Typography } from '@mui/material';
 import { MailOutline as MailOutlineIcon, Telegram as TelegramIcon } from '@mui/icons-material';
 import { useTranslation } from 'next-i18next';
+import { FOUNDER } from '@/shared/lib/contact';
 import { colors, fonts, home } from '@/theme/tokens';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 type FooterLink = { href: string; labelKey: string };
 
-/** Who runs AgentsHub and how to reach them (a name, so not translated). */
-export const FOUNDER = { name: 'Jumaev Jonibek', telegram: 'JumaevJonibek', email: 'jonik1207blask@gmail.com' } as const;
+export { FOUNDER };
 
 /** Only pages that exist. "Categories" is the slider on the home page. */
 export const FOOTER_COLUMNS: { key: string; titleKey: string; links: FooterLink[] }[] = [
