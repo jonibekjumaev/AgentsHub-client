@@ -1,7 +1,7 @@
 {
 	"seo": {
-		"title": "AgentsHub — 비즈니스를 위한 AI 에이전트",
-		"description": "독립 크리에이터의 AI 에이전트를 둘러보거나, 브리프를 올리고 크리에이터의 연락을 받아 보세요. 가격은 USD."
+		"title": "AiHubs — 비즈니스를 위한 AI 에이전트",
+		"description": "독립 크리에이터의 AI 에이전트를 둘러보거나, 브리프를 올리고 크리에이터의 연락을 받아 보세요. 가격은 USD 또는 숨(UZS)."
 	},
 	"hero": {
 		"eyebrow": "Marketplace for AI agents",
@@ -13,7 +13,7 @@
 		"postBrief": "브리프 올리기",
 		"sell": "에이전트 판매하기",
 		"samplesLabel": "작동 중인 에이전트 예시",
-		"caption": "AgentsHub 에이전트가 할 수 있는 작업 예시",
+		"caption": "AiHubs 에이전트가 할 수 있는 작업 예시",
 		"pause": "애니메이션 일시정지",
 		"running": "실행 중",
 		"example": "예시",
@@ -81,14 +81,14 @@
 		}
 	},
 	"values": {
-		"label": "AgentsHub를 쓰는 이유",
+		"label": "AiHubs를 쓰는 이유",
 		"contacts": {
 			"title": "연락처는 비공개.",
 			"short": "이메일과 Telegram은 로그인한 회원에게만 보입니다."
 		},
 		"pricing": {
 			"title": "명확한 가격.",
-			"short": "무료, 일회성, 월간 또는 협의 — USD 기준."
+			"short": "무료, 일회성, 월간 또는 협의 — USD 또는 숨(UZS)."
 		},
 		"ranking": {
 			"title": "공정한 랭킹.",
@@ -145,7 +145,7 @@
 		}
 	},
 	"how": {
-		"title": "AgentsHub 이용 방법",
+		"title": "AiHubs 이용 방법",
 		"business": {
 			"title": "기업",
 			"step1": {
@@ -201,7 +201,7 @@
 		"items": {
 			"pricing": {
 				"q": "가격은 어떻게 되나요?",
-				"a": "모든 에이전트는 무료, 일회성, 월간 또는 협의 가격이며 항상 USD입니다. 최종 조건은 크리에이터와 직접 정합니다."
+				"a": "모든 에이전트는 무료, 일회성, 월간 또는 협의 가격이며, 크리에이터가 정한 대로 USD 또는 숨(UZS)입니다. 최종 조건은 크리에이터와 직접 정합니다."
 			},
 			"contacts": {
 				"q": "제 이메일과 Telegram은 누가 볼 수 있나요?",

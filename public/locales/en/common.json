@@ -9,15 +9,15 @@
 	},
 	"deletedMember": "Deleted member",
 	"app": {
-		"name": "AgentsHub",
-		"rebuilding": "AgentsHub is being rebuilt."
+		"name": "AiHubs",
+		"rebuilding": "AiHubs is being rebuilt."
 	},
 	"brand": {
-		"start": "Agents",
-		"end": "Hub"
+		"start": "Ai",
+		"end": "Hubs"
 	},
 	"seo": {
-		"description": "AgentsHub is a marketplace for AI agents. Find an agent for your business, or post a brief and let creators come to you."
+		"description": "AiHubs is a marketplace for AI agents. Find an agent for your business, or post a brief and let creators come to you."
 	},
 	"a11y": {
 		"skipToContent": "Skip to content"
@@ -53,8 +53,8 @@
 	"footer": {
 		"faq": "FAQ",
 		"about": "About",
-		"copyright": "© {{year}} AgentsHub",
-		"prices": "All prices in USD.",
+		"copyright": "© {{year}} AiHubs",
+		"prices": "Prices in USD or Uzbek soʻm, as each creator sets them.",
 		"tagline": "Where businesses find AI agents and creators get them built.",
 		"founder": "Founder",
 		"contact": "Contact",
@@ -217,14 +217,14 @@
 		"launcherSubtitle": "Find the right AI agent",
 		"open": "Open the AI assistant",
 		"title": "AI assistant",
-		"subtitle": "Finds AgentsHub agents for your business problem",
+		"subtitle": "Finds AiHubs agents for your business problem",
 		"close": "Close the assistant",
 		"reset": "New conversation",
-		"intro": "Describe your business problem, and I'll find AI agents on AgentsHub that fit.",
+		"intro": "Describe your business problem, and I'll find AI agents on AiHubs that fit.",
 		"examplesLabel": "Try asking",
 		"example1": "I run a cafe and can't keep up with Instagram orders",
 		"example2": "An agent that books appointments for my clinic",
-		"example3": "How do offers work on AgentsHub?",
+		"example3": "How do offers work on AiHubs?",
 		"placeholder": "Ask anything about AI agents",
 		"inputLabel": "Your question for the AI assistant",
 		"send": "Send",
@@ -238,8 +238,8 @@
 		"seeAll": "See all results",
 		"briefIntro": "No agent fits yet. Post it as a brief, and creators will send you offers.",
 		"postBrief": "Post this as a brief",
-		"supportIntro": "A person can help with this. Write to AgentsHub support:",
-		"supportSubject": "AgentsHub support",
+		"supportIntro": "A person can help with this. Write to AiHubs support:",
+		"supportSubject": "AiHubs support",
 		"supportBody": "My question to the AI assistant: {{question}}",
 		"supportLink": "Email support",
 		"limitGuest": "You've used today's free questions. Log in to continue.",
@@ -305,5 +305,10 @@
 				"placeholder": "e.g. A Telegram bot that answers customer questions for small shops, takes orders and sends them to the owner."
 			}
 		}
+	},
+	"currency": {
+		"label": "Currency",
+		"USD": "USD ($)",
+		"UZS": "UZS (soʻm)"
 	}
 }

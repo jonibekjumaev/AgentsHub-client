@@ -3,10 +3,10 @@ import { SUPPORT_EMAIL, supportMailto } from './contact';
 
 describe('supportMailto (D-60)', () => {
 	it('writes to support with the subject and the question encoded', () => {
-		const href = supportMailto('AgentsHub support', 'Parolni unutdim & kira olmayapman?');
+		const href = supportMailto('AiHubs support', 'Parolni unutdim & kira olmayapman?');
 		expect(href.startsWith(`mailto:${SUPPORT_EMAIL}?`)).toBe(true);
 		const params = new URLSearchParams(href.slice(href.indexOf('?') + 1));
-		expect(params.get('subject')).toBe('AgentsHub support');
+		expect(params.get('subject')).toBe('AiHubs support');
 		expect(params.get('body')).toBe('Parolni unutdim & kira olmayapman?');
 	});
 

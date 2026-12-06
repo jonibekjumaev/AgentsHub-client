@@ -114,7 +114,7 @@
 		}
 	},
 	"hero": {
-		"title": "AgentsHub hamjamiyati",
+		"title": "AiHubs hamjamiyati",
 		"text": "AI agent yaratuvchilar va ulardan foydalanadigan bizneslardan maslahatlar, yangiliklar va xolis sharhlar.",
 		"textWithStats_one": "AI agent yaratuvchilar va xaridorlardan maslahatlar, yangiliklar va xolis sharhlar: {{writers}} tomonidan {{articles}} ta maqola.",
 		"textWithStats_other": "AI agent yaratuvchilar va xaridorlardan maslahatlar, yangiliklar va xolis sharhlar: {{writers}} tomonidan {{articles}} ta maqola.",

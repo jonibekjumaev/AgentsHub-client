@@ -12,6 +12,7 @@ export const OfferFieldsFragment = graphql(`
 		offerStatus
 		offerCloseReason
 		offerPrice
+		offerCurrency
 		offerDeliveryDays
 		offerMessage
 		sentAt
@@ -126,6 +127,7 @@ export const MyInvitesQuery = graphql(`
 					briefTitle
 					briefStatus
 					briefBudget
+					briefCurrency
 					briefOffers
 				}
 				userData {

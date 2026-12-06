@@ -4,6 +4,7 @@ import { OfferErrorMessage, fromOffer, offerErrorKey, offerFormSchema, toOfferIn
 
 const valid = {
 	offerPrice: '300',
+	offerCurrency: 'USD' as const,
 	offerDeliveryDays: '7',
 	offerMessage: 'I built three support bots like this one.',
 	productId: '',
@@ -56,6 +57,7 @@ describe('inputs', () => {
 		expect(toOfferInput('b1', offerFormSchema.parse(valid))).toEqual({
 			briefId: 'b1',
 			offerPrice: 300,
+			offerCurrency: 'USD' as const,
 			offerDeliveryDays: 7,
 			offerMessage: valid.offerMessage,
 		});

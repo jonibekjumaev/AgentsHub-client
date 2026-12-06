@@ -23,6 +23,7 @@ const ownerAgent = (productStatus: 'ACTIVE' | 'PAUSED') => ({
 	productCategory: 'CUSTOMER_SUPPORT',
 	productPricing: 'SUBSCRIPTION',
 	productPrice: 49,
+	productCurrency: 'USD' as const,
 	productDemoUrl: 'https://demo.example.com/supportpilot',
 	productTags: ['telegram', 'crm'],
 	productDesc: 'Answers customer questions in Telegram.\nHands hard cases to your team.',

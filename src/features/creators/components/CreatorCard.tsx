@@ -25,7 +25,7 @@ const agentHref = (productId: string) => `/agents/${productId}`;
 const ProductPrice = ({ product }: { product: CreatorProduct }) => {
 	const { t } = useTranslation('common');
 	const format = useFormat();
-	const { productPricing: pricing, productPrice: price } = product;
+	const { productPricing: pricing, productPrice: price, productCurrency: currency } = product;
 	if (pricing === 'FREE') {
 		return (
 			<Box component="span" sx={{ color: 'success.main' }}>
@@ -36,7 +36,7 @@ const ProductPrice = ({ product }: { product: CreatorProduct }) => {
 	if (pricing === 'CUSTOM' || price == null) return <>{t('common:price.custom')}</>;
 	return (
 		<>
-			{format.price(price)}
+			{format.price(price, currency)}
 			{pricing === 'SUBSCRIPTION' && ` ${t('common:price.perMonth')}`}
 		</>
 	);

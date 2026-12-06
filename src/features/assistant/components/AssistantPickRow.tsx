@@ -43,7 +43,7 @@ export const AssistantPickRow = ({ pick, onNavigate }: { pick: Pick; onNavigate:
 					{product.productTitle}
 				</Link>
 				<Stack direction="row" spacing={2} sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
-					<PriceTag pricing={product.productPricing} price={product.productPrice ?? null} />
+					<PriceTag pricing={product.productPricing} price={product.productPrice ?? null} currency={product.productCurrency} />
 					{nick && (
 						<Typography variant="caption" sx={{ color: 'muted' }}>
 							{t('common:assistant.byCreator', { nick })}

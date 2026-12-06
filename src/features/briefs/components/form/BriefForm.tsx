@@ -9,6 +9,7 @@ import { useTranslation } from 'next-i18next';
 import { ErrorCode, getErrorCode, getErrorMessages, getValidationErrors } from '@/shared/lib/errors';
 import { useUnsavedChangesGuard } from '@/shared/lib/useUnsavedChangesGuard';
 import { ErrorState } from '@/shared/ui/ErrorState';
+import { CurrencyField, currencySign } from '@/shared/ui/CurrencyField';
 import { RHFTextField } from '@/shared/ui/RHFTextField';
 import { SubmitButton } from '@/shared/ui/SubmitButton';
 import { useToast } from '@/shared/ui/toast';
@@ -37,7 +38,7 @@ type BriefFormProps = {
 	initialValues: BriefFormValues;
 };
 
-const FIELDS: FieldPath<BriefFormValues>[] = ['briefTitle', 'briefCategory', 'briefContent', 'briefBudget', 'briefDeadline'];
+const FIELDS: FieldPath<BriefFormValues>[] = ['briefTitle', 'briefCategory', 'briefContent', 'briefBudget', 'briefCurrency', 'briefDeadline'];
 
 /** Lists change after a create or edit: drop every cached brief list (refetched on the next visit). */
 const forgetBriefLists = (cache: ApolloCache<unknown>) => {
@@ -86,6 +87,7 @@ export const BriefForm = ({ mode, briefId, initialValues }: BriefFormProps) => {
 		mode: 'onTouched',
 	});
 	const openToOffers = useWatch({ control, name: 'openToOffers' });
+	const currency = useWatch({ control, name: 'briefCurrency' });
 
 	const [createBrief, createState] = useMutation(CreateBriefMutation, { update: forgetBriefLists });
 	const [updateBrief, updateState] = useMutation(UpdateBriefMutation, { update: forgetBriefLists });
@@ -228,16 +230,27 @@ export const BriefForm = ({ mode, briefId, initialValues }: BriefFormProps) => {
 								{t('briefs:form.optional')}
 							</Box>
 						</Box>
-						<RHFTextField
-							control={control}
-							name="briefBudget"
-							label={t('briefs:form.budget.inputLabel')}
-							type="number"
-							disabled={openToOffers}
-							inputProps={{ min: 1, step: 'any', inputMode: 'decimal' }}
-							startAdornment={<InputAdornment position="start">$</InputAdornment>}
-							endAdornment={<InputAdornment position="end">USD</InputAdornment>}
-						/>
+						<Stack direction="row" spacing={3} sx={{ alignItems: 'flex-start' }}>
+							{/* D-65: the budget is stored and shown in the currency the owner picks */}
+							<Box sx={{ flex: '0 0 130px' }}>
+								<CurrencyField control={control} name="briefCurrency" />
+							</Box>
+							<Box sx={{ flex: 1, minWidth: 0 }}>
+								<RHFTextField
+									control={control}
+									name="briefBudget"
+									label={t('briefs:form.budget.inputLabel')}
+									type="number"
+									disabled={openToOffers}
+									inputProps={
+										currency === 'UZS'
+											? { min: 1, step: 1, inputMode: 'numeric' }
+											: { min: 1, step: 'any', inputMode: 'decimal' }
+									}
+									startAdornment={<InputAdornment position="start">{currencySign(currency)}</InputAdornment>}
+								/>
+							</Box>
+						</Stack>
 						<Controller
 							control={control}
 							name="openToOffers"

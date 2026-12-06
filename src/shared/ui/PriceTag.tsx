@@ -1,6 +1,6 @@
 import { Box, Typography } from '@mui/material';
 import { useTranslation } from 'next-i18next';
-import type { ProductPricing } from '@/gql/enums';
+import type { Currency, ProductPricing } from '@/gql/enums';
 import { useFormat } from '@/shared/lib/format';
 import { visuallyHidden } from './visuallyHidden';
 
@@ -8,14 +8,16 @@ type PriceTagProps = {
 	pricing: ProductPricing;
 	/** null for FREE / CUSTOM (D-03). */
 	price: number | null | undefined;
+	/** D-65: the currency the price was written in; USD when not given. */
+	currency?: Currency;
 	size?: 'inline' | 'large';
 };
 
 /**
- * DESIGN §3 PriceTag: FREE → "Free" (success 800) · ONE_TIME → $190 mono ·
+ * DESIGN §3 PriceTag: FREE → "Free" (success 800) · ONE_TIME → $190 or 590 000 soʻm (D-65) mono ·
  * SUBSCRIPTION → $29 mono + "/ mo" · CUSTOM → "Custom" (body 800).
  */
-export const PriceTag = ({ pricing, price, size = 'inline' }: PriceTagProps) => {
+export const PriceTag = ({ pricing, price, currency = 'USD', size = 'inline' }: PriceTagProps) => {
 	const { t } = useTranslation('common');
 	const format = useFormat();
 	const fontSize = size === 'large' ? 24 : 15;
@@ -39,7 +41,7 @@ export const PriceTag = ({ pricing, price, size = 'inline' }: PriceTagProps) => 
 	return (
 		<Box component="span" sx={{ display: 'inline-flex', alignItems: 'baseline', gap: 1, whiteSpace: 'nowrap' }}>
 			<Typography component="span" variant="mono" sx={{ fontSize, color: 'ink' }}>
-				{format.price(price)}
+				{format.price(price, currency)}
 			</Typography>
 			{pricing === 'SUBSCRIPTION' && (
 				<>

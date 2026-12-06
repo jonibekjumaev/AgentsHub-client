@@ -44,6 +44,7 @@ export const makeConversation = (patch: Partial<ConversationFieldsFragment> = {}
 		_id: OFFER_ID,
 		offerStatus: 'ACCEPTED',
 		offerPrice: 300,
+		offerCurrency: 'USD' as const,
 		offerDeliveryDays: 7,
 	} as ConversationFieldsFragment['offerData'],
 	...patch,

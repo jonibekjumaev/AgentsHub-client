@@ -50,10 +50,10 @@
 	},
 	"seo": {
 		"title": "AI agent creators",
-		"description": "Meet the people and teams who build AI agents on AgentsHub, ranked by likes and views.",
+		"description": "Meet the people and teams who build AI agents on AiHubs, ranked by likes and views.",
 		"paged": "{{title}} — page {{page}}",
 		"profileTitle": "{{name}} (@{{nick}})",
-		"profileDescription": "@{{nick}} on AgentsHub."
+		"profileDescription": "@{{nick}} on AiHubs."
 	},
 	"profile": {
 		"breadcrumb": "Breadcrumb",

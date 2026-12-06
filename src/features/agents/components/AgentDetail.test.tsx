@@ -138,7 +138,7 @@ describe('AgentDetailSeo', () => {
 		await screen.findByRole('heading', { level: 1 });
 		const meta = (selector: string, name: string) => document.querySelector(selector)?.getAttribute(name);
 
-		expect(document.title).toBe('SupportPilot · AgentsHub');
+		expect(document.title).toBe('SupportPilot · AiHubs');
 		const description = meta('meta[name="description"]', 'content') ?? '';
 		expect(description.startsWith('Answers questions. Long text.')).toBe(true);
 		expect(description.length).toBeLessThanOrEqual(160);

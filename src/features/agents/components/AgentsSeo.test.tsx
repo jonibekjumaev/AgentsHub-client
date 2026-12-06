@@ -15,7 +15,7 @@ describe('AgentsSeo', () => {
 		mockRouter.setCurrentUrl('/agents?sort=views');
 		renderWithProviders(<AgentsSeo />, { auth: {} });
 
-		expect(document.title).toBe('AI agents · AgentsHub');
+		expect(document.title).toBe('AI agents · AiHubs');
 		expect(description()).toMatch(/^Browse ready-made AI agents/);
 		expect(canonical()).toBe(`${SITE}/agents`);
 	});
@@ -24,7 +24,7 @@ describe('AgentsSeo', () => {
 		mockRouter.setCurrentUrl('/agents?category=customer-support&q=bot&page=2');
 		renderWithProviders(<AgentsSeo />, { auth: {} });
 
-		expect(document.title).toBe('Customer support AI agents — page 2 · AgentsHub');
+		expect(document.title).toBe('Customer support AI agents — page 2 · AiHubs');
 		expect(description()).toMatch(/in the Customer support category/);
 		expect(canonical()).toBe(`${SITE}/agents?category=customer-support`);
 	});
@@ -33,7 +33,7 @@ describe('AgentsSeo', () => {
 		mockRouter.setCurrentUrl('/agents?category=sales&category=marketing');
 		renderWithProviders(<AgentsSeo />, { auth: {} });
 
-		expect(document.title).toBe('AI agents · AgentsHub');
+		expect(document.title).toBe('AI agents · AiHubs');
 		expect(canonical()).toBe(`${SITE}/agents?category=sales&category=marketing`);
 	});
 });

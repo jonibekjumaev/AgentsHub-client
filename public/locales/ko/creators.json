@@ -54,10 +54,10 @@
 	},
 	"seo": {
 		"title": "AI 에이전트 크리에이터",
-		"description": "AgentsHub에서 AI 에이전트를 만드는 사람과 팀을 좋아요와 조회수 순위로 만나 보세요.",
+		"description": "AiHubs에서 AI 에이전트를 만드는 사람과 팀을 좋아요와 조회수 순위로 만나 보세요.",
 		"paged": "{{title}} — {{page}}페이지",
 		"profileTitle": "{{name}} (@{{nick}})",
-		"profileDescription": "AgentsHub의 @{{nick}}."
+		"profileDescription": "AiHubs의 @{{nick}}."
 	},
 	"profile": {
 		"breadcrumb": "현재 위치",

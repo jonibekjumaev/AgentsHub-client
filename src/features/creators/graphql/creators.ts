@@ -48,6 +48,7 @@ export const CatalogCreatorFragment = graphql(`
 			productCategory
 			productPricing
 			productPrice
+			productCurrency
 		}
 		meFollowed {
 			followerId

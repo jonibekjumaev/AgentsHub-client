@@ -80,6 +80,12 @@ export const ConversationReadOnlyReason = {
 } as const;
 
 export type ConversationReadOnlyReason = typeof ConversationReadOnlyReason[keyof typeof ConversationReadOnlyReason];
+export const Currency = {
+  Usd: 'USD',
+  Uzs: 'UZS'
+} as const;
+
+export type Currency = typeof Currency[keyof typeof Currency];
 export const Direction = {
   Asc: 'ASC',
   Desc: 'DESC'

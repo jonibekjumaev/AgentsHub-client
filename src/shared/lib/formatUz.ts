@@ -36,6 +36,9 @@ export const uzPrice = (amount: number, fractionDigits: { min: number; max: numb
 		maximumFractionDigits: fractionDigits.max,
 	})}${NBSP}US$`;
 
+/** 590 000 soʻm: whole soʻm, no fraction in use (D-65). */
+export const uzSom = (amount: number): string => `${uzNumber(Math.round(amount))}${NBSP}soʻm`;
+
 const COMPACT_SUFFIX: Record<string, string> = { K: 'ming', M: 'mln', B: 'mlrd', T: 'trln' };
 
 /** 48,2 ming · 1,2 mln · 3,4 mlrd: the en compact form ("48.2K") with Uzbek digits and words. */

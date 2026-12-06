@@ -43,21 +43,21 @@
 		"firstPage": "1-sahifaga oʻtish",
 		"noMatch": {
 			"title": "Mos kreator topilmadi",
-			"text": "Boshqa ism yoki kategoriyani sinab koʻring yoki brief joylang, kreatorlar oʻzlari bogʻlanadi."
+			"text": "Boshqa ism yoki kategoriyani sinab koʻring yoki eʼlon joylang, kreatorlar oʻzlari bogʻlanadi."
 		},
 		"noFollows": {
 			"title": "Siz hali hech kimni kuzatmayapsiz",
 			"text": "Yangi agentlarini birinchi boʻlib koʻrish uchun kreatorlarni kuzating. Ularning profillari shu yerda toʻplanadi."
 		},
-		"postBrief": "Buning oʻrniga brief joylash",
+		"postBrief": "Buning oʻrniga eʼlon joylash",
 		"clearAll": "Barcha filtrlarni tozalash"
 	},
 	"seo": {
 		"title": "AI agent kreatorlari",
-		"description": "AgentsHubʼda AI agent yaratadigan odamlar va jamoalar, layk va koʻrishlar reytingi bilan.",
+		"description": "AiHubsʼda AI agent yaratadigan odamlar va jamoalar, layk va koʻrishlar reytingi bilan.",
 		"paged": "{{title}} — {{page}}-sahifa",
 		"profileTitle": "{{name}} (@{{nick}})",
-		"profileDescription": "AgentsHubʼdagi @{{nick}}."
+		"profileDescription": "AiHubsʼdagi @{{nick}}."
 	},
 	"profile": {
 		"breadcrumb": "Joylashuv",
@@ -84,17 +84,17 @@
 		"tabs": {
 			"label": "Profil boʻlimlari",
 			"agents": "Agentlar",
-			"briefs": "Ochiq brieflar",
+			"briefs": "Ochiq eʼlonlar",
 			"articles": "Maqolalar",
 			"followers": "Kuzatuvchilar",
 			"following": "Kuzatayotganlari"
 		},
 		"workError": "Roʻyxatni yuklab boʻlmadi",
 		"noAgents": "Hali ochiq agentlar yoʻq",
-		"noBriefs": "Ochiq brieflar yoʻq",
+		"noBriefs": "Ochiq eʼlonlar yoʻq",
 		"noArticles": "Hali maqolalar yoʻq",
-		"showMoreBriefs_one": "Yana {{count}} ta briefni koʻrsatish",
-		"showMoreBriefs_other": "Yana {{count}} ta briefni koʻrsatish",
+		"showMoreBriefs_one": "Yana {{count}} ta eʼlonni koʻrsatish",
+		"showMoreBriefs_other": "Yana {{count}} ta eʼlonni koʻrsatish",
 		"showMoreArticles_one": "Yana {{count}} ta maqolani koʻrsatish",
 		"showMoreArticles_other": "Yana {{count}} ta maqolani koʻrsatish",
 		"cardLabel": "{{name}} profili",
@@ -104,13 +104,13 @@
 		"copyFailed": "Nusxalab boʻlmadi. Matnni belgilab, qoʻlda nusxalang.",
 		"sections": {
 			"agents": "@{{nick}} yaratgan va sotayotgan AI agentlar.",
-			"briefs": "@{{nick}} joylagan ochiq brieflar.",
+			"briefs": "@{{nick}} joylagan ochiq eʼlonlar.",
 			"articles": "@{{nick}} yozgan qoʻllanma va maqolalar.",
 			"followers": "@{{nick}} ni kuzatayotgan aʼzolar.",
 			"following": "@{{nick}} kuzatayotgan aʼzolar."
 		},
-		"noAgentsText": "@{{nick}} agent eʼlon qilganda, u shu yerda chiqadi.",
-		"noBriefsText": "@{{nick}} brief joylaganda, u shu yerda chiqadi.",
+		"noAgentsText": "@{{nick}} agent joylaganda, u shu yerda chiqadi.",
+		"noBriefsText": "@{{nick}} eʼlon joylaganda, u shu yerda chiqadi.",
 		"noArticlesText": "@{{nick}} maqola yozganda, u shu yerda chiqadi.",
 		"agents": {
 			"categoryLabel": "Kategoriya",

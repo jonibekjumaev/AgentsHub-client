@@ -1,5 +1,5 @@
 import * as z from 'zod/mini';
-import type { AgentCategory } from '@/gql/enums';
+import type { AgentCategory, Currency } from '@/gql/enums';
 import type { BriefInput, BriefUpdate, OwnerBriefQuery } from '@/gql/graphql';
 import { BRIEF_CATEGORIES } from './listQuery';
 
@@ -24,6 +24,8 @@ export type BriefFormValues = {
 	briefContent: string;
 	/** The input's text; ignored while `openToOffers` is on. */
 	briefBudget: string;
+	/** D-65: the currency of the budget, stored and shown as written. */
+	briefCurrency: Currency;
 	/** D-04: no budget → "Open to offers". */
 	openToOffers: boolean;
 	/** yyyy-mm-dd from <input type="date">, '' = no deadline. */
@@ -35,6 +37,7 @@ export const EMPTY_BRIEF_FORM: BriefFormValues = {
 	briefCategory: '',
 	briefContent: '',
 	briefBudget: '',
+	briefCurrency: 'USD',
 	openToOffers: false,
 	briefDeadline: '',
 };
@@ -105,6 +108,7 @@ export const makeBriefFormSchema = (keptDeadline = '') =>
 					z.maxLength(BRIEF_CONTENT_MAX, key('contentLength')),
 				),
 			briefBudget: z.string(),
+			briefCurrency: z.enum(['USD', 'UZS']),
 			openToOffers: z.boolean(),
 			briefDeadline: z.string(),
 		})
@@ -113,7 +117,14 @@ export const makeBriefFormSchema = (keptDeadline = '') =>
 				(value, ctx) => {
 					if (!value.openToOffers) {
 						const budget = parseBudget(value.briefBudget);
-						const message = value.briefBudget.trim() === '' ? key('budgetRequired') : budget === null || budget <= 0 ? key('budgetPositive') : null;
+						const message =
+							value.briefBudget.trim() === ''
+								? key('budgetRequired')
+								: budget === null || budget <= 0
+									? key('budgetPositive')
+									: value.briefCurrency === 'UZS' && !Number.isInteger(budget)
+										? key('budgetWhole') // D-65: no fraction of a soʻm
+										: null;
 						if (message) ctx.addIssue({ code: 'custom', path: ['briefBudget'], message, input: value.briefBudget });
 					}
 					if (value.briefDeadline !== '' && value.briefDeadline !== keptDeadline && !isFutureDeadline(value.briefDeadline)) {
@@ -139,7 +150,7 @@ export const toBriefInput = (form: ValidBriefForm): BriefInput => {
 		briefTitle: form.briefTitle,
 		briefCategory: form.briefCategory,
 		briefContent: form.briefContent,
-		...(budget !== null && { briefBudget: budget }),
+		...(budget !== null && { briefBudget: budget, briefCurrency: form.briefCurrency }), // D-65
 		...(deadline !== null && { briefDeadline: deadline }),
 	};
 };
@@ -155,7 +166,10 @@ export const toBriefUpdate = (briefId: string, initial: BriefFormValues, form: V
 	if (form.briefCategory !== initial.briefCategory) update.briefCategory = form.briefCategory;
 	if (form.briefContent !== initial.briefContent) update.briefContent = form.briefContent;
 	const budget = budgetOf(form);
-	if (budget !== budgetOf(initial)) update.briefBudget = budget;
+	const currencyChanged = budget !== null && form.briefCurrency !== initial.briefCurrency;
+	if (budget !== budgetOf(initial) || currencyChanged) update.briefBudget = budget;
+	// D-65: the API checks the budget in its final currency, so a new currency goes with the budget
+	if (currencyChanged) update.briefCurrency = form.briefCurrency;
 	if (form.briefDeadline !== initial.briefDeadline) update.briefDeadline = deadlineToIso(form.briefDeadline);
 	return Object.keys(update).length > 1 ? update : null;
 };
@@ -166,6 +180,7 @@ export const fromBrief = (brief: OwnerBriefQuery['getBrief']): BriefFormValues =
 	briefCategory: brief.briefCategory,
 	briefContent: brief.briefContent,
 	briefBudget: brief.briefBudget == null ? '' : String(brief.briefBudget),
+	briefCurrency: brief.briefCurrency,
 	openToOffers: brief.briefBudget == null,
 	briefDeadline: deadlineFromIso(brief.briefDeadline),
 });

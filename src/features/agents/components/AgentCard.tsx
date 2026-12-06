@@ -265,7 +265,7 @@ export const AgentCard = ({ agent, headingLevel = 'h2', rank }: AgentCardProps) 
 					</Typography>
 				)}
 				<Box sx={{ flex: 'none' }}>
-					<PriceTag pricing={agent.productPricing} price={agent.productPrice} />
+					<PriceTag pricing={agent.productPricing} price={agent.productPrice} currency={agent.productCurrency} />
 				</Box>
 			</Box>
 		</Box>

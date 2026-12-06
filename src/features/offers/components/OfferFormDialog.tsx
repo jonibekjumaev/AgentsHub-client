@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from 'react';
 import { useMutation, useQuery } from '@apollo/client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
+	Box,
 	Button,
 	Dialog,
 	DialogActions,
@@ -9,13 +10,16 @@ import {
 	DialogTitle,
 	InputAdornment,
 	NativeSelect,
+	Stack,
 	Typography,
 } from '@mui/material';
-import { Controller, useForm, type Resolver } from 'react-hook-form';
+import { Controller, useForm, useWatch, type Resolver } from 'react-hook-form';
 import { useTranslation } from 'next-i18next';
+import type { Currency } from '@/gql/enums';
 import type { OfferFieldsFragment } from '@/gql/graphql';
 import { getErrorMessages, toErrorKey } from '@/shared/lib/errors';
 import { FormField } from '@/shared/ui/FormField';
+import { CurrencyField, currencySign } from '@/shared/ui/CurrencyField';
 import { RHFTextField } from '@/shared/ui/RHFTextField';
 import { SubmitButton } from '@/shared/ui/SubmitButton';
 import { useToast } from '@/shared/ui/toast';
@@ -45,19 +49,22 @@ type OfferFormDialogProps = {
 	 */
 	mode: 'send' | 'resend' | 'edit';
 	offer?: OfferFieldsFragment | null;
+	/** D-65: a new offer starts in the brief's currency; the creator can change it. */
+	defaultCurrency?: Currency;
 };
 
 /**
- * The offer form (§3.6a): price (USD), delivery days, a message and optionally one of the creator's ACTIVE agents.
+ * The offer form (§3.6a): price (USD or UZS, D-65), delivery days, a message and optionally one of the creator's ACTIVE agents.
  * Validation mirrors the API; its business errors are shown as one translated line, never as backend text.
  */
-export const OfferFormDialog = ({ open, onClose, briefId, briefTitle, mode, offer }: OfferFormDialogProps) => {
+export const OfferFormDialog = ({ open, onClose, briefId, briefTitle, mode, offer, defaultCurrency = 'USD' }: OfferFormDialogProps) => {
 	const { t } = useTranslation(['offers', 'common', 'errors']);
 	const toast = useToast();
 	const id = useId();
 	const titleId = `${id}-title`;
 	const [formError, setFormError] = useState<string | null>(null);
-	const initial = offer ? fromOffer(offer) : EMPTY_OFFER_FORM;
+	const empty: OfferFormValues = { ...EMPTY_OFFER_FORM, offerCurrency: defaultCurrency };
+	const initial = offer ? fromOffer(offer) : empty;
 
 	const agents = useQuery(OfferAgentsQuery, { skip: !open });
 	const [create, creating] = useMutation(CreateOfferMutation, { refetchQueries: OFFER_REFETCH });
@@ -69,13 +76,14 @@ export const OfferFormDialog = ({ open, onClose, briefId, briefTitle, mode, offe
 		resolver: zodResolver(offerFormSchema) as unknown as Resolver<OfferFormValues, unknown, ValidOfferForm>,
 		mode: 'onTouched',
 	});
+	const currency = useWatch({ control, name: 'offerCurrency' });
 
 	useEffect(() => {
 		if (open) {
-			reset(offer ? fromOffer(offer) : EMPTY_OFFER_FORM);
+			reset(offer ? fromOffer(offer) : { ...EMPTY_OFFER_FORM, offerCurrency: defaultCurrency });
 			setFormError(null);
 		}
-	}, [open, offer, reset]);
+	}, [open, offer, reset, defaultCurrency]);
 
 	const onSubmit = async (form: ValidOfferForm) => {
 		setFormError(null);
@@ -125,15 +133,22 @@ export const OfferFormDialog = ({ open, onClose, briefId, briefTitle, mode, offe
 							{formError}
 						</Typography>
 					)}
-					<RHFTextField
-						name="offerPrice"
-						control={control}
-						id={`${id}-price`}
-						label={t('offers:form.price')}
-						required
-						inputMode="decimal"
-						startAdornment={<InputAdornment position="start">$</InputAdornment>}
-					/>
+					<Stack direction="row" spacing={3} sx={{ alignItems: 'flex-start' }}>
+						<Box sx={{ flex: '0 0 130px' }}>
+							<CurrencyField control={control} name="offerCurrency" id={`${id}-currency`} />
+						</Box>
+						<Box sx={{ flex: 1, minWidth: 0 }}>
+							<RHFTextField
+								name="offerPrice"
+								control={control}
+								id={`${id}-price`}
+								label={t('offers:form.price')}
+								required
+								inputMode={currency === 'UZS' ? 'numeric' : 'decimal'}
+								startAdornment={<InputAdornment position="start">{currencySign(currency)}</InputAdornment>}
+							/>
+						</Box>
+					</Stack>
 					<RHFTextField
 						name="offerDeliveryDays"
 						control={control}

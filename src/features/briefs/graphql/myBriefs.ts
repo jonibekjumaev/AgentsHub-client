@@ -8,6 +8,7 @@ export const MyBriefRowFragment = graphql(`
 		briefCategory
 		briefStatus
 		briefBudget
+		briefCurrency
 		briefDeadline
 		briefViews
 		briefComments
@@ -71,6 +72,7 @@ export const OwnerBriefQuery = graphql(`
 			briefCategory
 			briefContent
 			briefBudget
+			briefCurrency
 			briefDeadline
 			updatedAt
 		}
@@ -96,6 +98,7 @@ export const UpdateBriefMutation = graphql(`
 			briefCategory
 			briefContent
 			briefBudget
+			briefCurrency
 			briefDeadline
 			updatedAt
 		}

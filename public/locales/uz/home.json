@@ -1,19 +1,19 @@
 {
 	"seo": {
-		"title": "AgentsHub — biznesingiz uchun AI agentlar",
-		"description": "Mustaqil kreatorlarning tayyor AI agentlarini koʻring yoki brief joylang va kreatorlar oʻzlari murojaat qilsin. Narxlar USD da."
+		"title": "AiHubs — biznesingiz uchun AI agentlar",
+		"description": "Mustaqil kreatorlarning tayyor AI agentlarini koʻring yoki eʼlon joylang va kreatorlar oʻzlari murojaat qilsin. Narxlar USD yoki soʻmda."
 	},
 	"hero": {
 		"eyebrow": "Marketplace for AI agents",
 		"title": "Biznesingizni <accent>AI agentlar</accent> bilan rivojlantiring va avtomatlashtiring.",
-		"text": "Tayyor AI agentlarni oling — yoki brief joylang, kreatorlar yaratib berishadi.",
+		"text": "Tayyor AI agentlarni oling — yoki eʼlon joylang, kreatorlar yaratib berishadi.",
 		"searchLabel": "Agentlarni qidirish",
 		"searchPlaceholder": "Agentingiz nima qilishi kerak?",
 		"search": "Agentlarni qidirish",
-		"postBrief": "Brief joylash",
+		"postBrief": "Eʼlon joylash",
 		"sell": "Agentingizni soting",
 		"samplesLabel": "Ishlayotgan agentlar namunasi",
-		"caption": "AgentsHub agentlari bajara oladigan vazifalar namunasi",
+		"caption": "AiHubs agentlari bajara oladigan vazifalar namunasi",
 		"pause": "Animatsiyani toʻxtatish",
 		"running": "Ishlamoqda",
 		"example": "Namuna",
@@ -81,14 +81,14 @@
 		}
 	},
 	"values": {
-		"label": "Nega AgentsHub",
+		"label": "Nega AiHubs",
 		"contacts": {
 			"title": "Kontaktlar maxfiy.",
 			"short": "Email va Telegram faqat tizimga kirgan aʼzolarga koʻrinadi."
 		},
 		"pricing": {
 			"title": "Aniq narxlar.",
-			"short": "Bepul, bir martalik, oylik yoki kelishilgan — USD da."
+			"short": "Bepul, bir martalik, oylik yoki kelishilgan — USD yoki soʻmda."
 		},
 		"ranking": {
 			"title": "Adolatli reyting.",
@@ -97,9 +97,9 @@
 	},
 	"categories": {
 		"title": "Vositadan emas, vazifadan boshlang",
-		"text": "Nima qilish kerakligini tanlang. Bu kategoriyalar agentlar va brieflar uchun bir xil.",
+		"text": "Nima qilish kerakligini tanlang. Bu kategoriyalar agentlar va eʼlonlar uchun bir xil.",
 		"listLabel": "Agent kategoriyalari",
-		"postBrief": "Buning uchun brief joylang",
+		"postBrief": "Buning uchun eʼlon joylang",
 		"items": {
 			"CUSTOMER_SUPPORT": "Mijozlarga kecha-kunduz javob bering.",
 			"SALES": "Lid toping va oʻz vaqtida bogʻlaning.",
@@ -135,17 +135,17 @@
 	},
 	"briefs": {
 		"title": "Bizneslar soʻrayapti",
-		"all": "Barcha brieflar",
+		"all": "Barcha eʼlonlar",
 		"open": "Ochiq",
 		"noComments": "Hali izoh yoʻq",
-		"listLabel": "Ochiq brieflar",
+		"listLabel": "Ochiq eʼlonlar",
 		"invite": {
 			"title": "Sizga ham agent kerakmi?",
-			"text": "Vazifani briefda yozing — kreatorlar uni bugunoq koʻradi."
+			"text": "Vazifani eʼlonda yozing — kreatorlar uni bugunoq koʻradi."
 		}
 	},
 	"how": {
-		"title": "AgentsHub siz uchun qanday ishlaydi",
+		"title": "AiHubs siz uchun qanday ishlaydi",
 		"business": {
 			"title": "Bizneslar uchun",
 			"step1": {
@@ -153,7 +153,7 @@
 				"text": "Kategoriya, narx turi va teglar boʻyicha saralang."
 			},
 			"step2": {
-				"title": "Mosi yoʻqmi? Brief joylang",
+				"title": "Mosi yoʻqmi? Eʼlon joylang",
 				"text": "Ehtiyojni yozing. Byudjet va muddat ixtiyoriy."
 			},
 			"step3": {
@@ -162,7 +162,7 @@
 			},
 			"cta": {
 				"primary": "Agentlarni koʻrish",
-				"secondary": "Brief joylash",
+				"secondary": "Eʼlon joylash",
 				"note": "Roʻyxatdan oʻtish bepul."
 			}
 		},
@@ -173,7 +173,7 @@
 				"text": "Aniq tavsif, demo havola va narx qoʻshing."
 			},
 			"step2": {
-				"title": "Ochiq brieflarga javob bering",
+				"title": "Ochiq eʼlonlarga javob bering",
 				"text": "Izohlarda savol bering, keyin bogʻlaning."
 			},
 			"step3": {
@@ -182,7 +182,7 @@
 			},
 			"cta": {
 				"primary": "Agentingizni soting",
-				"secondary": "Ochiq brieflar",
+				"secondary": "Ochiq eʼlonlar",
 				"note": "Joylash bepul."
 			}
 		},
@@ -190,8 +190,8 @@
 	},
 	"cta": {
 		"title": "Kreatorlarga nima yaratishni ayting.",
-		"text": "Ikki daqiqada brief joylang — kreatorlar bugunoq koʻradi. Agent yaratib boʻlganmisiz? Joylang va topilsin.",
-		"action": "Brief joylash"
+		"text": "Ikki daqiqada eʼlon joylang — kreatorlar bugunoq koʻradi. Agent yaratib boʻlganmisiz? Joylang va topilsin.",
+		"action": "Eʼlon joylash"
 	},
 	"sellAgent": "Agentingizni soting",
 	"faq": {
@@ -201,7 +201,7 @@
 		"items": {
 			"pricing": {
 				"q": "Narxlar qanday ishlaydi?",
-				"a": "Har bir agent bepul, bir martalik, oylik yoki kelishilgan, doim USD da. Yakuniy tafsilotlarni kreator bilan toʻgʻridan-toʻgʻri kelishasiz."
+				"a": "Har bir agent bepul, bir martalik, oylik yoki kelishilgan, kreator belgilaganidek USD yoki soʻmda. Yakuniy tafsilotlarni kreator bilan toʻgʻridan-toʻgʻri kelishasiz."
 			},
 			"contacts": {
 				"q": "Email va Telegramni kim koʻradi?",
@@ -212,12 +212,12 @@
 				"a": "Har kecha, boshqa aʼzolarning layk va koʻrishlari boʻyicha. Koʻproq agent joylash sizni yuqoriga koʻtarmaydi."
 			},
 			"brief": {
-				"q": "Brief nima?",
+				"q": "Eʼlon nima?",
 				"a": "Sizga kerak boʻlgan agentning qisqa tavsifi. Byudjet va muddat ixtiyoriy, kreatorlar izohlarda savol beradi."
 			},
 			"sell": {
 				"q": "Oʻz agentimni sotsam boʻladimi?",
-				"a": "Ha. Aniq tavsif, demo havola va narx bilan eʼlon yarating — u marketplace da chiqadi."
+				"a": "Ha. Agentingizni aniq tavsif, demo havola va narx bilan joylang — u marketplace da chiqadi."
 			}
 		}
 	}

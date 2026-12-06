@@ -46,6 +46,7 @@ describe('AgentForm (create)', () => {
 							productCategory: 'CUSTOMER_SUPPORT',
 							productPricing: 'SUBSCRIPTION',
 							productPrice: 49,
+							productCurrency: 'USD' as const,
 							productDesc: DESC,
 						},
 					},
@@ -72,6 +73,38 @@ describe('AgentForm (create)', () => {
 		expect(screen.getByRole('textbox', { name: /^Title/ })).toHaveFocus();
 	});
 
+	it('D-65: a price in soʻm is sent with its currency', async () => {
+		const user = setup([
+			{
+				request: {
+					query: CreateAgentMutation,
+					variables: {
+						input: {
+							productTitle: 'SupportPilot',
+							productCategory: 'CUSTOMER_SUPPORT',
+							productPricing: 'SUBSCRIPTION',
+							productPrice: 590000,
+							productCurrency: 'UZS',
+							productDesc: DESC,
+						},
+					},
+				},
+				result: { data: { createProduct: { __typename: 'Product', _id: '6ac7992dd87bde19b9216d01', productTitle: 'SupportPilot', productStatus: 'ACTIVE' } } },
+			},
+		]);
+
+		await user.type(screen.getByRole('textbox', { name: /^Title/ }), 'SupportPilot');
+		await user.selectOptions(screen.getByRole('combobox', { name: /^Category/ }), 'Customer support');
+		await user.click(screen.getByRole('radio', { name: /Subscription/ }));
+		await user.selectOptions(screen.getByRole('combobox', { name: 'Currency' }), 'UZS (soʻm)');
+		await user.type(screen.getByRole('spinbutton', { name: /Price per month/ }), '590000');
+		await user.click(screen.getByRole('textbox', { name: /^Description/ }));
+		await user.paste(DESC);
+		await user.click(screen.getByRole('button', { name: 'Publish agent' }));
+
+		await waitFor(() => expect(mockRouter.asPath).toBe('/dashboard/agents/6ac7992dd87bde19b9216d01'));
+	});
+
 	it('D-03: asks for a price only for one-time and subscription', async () => {
 		const user = setup([]);
 		expect(screen.queryByRole('spinbutton')).not.toBeInTheDocument();
@@ -80,10 +113,10 @@ describe('AgentForm (create)', () => {
 		expect(screen.queryByRole('spinbutton')).not.toBeInTheDocument();
 
 		await user.click(screen.getByRole('radio', { name: /One-time/ }));
-		expect(screen.getByRole('spinbutton', { name: /^Price \(USD\)/ })).toBeInTheDocument();
+		expect(screen.getByRole('spinbutton', { name: /^Price/ })).toBeInTheDocument();
 
 		await user.click(screen.getByRole('radio', { name: /Subscription/ }));
-		const price = screen.getByRole('spinbutton', { name: /Price per month \(USD\)/ });
+		const price = screen.getByRole('spinbutton', { name: /Price per month/ });
 		await user.type(price, '0');
 		await user.click(screen.getByRole('button', { name: 'Publish agent' }));
 		expect(await screen.findByText('The price must be a number greater than 0.')).toBeInTheDocument();
@@ -100,6 +133,7 @@ describe('AgentForm (create)', () => {
 							productCategory: 'CUSTOMER_SUPPORT',
 							productPricing: 'SUBSCRIPTION',
 							productPrice: 49,
+							productCurrency: 'USD' as const,
 							productDesc: DESC,
 						},
 					},

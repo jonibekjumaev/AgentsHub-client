@@ -1,7 +1,7 @@
 {
 	"seo": {
-		"title": "AgentsHub — AI agents for your business",
-		"description": "Browse ready-made AI agents from independent creators, or post a brief and let creators come to you. Prices in USD."
+		"title": "AiHubs — AI agents for your business",
+		"description": "Browse ready-made AI agents from independent creators, or post a brief and let creators come to you. Prices in USD or soʻm."
 	},
 	"hero": {
 		"eyebrow": "Marketplace for AI agents",
@@ -13,7 +13,7 @@
 		"postBrief": "Post a brief",
 		"sell": "Sell your agent",
 		"samplesLabel": "Example agents at work",
-		"caption": "Example tasks agents can run on AgentsHub",
+		"caption": "Example tasks agents can run on AiHubs",
 		"pause": "Pause animation",
 		"running": "Running",
 		"example": "Example",
@@ -81,14 +81,14 @@
 		}
 	},
 	"values": {
-		"label": "Why AgentsHub",
+		"label": "Why AiHubs",
 		"contacts": {
 			"title": "Contacts stay private.",
 			"short": "Email and Telegram are shown only to signed-in members."
 		},
 		"pricing": {
 			"title": "Clear pricing.",
-			"short": "Free, one-time, monthly or custom, in USD."
+			"short": "Free, one-time, monthly or custom, in USD or soʻm."
 		},
 		"ranking": {
 			"title": "Fair ranking.",
@@ -145,7 +145,7 @@
 		}
 	},
 	"how": {
-		"title": "How AgentsHub works for you",
+		"title": "How AiHubs works for you",
 		"business": {
 			"title": "For businesses",
 			"step1": {
@@ -201,7 +201,7 @@
 		"items": {
 			"pricing": {
 				"q": "How does pricing work?",
-				"a": "Every agent is free, one-time, monthly or custom, always in USD. You agree on the final details directly with the creator."
+				"a": "Every agent is free, one-time, monthly or custom, in US dollars or Uzbek soʻm, as the creator sets it. You agree on the final details directly with the creator."
 			},
 			"contacts": {
 				"q": "Who can see my email and Telegram?",

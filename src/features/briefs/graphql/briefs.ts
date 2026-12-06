@@ -12,6 +12,7 @@ export const BriefCardFragment = graphql(`
 		briefCategory
 		briefStatus
 		briefBudget
+		briefCurrency
 		briefDeadline
 		briefViews
 		briefComments
@@ -53,6 +54,7 @@ export const BriefDetailQuery = graphql(`
 			briefCategory
 			briefStatus
 			briefBudget
+			briefCurrency
 			briefDeadline
 			briefViews
 			briefComments

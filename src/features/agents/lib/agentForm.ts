@@ -1,5 +1,5 @@
 import * as z from 'zod/mini';
-import { ProductPricing, type AgentCategory } from '@/gql/enums';
+import { ProductPricing, type AgentCategory, type Currency } from '@/gql/enums';
 import type { OwnerAgentQuery, ProductInput, ProductUpdate } from '@/gql/graphql';
 import { AGENT_CATEGORIES, AGENT_PRICINGS, TAGS_MAX, TAG_MAX_LENGTH } from './listQuery';
 
@@ -20,6 +20,8 @@ export type AgentFormValues = {
 	productPricing: ProductPricing | '';
 	/** The input's text; a number only for ONE_TIME / SUBSCRIPTION. */
 	productPrice: string;
+	/** D-65: the currency of the price, stored and shown as written. */
+	productCurrency: Currency;
 	productDemoUrl: string;
 	/** Already normalized by the tag input: trimmed, lowercased, unique. */
 	productTags: string[];
@@ -31,6 +33,7 @@ export const EMPTY_AGENT_FORM: AgentFormValues = {
 	productCategory: '',
 	productPricing: '',
 	productPrice: '',
+	productCurrency: 'USD',
 	productDemoUrl: '',
 	productTags: [],
 	productDesc: '',
@@ -78,6 +81,7 @@ export const agentFormSchema = z
 		productCategory: z.enum(AGENT_CATEGORIES as [AgentCategory, ...AgentCategory[]], { error: key('categoryRequired') }),
 		productPricing: z.enum(AGENT_PRICINGS as [ProductPricing, ...ProductPricing[]], { error: key('pricingRequired') }),
 		productPrice: z.string(),
+		productCurrency: z.enum(['USD', 'UZS']),
 		productDemoUrl: z
 			.string()
 			.check(
@@ -104,7 +108,14 @@ export const agentFormSchema = z
 			(value, ctx) => {
 				if (!isPaidPricing(value.productPricing)) return;
 				const price = parsePrice(value.productPrice);
-				const message = value.productPrice.trim() === '' ? key('priceRequired') : price === null || price <= 0 ? key('pricePositive') : null;
+				const message =
+					value.productPrice.trim() === ''
+						? key('priceRequired')
+						: price === null || price <= 0
+							? key('pricePositive')
+							: value.productCurrency === 'UZS' && !Number.isInteger(price)
+								? key('priceWhole') // D-65: no fraction of a soʻm
+								: null;
 				if (message) ctx.addIssue({ code: 'custom', path: ['productPrice'], message, input: value.productPrice });
 			},
 			{ when: () => true },
@@ -119,7 +130,10 @@ export const toProductInput = (form: ValidAgentForm): ProductInput => ({
 	productTitle: form.productTitle,
 	productCategory: form.productCategory,
 	productPricing: form.productPricing,
-	...(isPaidPricing(form.productPricing) && { productPrice: parsePrice(form.productPrice) ?? undefined }),
+	...(isPaidPricing(form.productPricing) && {
+		productPrice: parsePrice(form.productPrice) ?? undefined,
+		productCurrency: form.productCurrency, // D-65
+	}),
 	...(form.productDemoUrl !== '' && { productDemoUrl: form.productDemoUrl }),
 	...(form.productTags.length > 0 && { productTags: form.productTags }),
 	productDesc: form.productDesc,
@@ -140,9 +154,15 @@ export const toProductUpdate = (agentId: string, initial: AgentFormValues, form:
 	if (form.productPricing !== initial.productPricing) update.productPricing = form.productPricing;
 	if (isPaidPricing(form.productPricing)) {
 		const price = parsePrice(form.productPrice);
-		if (price !== null && (form.productPricing !== initial.productPricing || price !== parsePrice(initial.productPrice))) {
+		const currencyChanged = form.productCurrency !== initial.productCurrency;
+		if (
+			price !== null &&
+			(form.productPricing !== initial.productPricing || price !== parsePrice(initial.productPrice) || currencyChanged)
+		) {
 			update.productPrice = price;
 		}
+		// D-65: the API checks the price in its final currency, so a new currency goes with the price
+		if (currencyChanged) update.productCurrency = form.productCurrency;
 	}
 	if (form.productDemoUrl !== initial.productDemoUrl) update.productDemoUrl = form.productDemoUrl === '' ? null : form.productDemoUrl;
 	if (!sameList(form.productTags, initial.productTags)) update.productTags = form.productTags;
@@ -156,6 +176,7 @@ export const fromAgent = (agent: OwnerAgentQuery['getProduct']): AgentFormValues
 	productCategory: agent.productCategory,
 	productPricing: agent.productPricing,
 	productPrice: agent.productPrice == null ? '' : String(agent.productPrice),
+	productCurrency: agent.productCurrency,
 	productDemoUrl: agent.productDemoUrl ?? '',
 	productTags: agent.productTags ?? [],
 	productDesc: agent.productDesc,

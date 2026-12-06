@@ -27,9 +27,9 @@ describe('Seo', () => {
 		mockRouter.setCurrentUrl('/agents');
 		renderWithProviders(<Seo title="Agents" description="Browse AI agents." image="/og/agents.png" />, { auth: {} });
 
-		expect(document.title).toBe('Agents · AgentsHub');
+		expect(document.title).toBe('Agents · AiHubs');
 		expect(attr('meta[name="description"]', 'content')).toBe('Browse AI agents.');
-		expect(attr('meta[property="og:title"]', 'content')).toBe('Agents · AgentsHub');
+		expect(attr('meta[property="og:title"]', 'content')).toBe('Agents · AiHubs');
 		expect(attr('meta[property="og:description"]', 'content')).toBe('Browse AI agents.');
 		expect(attr('meta[property="og:image"]', 'content')).toBe(`${SITE}/og/agents.png`);
 	});
@@ -38,7 +38,7 @@ describe('Seo', () => {
 		mockRouter.setCurrentUrl('/');
 		renderWithProviders(<Seo />, { auth: {} });
 
-		expect(document.title).toBe('AgentsHub');
+		expect(document.title).toBe('AiHubs');
 		expect(attr('meta[name="description"]', 'content')).toMatch(/marketplace for AI agents/);
 	});
 

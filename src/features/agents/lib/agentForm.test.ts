@@ -15,6 +15,7 @@ const valid: AgentFormValues = {
 	productCategory: 'CUSTOMER_SUPPORT',
 	productPricing: 'SUBSCRIPTION',
 	productPrice: '49',
+	productCurrency: 'USD' as const,
 	productDemoUrl: '',
 	productTags: ['telegram'],
 	productDesc: 'Answers customer questions in Telegram.',
@@ -116,6 +117,7 @@ describe('toProductInput', () => {
 			productCategory: 'CUSTOMER_SUPPORT',
 			productPricing: 'SUBSCRIPTION',
 			productPrice: 49,
+			productCurrency: 'USD' as const,
 			productTags: ['telegram'],
 			productDesc: 'Answers customer questions in Telegram.',
 		});
@@ -156,6 +158,21 @@ describe('toProductUpdate (only what changed, §1.4)', () => {
 		});
 	});
 
+	it('D-65: a new currency is sent with the price, so the API checks the price in it', () => {
+		expect(toProductUpdate(ID, stored, parse({ ...stored, productCurrency: 'UZS', productPrice: '590000' }))).toEqual({
+			_id: ID,
+			productPrice: 590_000,
+			productCurrency: 'UZS',
+		});
+	});
+
+	it('D-65: a price in soʻm must be whole', () => {
+		expect(errorsOf({ ...valid, productCurrency: 'UZS', productPrice: '590000.5' }).productPrice).toBe(
+			'agents:form.errors.priceWhole',
+		);
+		expect(errorsOf({ ...valid, productCurrency: 'UZS', productPrice: '590000' }).productPrice).toBeUndefined();
+	});
+
 	it('D-03: a new price alone is sent; the same price is not', () => {
 		expect(toProductUpdate(ID, stored, parse({ ...stored, productPrice: '59' }))).toEqual({ _id: ID, productPrice: 59 });
 		expect(toProductUpdate(ID, stored, parse({ ...stored, productPrice: '49.0' }))).toBeNull();
@@ -173,6 +190,7 @@ describe('fromAgent', () => {
 				productCategory: 'SALES',
 				productPricing: 'FREE',
 				productPrice: null,
+				productCurrency: 'USD' as const,
 				productDemoUrl: null,
 				productTags: null,
 				productDesc: 'D',

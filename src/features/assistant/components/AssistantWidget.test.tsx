@@ -19,6 +19,7 @@ const product = {
 	productTitle: 'InstaReply bot',
 	productPricing: 'SUBSCRIPTION',
 	productPrice: 29,
+	productCurrency: 'USD' as const,
 	productCategory: 'CUSTOMER_SUPPORT',
 	memberData: { __typename: 'Member', _id: '6ac7992dd87bde19b9218102', memberNick: 'aziz' },
 };
@@ -137,7 +138,7 @@ describe('AssistantWidget (D-54)', () => {
 		await openPanel();
 		await ask('I forgot my password');
 
-		expect(await screen.findByText('A person can help with this. Write to AgentsHub support:')).toBeInTheDocument();
+		expect(await screen.findByText('A person can help with this. Write to AiHubs support:')).toBeInTheDocument();
 		const href = screen.getByRole('link', { name: `Email support: ${SUPPORT_EMAIL}` }).getAttribute('href') ?? '';
 		expect(href.startsWith(`mailto:${SUPPORT_EMAIL}?`)).toBe(true);
 		expect(new URLSearchParams(href.slice(href.indexOf('?') + 1)).get('body')).toBe('My question to the AI assistant: I forgot my password');

@@ -138,7 +138,7 @@ describe('CommunityBoard', () => {
 		await results();
 
 		expect(
-			screen.getByRole('heading', { level: 1, name: 'AgentsHub Community' }),
+			screen.getByRole('heading', { level: 1, name: 'AiHubs Community' }),
 		).toBeInTheDocument();
 		expect(await screen.findByText(/14 articles by 3 writers\./)).toBeInTheDocument();
 		const writers = screen.getByRole('region', { name: 'Active writers' });

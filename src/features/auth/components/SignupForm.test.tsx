@@ -47,7 +47,7 @@ describe('SignupForm', { timeout: 15_000 }, () => {
 		const user = await fill({ role: false });
 		await submit(user);
 
-		expect(await screen.findByText('Choose what you want to do on AgentsHub.')).toBeInTheDocument();
+		expect(await screen.findByText('Choose what you want to do on AiHubs.')).toBeInTheDocument();
 		expect(screen.getByRole('radiogroup')).toHaveAttribute('aria-invalid', 'true');
 		// No mocks: a request would surface as an "unknown" form error.
 		expect(screen.queryByText(/Something went wrong/)).not.toBeInTheDocument();
@@ -113,8 +113,8 @@ describe('SignupForm', { timeout: 15_000 }, () => {
 		expect(password).toHaveAccessibleDescription('At least 8 characters');
 	});
 
-	it('shows the "Why AgentsHub" panel', () => {
+	it('shows the "Why AiHubs" panel', () => {
 		renderWithProviders(<SignupForm />, { auth: { status: 'guest' } });
-		expect(screen.getByRole('complementary', { name: 'Why AgentsHub', hidden: true })).toBeInTheDocument();
+		expect(screen.getByRole('complementary', { name: 'Why AiHubs', hidden: true })).toBeInTheDocument();
 	});
 });

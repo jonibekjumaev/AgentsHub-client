@@ -21,6 +21,7 @@ export const AssistantAnswerFields = graphql(`
 				productTitle
 				productPricing
 				productPrice
+				productCurrency
 				productCategory
 				memberData {
 					_id

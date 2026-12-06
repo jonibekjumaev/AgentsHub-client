@@ -14,6 +14,7 @@ export const makeOffer = (patch: Partial<OfferFieldsFragment> = {}) => ({
 	offerStatus: 'PENDING' as OfferFieldsFragment['offerStatus'],
 	offerCloseReason: null as OfferFieldsFragment['offerCloseReason'],
 	offerPrice: 300,
+	offerCurrency: 'USD' as const,
 	offerDeliveryDays: 7,
 	offerMessage: 'I built three support bots like this one.',
 	sentAt: '2026-11-10T10:00:00.000Z',

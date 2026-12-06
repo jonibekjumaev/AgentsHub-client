@@ -91,9 +91,9 @@ const PriceBox = ({ agent, owner }: { agent: Agent; owner: boolean }) => {
 	return (
 		<Box sx={cardSx}>
 			<Box sx={{ '& > :first-of-type': { fontFamily: fonts.display, letterSpacing: '-0.03em' } }}>
-				<PriceTag pricing={agent.productPricing} price={agent.productPrice} size="large" />
+				<PriceTag pricing={agent.productPricing} price={agent.productPrice} currency={agent.productCurrency} size="large" />
 				<Typography variant="meta" sx={{ mt: 1.5 }}>
-					{t(`agents:detail.price.${agent.productPricing}`)}
+					{t(`agents:detail.price.${agent.productPricing}`, { currency: agent.productCurrency })}
 				</Typography>
 			</Box>
 			{demoUrl && (
@@ -220,7 +220,7 @@ const MoreFromCreator = ({ agentId, creator }: { agentId: string; creator: Creat
 									<Typography sx={{ fontWeight: 800, overflowWrap: 'anywhere' }}>{agent.productTitle}</Typography>
 									<Typography variant="meta" component="span" sx={{ display: 'inline-flex', gap: 1, alignItems: 'baseline' }}>
 										{t(`common:enums.AgentCategory.${agent.productCategory}`)} ·{' '}
-										<PriceTag pricing={agent.productPricing} price={agent.productPrice} />
+										<PriceTag pricing={agent.productPricing} price={agent.productPrice} currency={agent.productCurrency} />
 									</Typography>
 								</Box>
 							</Link>

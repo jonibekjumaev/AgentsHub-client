@@ -6,7 +6,7 @@ import { MailOutline as MailOutlineIcon } from '@mui/icons-material';
 import { useTranslation } from 'next-i18next';
 import { CreatorChatLink } from '@/features/chat';
 import { useAuth } from '@/auth';
-import { OfferCloseReason, OfferStatus } from '@/gql/enums';
+import { OfferCloseReason, OfferStatus, type Currency } from '@/gql/enums';
 import type { OfferFieldsFragment } from '@/gql/graphql';
 import { getErrorMessages, toErrorKey } from '@/shared/lib/errors';
 import { useFormat } from '@/shared/lib/format';
@@ -23,6 +23,8 @@ import { OfferStatusPill } from './OfferStatusPill';
 type CreatorOfferCardProps = {
 	briefId: string;
 	briefTitle: string;
+	/** D-65: a new offer starts in the brief's currency. */
+	briefCurrency?: Currency;
 	briefStatus: string;
 	/** From BriefViewerQuery (signed-in); undefined while it loads. */
 	meOffer: OfferFieldsFragment | null | undefined;
@@ -41,7 +43,7 @@ export const OfferTerms = ({ offer }: { offer: OfferFieldsFragment }) => {
 				<Typography
 					sx={{ fontFamily: fonts.display, fontSize: 28, fontWeight: 800, letterSpacing: '-0.02em', color: 'ink' }}
 				>
-					{format.price(offer.offerPrice)}
+					{format.price(offer.offerPrice, offer.offerCurrency)}
 				</Typography>
 				<Typography sx={{ fontSize: 14, fontWeight: 600, color: 'body' }}>
 					{t('offers:terms.days', { count: offer.offerDeliveryDays })}
@@ -70,6 +72,7 @@ export const OfferTerms = ({ offer }: { offer: OfferFieldsFragment }) => {
 export const CreatorOfferCard = ({
 	briefId,
 	briefTitle,
+	briefCurrency,
 	briefStatus,
 	meOffer,
 	meInvited,
@@ -174,6 +177,7 @@ export const CreatorOfferCard = ({
 				onClose={() => setDialog(null)}
 				briefId={briefId}
 				briefTitle={briefTitle}
+				defaultCurrency={briefCurrency}
 				mode={dialog ?? 'send'}
 				offer={dialog === 'send' ? null : meOffer}
 			/>

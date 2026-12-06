@@ -70,6 +70,7 @@ const briefsMock = (titles: string[]): MockedResponse => ({
 					briefCategory: 'CUSTOMER_SUPPORT',
 					briefStatus: 'OPEN',
 					briefBudget: 300,
+					briefCurrency: 'USD' as const,
 					briefDeadline: null,
 					briefViews: 12,
 					briefComments: 0,

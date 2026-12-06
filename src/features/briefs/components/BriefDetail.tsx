@@ -115,7 +115,7 @@ const BudgetCard = ({ brief, past }: { brief: Brief; past: boolean }) => {
 					color: fixed ? 'ink' : 'primary.main',
 				}}
 			>
-				{fixed ? format.price(brief.briefBudget as number) : t('briefs:budget.open')}
+				{fixed ? format.price(brief.briefBudget as number, brief.briefCurrency) : t('briefs:budget.open')}
 			</Typography>
 			<Typography sx={{ fontSize: 14, fontWeight: 600, color: 'body' }}>
 				{t(`briefs:feed.budgetType.${fixed ? 'FIXED' : 'OPEN_TO_OFFERS'}`)}
@@ -225,6 +225,7 @@ const CreatorOffer = ({ brief }: { brief: Brief }) => {
 		<CreatorOfferCard
 			briefId={brief._id}
 			briefTitle={brief.briefTitle}
+			briefCurrency={brief.briefCurrency}
 			briefStatus={brief.briefStatus}
 			meOffer={data?.meOffer}
 			meInvited={data?.meInvited}

@@ -18,7 +18,7 @@ describe('Footer', () => {
 		]);
 		expect(within(screen.getByRole('navigation', { name: 'For creators' })).getByRole('link', { name: 'Sell your agent' })).toHaveAttribute('href', '/signup');
 		expect(within(screen.getByRole('navigation', { name: 'Company' })).getAllByRole('link').map((link) => link.textContent)).toEqual(['About', 'FAQ']);
-		expect(screen.getByText(/All prices in USD\./)).toBeInTheDocument();
+		expect(screen.getByText(/Prices in USD or Uzbek soʻm/)).toBeInTheDocument();
 		expect(screen.getByRole('button', { name: /English/ })).toBeInTheDocument();
 	});
 

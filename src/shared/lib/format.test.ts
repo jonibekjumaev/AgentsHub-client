@@ -7,6 +7,16 @@ const plain = (text: string) => text.replace(/[  ]/g, ' ');
 const NOON_OCT_10 = new Date(2026, 9, 10, 12, 0, 0); // local time, so the date never shifts by time zone
 const NOW = new Date(2026, 9, 17, 12, 0, 0);
 
+describe('formatPrice (UZS, D-65)', () => {
+	it.each([
+		['en', 'UZS 590,000'],
+		['ko', 'UZS 590,000'],
+		['uz', '590 000 soʻm'],
+	])('%s: %s, whole soʻm', (locale, expected) => {
+		expect(plain(formatPrice(590_000, locale, 'UZS'))).toBe(expected);
+	});
+});
+
 describe('formatPrice (USD)', () => {
 	it.each([
 		['en', 190, '$190'],

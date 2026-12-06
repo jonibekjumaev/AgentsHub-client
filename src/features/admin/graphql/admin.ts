@@ -45,6 +45,7 @@ export const AdminProductsQuery = graphql(`
 				productCategory
 				productPricing
 				productPrice
+				productCurrency
 				productLikes
 				productViews
 				updatedAt
@@ -87,6 +88,7 @@ export const AdminBriefsQuery = graphql(`
 				briefStatus
 				briefCategory
 				briefBudget
+				briefCurrency
 				briefDeadline
 				briefViews
 				briefComments

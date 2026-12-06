@@ -18,6 +18,7 @@ const row = (index: number, patch: Record<string, unknown> = {}) => ({
 	briefCategory: 'SALES' as const,
 	briefStatus: 'OPEN' as const,
 	briefBudget: 500,
+	briefCurrency: 'USD' as const,
 	briefDeadline: '2099-11-30T12:00:00.000Z',
 	briefViews: 41,
 	briefComments: 3,

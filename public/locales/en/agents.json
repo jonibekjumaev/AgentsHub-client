@@ -25,7 +25,7 @@
 		"price": "Price, USD",
 		"priceMin": "Min",
 		"priceMax": "Max",
-		"priceHint": "Applies to one-time and monthly prices. Free and custom agents are left out.",
+		"priceHint": "Applies to one-time and monthly prices. Prices in soʻm are compared at the Central Bank of Uzbekistan's rate. Free and custom agents are left out.",
 		"priceDisabledHint": "Free and custom agents have no price. Pick one-time or subscription to filter by price.",
 		"priceRangeError": "Min must not be greater than max.",
 		"tagPlaceholder": "Add a tag and press Enter",
@@ -59,7 +59,7 @@
 	},
 	"seo": {
 		"title": "AI agents",
-		"description": "Browse ready-made AI agents from independent creators: customer support, sales, marketing, content and more. Prices in USD.",
+		"description": "Browse ready-made AI agents from independent creators: customer support, sales, marketing, content and more. Prices in USD or soʻm.",
 		"categoryTitle": "{{category}} AI agents",
 		"categoryDescription": "Ready-made AI agents in the {{category}} category from independent creators. Compare prices, likes and views.",
 		"paged": "{{title}} — page {{page}}"
@@ -72,8 +72,8 @@
 		"tagLink": "Show agents tagged {{tag}}",
 		"price": {
 			"FREE": "Free to use",
-			"ONE_TIME": "One-time payment · USD",
-			"SUBSCRIPTION": "Subscription · billed monthly · USD",
+			"ONE_TIME": "One-time payment · {{currency}}",
+			"SUBSCRIPTION": "Subscription · billed monthly · {{currency}}",
 			"CUSTOM": "Price on request — contact the creator"
 		},
 		"demo": "Open live demo",
@@ -152,8 +152,8 @@
 			}
 		},
 		"price": {
-			"oneTime": "Price (USD)",
-			"monthly": "Price per month (USD)",
+			"oneTime": "Price",
+			"monthly": "Price per month",
 			"perMonth": "/ month"
 		},
 		"tags": {
@@ -185,7 +185,8 @@
 			"server": "This value was not accepted. Check it and try again.",
 			"gone": "This agent no longer exists. It may have been deleted in another tab.",
 			"saveFailed": "We couldn’t save the agent",
-			"loadFailed": "We couldn’t load the agent"
+			"loadFailed": "We couldn’t load the agent",
+			"priceWhole": "Enter a whole number of soʻm, without tiyin."
 		}
 	},
 	"hero": {

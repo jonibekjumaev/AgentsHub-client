@@ -109,7 +109,7 @@ export const MyOffers = () => {
 								</Box>
 								<Box sx={{ textAlign: { sm: 'right' } }}>
 									<Typography sx={{ fontFamily: fonts.display, fontSize: 20, fontWeight: 800, color: 'ink' }}>
-										{format.price(offer.offerPrice)}
+										{format.price(offer.offerPrice, offer.offerCurrency)}
 									</Typography>
 									<Typography variant="meta">{t('offers:terms.days', { count: offer.offerDeliveryDays })}</Typography>
 								</Box>

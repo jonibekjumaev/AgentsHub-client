@@ -34,7 +34,7 @@
 			"resend": "제안을 다시 보냈습니다.",
 			"edit": "제안을 수정했습니다."
 		},
-		"price": "제안 금액 (USD)",
+		"price": "제안 금액",
 		"days": "납품 기간 (일)",
 		"daysHint": "1일부터 365일까지, 정수로 입력하세요.",
 		"message": "작성자에게 보낼 메시지",
@@ -48,7 +48,8 @@
 			"daysRequired": "납품 기간을 입력하세요.",
 			"daysRange": "1일부터 365일까지 정수로 입력하세요.",
 			"messageRequired": "메시지를 입력하세요.",
-			"messageLength": "20자에서 2000자 사이로 입력하세요."
+			"messageLength": "20자에서 2000자 사이로 입력하세요.",
+			"priceWhole": "숨(UZS)은 소수점 없이 정수로 입력하세요."
 		}
 	},
 	"creator": {

@@ -114,7 +114,7 @@
 		}
 	},
 	"hero": {
-		"title": "AgentsHub 커뮤니티",
+		"title": "AiHubs 커뮤니티",
 		"text": "AI 에이전트를 만드는 사람들과 이를 사용하는 비즈니스가 전하는 팁, 소식, 솔직한 후기.",
 		"textWithStats_one": "AI 에이전트를 만드는 사람과 사용하는 사람이 전하는 팁, 소식, 솔직한 후기: {{writers}}의 글 {{articles}}개.",
 		"textWithStats_other": "AI 에이전트를 만드는 사람과 사용하는 사람이 전하는 팁, 소식, 솔직한 후기: {{writers}}의 글 {{articles}}개.",

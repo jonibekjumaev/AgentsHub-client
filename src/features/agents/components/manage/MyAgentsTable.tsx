@@ -134,7 +134,7 @@ export const MyAgentsTable = ({ agents, busyId, onAction }: MyAgentsTableProps) 
 									<StatusChip kind="product" status={agent.productStatus} />
 								</Box>
 								<Box component="td" sx={cellSx}>
-									<PriceTag pricing={agent.productPricing} price={agent.productPrice} />
+									<PriceTag pricing={agent.productPricing} price={agent.productPrice} currency={agent.productCurrency} />
 								</Box>
 								<Box component="td" sx={numberSx}>
 									{format.number(agent.productViews)}

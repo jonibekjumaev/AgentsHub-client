@@ -20,6 +20,7 @@ const valid: BriefFormValues = {
 	briefCategory: 'SALES',
 	briefContent: 'Take orders from Telegram and add them to our sheet.',
 	briefBudget: '500',
+	briefCurrency: 'USD' as const,
 	openToOffers: false,
 	briefDeadline: '',
 };

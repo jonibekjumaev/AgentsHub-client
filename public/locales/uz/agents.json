@@ -25,7 +25,7 @@
 		"price": "Narx, USD",
 		"priceMin": "Min",
 		"priceMax": "Maks",
-		"priceHint": "Bir martalik va oylik narxlarga qoʻllanadi. Bepul va kelishilgan narxli agentlar kirmaydi.",
+		"priceHint": "Bir martalik va oylik narxlarga taalluqli. Soʻmdagi narxlar Markaziy bank kursi boʻyicha solishtiriladi. Bepul va kelishilgan agentlar kirmaydi.",
 		"priceDisabledHint": "Bepul va kelishilgan narxli agentlarda narx yoʻq. Narx boʻyicha filtrlash uchun bir martalik yoki obunani tanlang.",
 		"priceRangeError": "Minimal narx maksimaldan katta boʻlmasligi kerak.",
 		"tagPlaceholder": "Teg yozing va Enter bosing",
@@ -48,18 +48,18 @@
 		"pageTitle": "Bu sahifa boʻsh",
 		"firstPage": "Birinchi sahifaga oʻtish",
 		"title": "Bu ishni qiladigan agent hali yoʻq",
-		"text": "Qidiruvni kengaytirish uchun filtrni olib tashlang yoki brief joylang — kreatorlar siz uchun yaratadi.",
-		"briefFor": "“{{text}}” uchun brief joylash",
+		"text": "Qidiruvni kengaytirish uchun filtrni olib tashlang yoki eʼlon joylang — kreatorlar siz uchun yaratadi.",
+		"briefFor": "“{{text}}” uchun eʼlon joylash",
 		"clearAll": "Barcha filtrlarni tozalash"
 	},
 	"briefCta": {
 		"title": "Mos kelmadimi?",
-		"text": "Brief joylang — maxsus agent yaratadigan kreatorlar uni bugunoq koʻradi.",
-		"action": "Brief joylash"
+		"text": "Eʼlon joylang — maxsus agent yaratadigan kreatorlar uni bugunoq koʻradi.",
+		"action": "Eʼlon joylash"
 	},
 	"seo": {
 		"title": "AI agentlar",
-		"description": "Mustaqil kreatorlarning tayyor AI agentlarini koʻring: mijozlarni qoʻllab-quvvatlash, savdo, marketing, kontent va boshqalar. Narxlar AQSh dollarida.",
+		"description": "Mustaqil kreatorlarning tayyor AI agentlarini koʻring: mijozlarni qoʻllab-quvvatlash, savdo, marketing, kontent va boshqalar. Narxlar USD yoki soʻmda.",
 		"categoryTitle": "{{category}} boʻyicha AI agentlar",
 		"categoryDescription": "{{category}} kategoriyasidagi tayyor AI agentlar. Narx, like va koʻrishlar sonini solishtiring.",
 		"paged": "{{title}} — {{page}}-sahifa"
@@ -72,8 +72,8 @@
 		"tagLink": "{{tag}} tegli agentlarni koʻrsatish",
 		"price": {
 			"FREE": "Bepul foydalanish",
-			"ONE_TIME": "Bir martalik toʻlov · USD",
-			"SUBSCRIPTION": "Obuna · har oy toʻlanadi · USD",
+			"ONE_TIME": "Bir martalik toʻlov · {{currency}}",
+			"SUBSCRIPTION": "Obuna · har oy toʻlanadi · {{currency}}",
 			"CUSTOM": "Narx kelishiladi — kreator bilan bogʻlaning"
 		},
 		"demo": "Jonli demoni ochish",
@@ -152,8 +152,8 @@
 			}
 		},
 		"price": {
-			"oneTime": "Narx (USD)",
-			"monthly": "Oylik narx (USD)",
+			"oneTime": "Narx",
+			"monthly": "Oylik narx",
 			"perMonth": "/ oy"
 		},
 		"tags": {
@@ -185,7 +185,8 @@
 			"server": "Bu qiymat qabul qilinmadi. Tekshirib, qayta urinib koʻring.",
 			"gone": "Bu agent endi mavjud emas. Ehtimol, boshqa oynada oʻchirilgan.",
 			"saveFailed": "Agentni saqlab boʻlmadi",
-			"loadFailed": "Agentni yuklab boʻlmadi"
+			"loadFailed": "Agentni yuklab boʻlmadi",
+			"priceWhole": "Soʻmni tiyinsiz, butun son bilan yozing."
 		}
 	},
 	"hero": {

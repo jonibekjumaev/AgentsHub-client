@@ -45,7 +45,7 @@ describe('NewBrief (S5)', () => {
 		await ui.selectOptions(screen.getByRole('combobox', { name: /Category/ }), 'SALES');
 		await ui.type(screen.getByRole('textbox', { name: /What do you need/ }), CONTENT);
 		await ui.click(screen.getByRole('checkbox', { name: 'Open to offers (no fixed budget)' }));
-		expect(screen.getByRole('spinbutton', { name: /Budget in USD/ })).toBeDisabled();
+		expect(screen.getByRole('spinbutton', { name: /^Budget/ })).toBeDisabled();
 		await ui.click(screen.getByRole('button', { name: 'Publish brief' }));
 
 		await waitFor(() => expect(mockRouter.asPath).toBe(`/briefs/${NEW_ID}`));

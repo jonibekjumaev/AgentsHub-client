@@ -1,6 +1,6 @@
 {
 	"auth": {
-		"metaTitle": "Auth check — AgentsHub",
+		"metaTitle": "Auth check — AiHubs",
 		"title": "Auth check",
 		"intro": "Development-only page. The real login page comes in slice S1.",
 		"session": "Session",
@@ -19,7 +19,7 @@
 		"creatorOnly": "You are a CREATOR — this block is visible."
 	},
 	"api": {
-		"metaTitle": "API check — AgentsHub",
+		"metaTitle": "API check — AiHubs",
 		"title": "API check",
 		"intro": "Development-only page. First 3 products: fetched during SSR, then read from the Apollo cache in the browser.",
 		"loading": "Loading products",
@@ -28,7 +28,7 @@
 		"total_other": "{{count}} products in total"
 	},
 	"ui": {
-		"metaTitle": "UI check — AgentsHub",
+		"metaTitle": "UI check — AiHubs",
 		"title": "UI style check",
 		"intro": "Development-only page. Every shared component is previewed here in all variants and states.",
 		"logoStart": "Agents",

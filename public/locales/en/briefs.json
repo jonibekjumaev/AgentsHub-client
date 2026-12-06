@@ -37,7 +37,7 @@
 		"title": "Briefs: businesses looking for AI agents",
 		"description": "Businesses describe the AI agent they need, with budget and deadline. Ask questions and contact them directly.",
 		"categoryTitle": "{{category}} briefs",
-		"categoryDescription": "Businesses looking for {{category}} AI agents. Budgets in USD, questions in the open.",
+		"categoryDescription": "Businesses looking for {{category}} AI agents. Budgets in USD or soʻm, questions in the open.",
 		"closed": "Closed: {{title}}",
 		"paged": "{{title}} — page {{page}}"
 	},
@@ -149,7 +149,7 @@
 		},
 		"budget": {
 			"label": "Budget",
-			"inputLabel": "Budget in USD",
+			"inputLabel": "Budget",
 			"openToOffers": "Open to offers (no fixed budget)"
 		},
 		"deadline": {
@@ -181,7 +181,8 @@
 			"server": "Check this field.",
 			"gone": "This brief was deleted or is no longer yours.",
 			"saveFailed": "The brief wasn't saved",
-			"loadFailed": "We couldn't load this brief"
+			"loadFailed": "We couldn't load this brief",
+			"budgetWhole": "Enter a whole number of soʻm, without tiyin."
 		}
 	},
 	"feed": {

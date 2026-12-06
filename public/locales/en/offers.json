@@ -34,7 +34,7 @@
 			"resend": "Your offer was sent again.",
 			"edit": "Your offer was updated."
 		},
-		"price": "Your price (USD)",
+		"price": "Your price",
 		"days": "Delivery time (days)",
 		"daysHint": "Whole days, from 1 to 365.",
 		"message": "Message to the author",
@@ -48,7 +48,8 @@
 			"daysRequired": "Enter the delivery time.",
 			"daysRange": "Use whole days from 1 to 365.",
 			"messageRequired": "Write a message.",
-			"messageLength": "Use 20 to 2000 characters."
+			"messageLength": "Use 20 to 2000 characters.",
+			"priceWhole": "Enter a whole number of soʻm, without tiyin."
 		}
 	},
 	"creator": {

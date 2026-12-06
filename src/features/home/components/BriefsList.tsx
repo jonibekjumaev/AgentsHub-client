@@ -122,7 +122,7 @@ const BriefItem = ({ brief, index }: { brief: BriefCardFragment; index: number }
 						textAlign: { sm: 'right' },
 					}}
 				>
-					<BriefBudget budget={brief.briefBudget} size={22} />
+					<BriefBudget budget={brief.briefBudget} currency={brief.briefCurrency} size={22} />
 					<BriefDeadline brief={brief} />
 				</Box>
 			</Box>

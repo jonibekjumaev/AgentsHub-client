@@ -114,7 +114,7 @@
 		}
 	},
 	"hero": {
-		"title": "AgentsHub Community",
+		"title": "AiHubs Community",
 		"text": "Tips, news and honest reviews from the people who build AI agents and the businesses that use them.",
 		"textWithStats_one": "Tips, news and honest reviews from builders and buyers of AI agents: {{articles}} article by {{writers}}.",
 		"textWithStats_other": "Tips, news and honest reviews from builders and buyers of AI agents: {{articles}} articles by {{writers}}.",

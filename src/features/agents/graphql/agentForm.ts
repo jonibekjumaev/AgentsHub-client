@@ -14,6 +14,7 @@ export const OwnerAgentQuery = graphql(`
 			productCategory
 			productPricing
 			productPrice
+			productCurrency
 			productDemoUrl
 			productTags
 			productDesc
@@ -44,6 +45,7 @@ export const UpdateAgentMutation = graphql(`
 			productCategory
 			productPricing
 			productPrice
+			productCurrency
 			productDemoUrl
 			productTags
 			productDesc

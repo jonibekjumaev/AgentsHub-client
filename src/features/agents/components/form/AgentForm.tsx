@@ -10,6 +10,7 @@ import { useTranslation } from 'next-i18next';
 import { ErrorCode, ErrorMessage, getErrorCode, getErrorMessages, getValidationErrors } from '@/shared/lib/errors';
 import { useUnsavedChangesGuard } from '@/shared/lib/useUnsavedChangesGuard';
 import { ErrorState } from '@/shared/ui/ErrorState';
+import { CurrencyField, currencySign } from '@/shared/ui/CurrencyField';
 import { RHFTextField } from '@/shared/ui/RHFTextField';
 import { SubmitButton } from '@/shared/ui/SubmitButton';
 import { useToast } from '@/shared/ui/toast';
@@ -47,6 +48,7 @@ const FIELDS: FieldPath<AgentFormValues>[] = [
 	'productCategory',
 	'productPricing',
 	'productPrice',
+	'productCurrency',
 	'productDemoUrl',
 	'productTags',
 	'productDesc',
@@ -70,9 +72,18 @@ type LivePreviewProps = {
  */
 const LivePreview = ({ control, agentId, creator }: LivePreviewProps) => {
 	const { t } = useTranslation('agents');
-	const [title, category, pricing, price, desc, tags, demoUrl] = useWatch({
+	const [title, category, pricing, price, currency, desc, tags, demoUrl] = useWatch({
 		control,
-		name: ['productTitle', 'productCategory', 'productPricing', 'productPrice', 'productDesc', 'productTags', 'productDemoUrl'],
+		name: [
+			'productTitle',
+			'productCategory',
+			'productPricing',
+			'productPrice',
+			'productCurrency',
+			'productDesc',
+			'productTags',
+			'productDemoUrl',
+		],
 	});
 
 	return (
@@ -92,6 +103,7 @@ const LivePreview = ({ control, agentId, creator }: LivePreviewProps) => {
 						productCategory: category || 'OTHER',
 						productPricing: pricing || 'FREE',
 						productPrice: isPaidPricing(pricing) ? parsePrice(price) : null,
+						productCurrency: currency,
 						productDesc: desc.trim(),
 						productTags: tags,
 						productDemoUrl: demoUrl.trim() || null,
@@ -138,6 +150,7 @@ export const AgentForm = ({ mode, agentId, initialValues, creator }: AgentFormPr
 	});
 	// Only the pricing re-renders the whole form (it shows / hides the price); the preview watches the rest itself.
 	const pricing = useWatch({ control, name: 'productPricing' });
+	const currency = useWatch({ control, name: 'productCurrency' });
 
 	const [createAgent, createState] = useMutation(CreateAgentMutation, { update: forgetCreatorLists });
 	const [updateAgent, updateState] = useMutation(UpdateAgentMutation, { update: forgetCreatorLists });
@@ -321,20 +334,30 @@ export const AgentForm = ({ mode, agentId, initialValues, creator }: AgentFormPr
 					/>
 					{/* D-03: a price only for one-time and subscription; it's never sent for the others. */}
 					{paid && (
-						<Box sx={{ maxWidth: 260 }}>
+						<Stack direction="row" spacing={3} sx={{ maxWidth: 420, alignItems: 'flex-start' }}>
+							{/* D-65: the price is stored and shown in the currency the creator picks */}
+							<Box sx={{ flex: '0 0 150px' }}>
+								<CurrencyField control={control} name="productCurrency" />
+							</Box>
+							<Box sx={{ flex: 1, minWidth: 0 }}>
 							<RHFTextField
 								control={control}
 								name="productPrice"
 								type="number"
 								label={t(pricing === 'SUBSCRIPTION' ? 'agents:form.price.monthly' : 'agents:form.price.oneTime')}
 								required
-								inputProps={{ min: 0.01, step: 'any', inputMode: 'decimal' }}
-								startAdornment={<InputAdornment position="start">$</InputAdornment>}
+								inputProps={
+									currency === 'UZS'
+										? { min: 1, step: 1, inputMode: 'numeric' }
+										: { min: 0.01, step: 'any', inputMode: 'decimal' }
+								}
+								startAdornment={<InputAdornment position="start">{currencySign(currency)}</InputAdornment>}
 								endAdornment={
 									pricing === 'SUBSCRIPTION' ? <InputAdornment position="end">{t('agents:form.price.perMonth')}</InputAdornment> : undefined
 								}
 							/>
-						</Box>
+							</Box>
+						</Stack>
 					)}
 				</Section>
 

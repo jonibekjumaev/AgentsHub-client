@@ -107,7 +107,7 @@ const MyBriefRow = ({ brief, busy, onAction }: RowProps) => {
 				</Link>
 				<Stack direction="row" spacing={4} useFlexGap flexWrap="wrap" sx={{ fontSize: 13, color: 'muted' }}>
 					<Box component="span" sx={{ display: 'inline-flex', gap: 1, alignItems: 'baseline' }}>
-						{t('briefs:budget.label')} <BriefBudget budget={brief.briefBudget} size={14} />
+						{t('briefs:budget.label')} <BriefBudget budget={brief.briefBudget} currency={brief.briefCurrency} size={14} />
 					</Box>
 					<Box component="span" sx={passed && !closed ? { color: 'warning.main', fontWeight: 700 } : undefined}>
 						{deadline()}

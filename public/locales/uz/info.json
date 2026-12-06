@@ -1,14 +1,14 @@
 {
 	"faq": {
 		"title": "Koʻp soʻraladigan savollar",
-		"description": "AgentsHubʼda AI agent sotib olish va sotish haqida javoblar.",
+		"description": "AiHubsʼda AI agent sotib olish va sotish haqida javoblar.",
 		"subtitle": "Eng koʻp beriladigan savollarga qisqa javoblar.",
 		"more": "Yana savolingiz bormi?",
 		"community": "Hamjamiyatda soʻrang",
 		"items": {
 			"what": {
-				"q": "AgentsHub nima?",
-				"a": "Mustaqil kreatorlar AI agentlarini joylaydigan, bizneslar esa kerakli agent uchun brief qoldiradigan bozor."
+				"q": "AiHubs nima?",
+				"a": "Mustaqil kreatorlar AI agentlarini joylaydigan, bizneslar esa kerakli agent uchun eʼlon qoldiradigan bozor."
 			},
 			"contact": {
 				"q": "Agentni qanday sotib olaman?",
@@ -20,15 +20,15 @@
 			},
 			"pricing": {
 				"q": "Narx turlari nimani anglatadi?",
-				"a": "Bepul, bir martalik, oylik obuna yoki kelishilgan narx. Barcha narxlar USD da."
+				"a": "Bepul, bir martalik, oylik obuna yoki kelishilgan narx — har bir kreator belgilaganidek USD yoki soʻmda."
 			},
 			"brief": {
-				"q": "Brief nima?",
+				"q": "Eʼlon nima?",
 				"a": "Sizga kerakli agentning qisqa tavsifi. Kreatorlar izohlarda savol berib, sizga toʻgʻridan-toʻgʻri bogʻlanadi. Byudjet va muddat ixtiyoriy."
 			},
 			"deadline": {
-				"q": "Briefim muddati oʻtsa nima boʻladi?",
-				"a": "Avtomatik hech narsa boʻlmaydi: siz yopmaguningizcha brief ochiq turadi. Muddati oʻtgan yopilgan briefni qayta ochish uchun yangi sana qoʻying yoki muddatni olib tashlang."
+				"q": "Eʼlonim muddati oʻtsa nima boʻladi?",
+				"a": "Avtomatik hech narsa boʻlmaydi: siz yopmaguningizcha eʼlon ochiq turadi. Muddati oʻtgan yopilgan eʼlonni qayta ochish uchun yangi sana qoʻying yoki muddatni olib tashlang."
 			},
 			"rank": {
 				"q": "Kreatorlar va agentlar reytingi qanday tuziladi?",
@@ -49,20 +49,20 @@
 		}
 	},
 	"about": {
-		"title": "AgentsHub haqida",
-		"description": "AgentsHub nega bor va qanday ishlaydi.",
-		"lead": "AgentsHub bizneslarni AI agent yaratadigan mustaqil kreatorlar bilan ochiq, aniq narxlar va maxfiy kontaktlar orqali bogʻlaydi.",
+		"title": "AiHubs haqida",
+		"description": "AiHubs nega bor va qanday ishlaydi.",
+		"lead": "AiHubs bizneslarni AI agent yaratadigan mustaqil kreatorlar bilan ochiq, aniq narxlar va maxfiy kontaktlar orqali bogʻlaydi.",
 		"why": {
 			"title": "Nega yaratdik",
-			"text": "Kichik bizneslar avtomatlashtirishni xohlaydi, lekin qayerdan boshlashni bilmaydi. Kreatorlar zoʻr agentlar yasaydi, lekin ularni topish qiyin. AgentsHub ikkalasini bir joyga yigʻadi."
+			"text": "Kichik bizneslar avtomatlashtirishni xohlaydi, lekin qayerdan boshlashni bilmaydi. Kreatorlar zoʻr agentlar yasaydi, lekin ularni topish qiyin. AiHubs ikkalasini bir joyga yigʻadi."
 		},
 		"how": {
 			"title": "Qanday ishlaydi",
-			"text": "Kreatorlar agentlarini tavsif, demo havola va narx bilan joylaydi. Bizneslar koʻrib chiqadi yoki mosi boʻlmasa brief qoldiradi. Savollar ochiq izohlarda, kelishuvlar toʻgʻridan-toʻgʻri."
+			"text": "Kreatorlar agentlarini tavsif, demo havola va narx bilan joylaydi. Bizneslar koʻrib chiqadi yoki mosi boʻlmasa eʼlon qoldiradi. Savollar ochiq izohlarda, kelishuvlar toʻgʻridan-toʻgʻri."
 		},
 		"principles": {
 			"title": "Biz uchun muhim",
-			"text": "Maxfiy kontaktlar, USD dagi halol narxlar va qancha post qoʻyganingizga emas, boshqalarga yoqqaniga asoslangan reyting."
+			"text": "Maxfiy kontaktlar, USD yoki soʻmdagi halol narxlar va qancha post qoʻyganingizga emas, boshqalarga yoqqaniga asoslangan reyting."
 		}
 	}
 }

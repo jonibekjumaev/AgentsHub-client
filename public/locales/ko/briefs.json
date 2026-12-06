@@ -37,7 +37,7 @@
 		"title": "브리프: AI 에이전트를 찾는 기업",
 		"description": "기업이 필요한 AI 에이전트를 예산, 마감일과 함께 설명합니다. 질문하고 직접 연락하세요.",
 		"categoryTitle": "{{category}} 브리프",
-		"categoryDescription": "{{category}} AI 에이전트를 찾는 기업들. 예산은 USD, 질문은 공개됩니다.",
+		"categoryDescription": "{{category}} AI 에이전트를 찾는 기업들. 예산은 USD 또는 숨(UZS), 질문은 공개됩니다.",
 		"closed": "마감: {{title}}",
 		"paged": "{{title}} — {{page}}페이지"
 	},
@@ -149,7 +149,7 @@
 		},
 		"budget": {
 			"label": "예산",
-			"inputLabel": "예산 (USD)",
+			"inputLabel": "예산",
 			"openToOffers": "제안 받음 (정해진 예산 없음)"
 		},
 		"deadline": {
@@ -181,7 +181,8 @@
 			"server": "이 항목을 확인하세요.",
 			"gone": "이 브리프는 삭제되었거나 더 이상 내 브리프가 아닙니다.",
 			"saveFailed": "브리프를 저장하지 못했습니다",
-			"loadFailed": "브리프를 불러오지 못했습니다"
+			"loadFailed": "브리프를 불러오지 못했습니다",
+			"budgetWhole": "숨(UZS)은 소수점 없이 정수로 입력하세요."
 		}
 	},
 	"feed": {

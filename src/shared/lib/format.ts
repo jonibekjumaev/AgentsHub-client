@@ -1,11 +1,12 @@
 import { useMemo } from 'react';
 import { useRouter } from 'next/router';
-import { uzCompact, uzDate, uzMonthYear, uzNumber, uzPrice, uzRelative } from './formatUz';
+import type { Currency } from '@/gql/enums';
+import { uzCompact, uzDate, uzMonthYear, uzNumber, uzPrice, uzRelative, uzSom } from './formatUz';
 
 /**
  * Locale-aware formatting through Intl (DESIGN §6). Pure functions take the locale explicitly;
  * components use useFormat(), which binds the active Next locale.
- * All money is USD (FRONTEND_MIGRATION §1.6).
+ * Money is shown in the currency it was written in, USD or UZS (D-65), never converted.
  *
  * Uzbek goes through formatUz: browsers (Chrome) have no Intl data for "uz", so Intl would render one thing on
  * the server and another in the browser (a hydration error) — and the browser's version is not Uzbek.
@@ -19,8 +20,15 @@ const toDate = (value: DateInput): Date => (value instanceof Date ? value : new 
 
 const isUz = (locale: string) => locale === 'uz';
 
-/** $190, $19.99 — cents only when the amount has them. */
-export const formatPrice = (amount: number, locale: string = DEFAULT_LOCALE): string => {
+/**
+ * $190, $19.99 (cents only when the amount has them); UZS as whole soʻm: "UZS 590,000" in en/ko, "590 000 soʻm" in uz.
+ * `currency` is the one the amount was written in (D-65); USD when not given.
+ */
+export const formatPrice = (amount: number, locale: string = DEFAULT_LOCALE, currency: Currency = 'USD'): string => {
+	if (currency === 'UZS') {
+		if (isUz(locale)) return uzSom(amount);
+		return new Intl.NumberFormat(locale, { style: 'currency', currency: 'UZS', maximumFractionDigits: 0 }).format(amount);
+	}
 	const minimumFractionDigits = Number.isInteger(amount) ? 0 : 2;
 	if (isUz(locale)) return uzPrice(amount, { min: minimumFractionDigits, max: 2 });
 	return new Intl.NumberFormat(locale, {
@@ -76,7 +84,7 @@ export const useFormat = () => {
 	return useMemo(
 		() => ({
 			locale,
-			price: (amount: number) => formatPrice(amount, locale),
+			price: (amount: number, currency?: Currency) => formatPrice(amount, locale, currency),
 			number: (value: number) => formatNumber(value, locale),
 			compact: (value: number) => formatNumber(value, locale, { compact: true }),
 			date: (value: DateInput) => formatDate(value, locale),

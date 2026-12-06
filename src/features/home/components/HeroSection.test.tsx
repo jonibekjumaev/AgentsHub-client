@@ -64,15 +64,15 @@ describe('HeroSection (home hero)', () => {
 		expect(items[0]).toHaveTextContent('Answered 312 customer questions today');
 		expect(items[0]).toHaveTextContent('Avg reply8 sec');
 		expect(screen.getByText('Example')).toBeInTheDocument();
-		expect(screen.getByText('Example tasks agents can run on AgentsHub')).toBeInTheDocument();
+		expect(screen.getByText('Example tasks agents can run on AiHubs')).toBeInTheDocument();
 	});
 
 	it('closes with the three promises', () => {
 		renderWithProviders(<HeroSection />);
-		const promises = within(screen.getByRole('list', { name: 'Why AgentsHub' })).getAllByRole('listitem');
+		const promises = within(screen.getByRole('list', { name: 'Why AiHubs' })).getAllByRole('listitem');
 		expect(promises.map((item) => item.textContent)).toEqual([
 			'Contacts stay private. Email and Telegram are shown only to signed-in members.',
-			'Clear pricing. Free, one-time, monthly or custom, in USD.',
+			'Clear pricing. Free, one-time, monthly or custom, in USD or soʻm.',
 			'Fair ranking. Real likes and views decide, not volume.',
 		]);
 	});

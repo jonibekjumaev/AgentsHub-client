@@ -47,6 +47,7 @@ export const ConversationFieldsFragment = graphql(`
 			_id
 			offerStatus
 			offerPrice
+			offerCurrency
 			offerDeliveryDays
 		}
 	}

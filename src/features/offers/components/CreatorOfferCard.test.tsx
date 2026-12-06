@@ -23,6 +23,7 @@ const agentsMock = (): MockedResponse => ({
 const input = {
 	briefId: BRIEF_ID,
 	offerPrice: 300,
+	offerCurrency: 'USD' as const,
 	offerDeliveryDays: 7,
 	offerMessage: 'I built three support bots like this one.',
 };

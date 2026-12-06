@@ -1,7 +1,7 @@
 import NextLink from 'next/link';
 import { Box, Link, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'next-i18next';
-import { BriefStatus } from '@/gql/enums';
+import { type Currency, BriefStatus } from '@/gql/enums';
 import type { BriefCardFragment } from '@/gql/graphql';
 import { useFormat } from '@/shared/lib/format';
 import { CategoryChip } from '@/shared/ui/CategoryChip';
@@ -13,7 +13,16 @@ import { briefHref, isDeadlinePassed } from '../lib/detail';
 const monoSx = { fontFamily: fonts.mono, fontWeight: 500 } as const;
 
 /** "$500" or "Open to offers" (D-04). */
-export const BriefBudget = ({ budget, size = 16 }: { budget: number | null | undefined; size?: number }) => {
+export const BriefBudget = ({
+	budget,
+	currency = 'USD',
+	size = 16,
+}: {
+	budget: number | null | undefined;
+	/** D-65: the currency the budget was written in. */
+	currency?: Currency;
+	size?: number;
+}) => {
 	const { t } = useTranslation('briefs');
 	const format = useFormat();
 	if (budget === null || budget === undefined) {
@@ -25,7 +34,7 @@ export const BriefBudget = ({ budget, size = 16 }: { budget: number | null | und
 	}
 	return (
 		<Typography component="span" sx={{ ...monoSx, color: 'ink', fontSize: size }}>
-			{format.price(budget)}
+			{format.price(budget, currency)}
 		</Typography>
 	);
 };
@@ -143,7 +152,7 @@ export const BriefRow = ({ brief }: { brief: BriefCardFragment }) => {
 				<Typography variant="caption" component="span" sx={visuallyHidden}>
 					{t('briefs:budget.label')}
 				</Typography>
-				<BriefBudget budget={brief.briefBudget} />
+				<BriefBudget budget={brief.briefBudget} currency={brief.briefCurrency} />
 				<BriefDeadline brief={brief} />
 			</Box>
 		</Box>

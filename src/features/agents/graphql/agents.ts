@@ -12,6 +12,7 @@ export const AgentCardFragment = graphql(`
 		productCategory
 		productPricing
 		productPrice
+		productCurrency
 		productDesc
 		productTags
 		productDemoUrl

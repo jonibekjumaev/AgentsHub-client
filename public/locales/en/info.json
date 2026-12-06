@@ -1,13 +1,13 @@
 {
 	"faq": {
 		"title": "FAQ",
-		"description": "Answers about buying and selling AI agents on AgentsHub.",
+		"description": "Answers about buying and selling AI agents on AiHubs.",
 		"subtitle": "Short answers to the questions people ask most.",
 		"more": "Still have a question? Ask in the",
 		"community": "community",
 		"items": {
 			"what": {
-				"q": "What is AgentsHub?",
+				"q": "What is AiHubs?",
 				"a": "A marketplace where independent creators list AI agents, and businesses post briefs for the agents they need."
 			},
 			"contact": {
@@ -20,7 +20,7 @@
 			},
 			"pricing": {
 				"q": "What do the price types mean?",
-				"a": "Free, one-time, monthly subscription, or custom quote. All prices are in USD."
+				"a": "Free, one-time, monthly subscription, or custom quote, in US dollars or Uzbek soʻm, as each creator sets it."
 			},
 			"brief": {
 				"q": "What is a brief?",
@@ -49,12 +49,12 @@
 		}
 	},
 	"about": {
-		"title": "About AgentsHub",
-		"description": "Why AgentsHub exists and how it works.",
-		"lead": "AgentsHub connects businesses with independent creators of AI agents — in the open, with clear prices and private contacts.",
+		"title": "About AiHubs",
+		"description": "Why AiHubs exists and how it works.",
+		"lead": "AiHubs connects businesses with independent creators of AI agents — in the open, with clear prices and private contacts.",
 		"why": {
 			"title": "Why we built it",
-			"text": "Small businesses want automation but don't know where to start. Creators build great agents but struggle to be found. AgentsHub puts both in one place."
+			"text": "Small businesses want automation but don't know where to start. Creators build great agents but struggle to be found. AiHubs puts both in one place."
 		},
 		"how": {
 			"title": "How it works",
@@ -62,7 +62,7 @@
 		},
 		"principles": {
 			"title": "What we care about",
-			"text": "Private contacts, honest prices in USD, and a ranking based on what other members like — not on how much you post."
+			"text": "Private contacts, honest prices in USD or soʻm, and a ranking based on what other members like — not on how much you post."
 		}
 	}
 }

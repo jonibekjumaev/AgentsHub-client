@@ -1,4 +1,5 @@
 import * as z from 'zod/mini';
+import type { Currency } from '@/gql/enums';
 import type { OfferFieldsFragment, OfferInput, OfferUpdate } from '@/gql/graphql';
 
 /** The offer form rules (FRONTEND_MIGRATION §3.6a, D-48). Messages are i18n keys in offers.json (form.errors.*). */
@@ -9,6 +10,8 @@ export const OFFER_DAYS_MAX = 365;
 
 export type OfferFormValues = {
 	offerPrice: string;
+	/** D-65: the currency of the price, stored and shown as written. */
+	offerCurrency: Currency;
 	offerDeliveryDays: string;
 	offerMessage: string;
 	/** '' = no agent attached */
@@ -17,6 +20,7 @@ export type OfferFormValues = {
 
 export const EMPTY_OFFER_FORM: OfferFormValues = {
 	offerPrice: '',
+	offerCurrency: 'USD',
 	offerDeliveryDays: '',
 	offerMessage: '',
 	productId: '',
@@ -34,6 +38,7 @@ const parseNumber = (text: string): number | null => {
 export const offerFormSchema = z
 	.object({
 		offerPrice: z.string(),
+		offerCurrency: z.enum(['USD', 'UZS']),
 		offerDeliveryDays: z.string(),
 		offerMessage: z
 			.string()
@@ -54,6 +59,8 @@ export const offerFormSchema = z
 						? key('priceRequired')
 						: price === null || price <= 0
 						? key('pricePositive')
+						: value.offerCurrency === 'UZS' && !Number.isInteger(price)
+						? key('priceWhole') // D-65: no fraction of a soʻm
 						: null;
 				if (priceError)
 					ctx.addIssue({ code: 'custom', path: ['offerPrice'], message: priceError, input: value.offerPrice });
@@ -84,6 +91,7 @@ export type ValidOfferForm = z.output<typeof offerFormSchema>;
 export const toOfferInput = (briefId: string, form: ValidOfferForm): OfferInput => ({
 	briefId,
 	offerPrice: Number(form.offerPrice),
+	offerCurrency: form.offerCurrency, // D-65
 	offerDeliveryDays: Number(form.offerDeliveryDays),
 	offerMessage: form.offerMessage,
 	...(form.productId && { productId: form.productId }),
@@ -92,7 +100,10 @@ export const toOfferInput = (briefId: string, form: ValidOfferForm): OfferInput 
 /** updateOffer input with only what changed; productId null detaches the agent. null when nothing changed. */
 export const toOfferUpdate = (offerId: string, initial: OfferFormValues, form: ValidOfferForm): OfferUpdate | null => {
 	const update: OfferUpdate = { _id: offerId };
-	if (Number(form.offerPrice) !== Number(initial.offerPrice)) update.offerPrice = Number(form.offerPrice);
+	const currencyChanged = form.offerCurrency !== initial.offerCurrency;
+	if (Number(form.offerPrice) !== Number(initial.offerPrice) || currencyChanged) update.offerPrice = Number(form.offerPrice);
+	// D-65: the API checks the price in its final currency, so a new currency goes with the price
+	if (currencyChanged) update.offerCurrency = form.offerCurrency;
 	if (Number(form.offerDeliveryDays) !== Number(initial.offerDeliveryDays)) {
 		update.offerDeliveryDays = Number(form.offerDeliveryDays);
 	}
@@ -104,6 +115,7 @@ export const toOfferUpdate = (offerId: string, initial: OfferFormValues, form: V
 /** A stored offer as form values (edit, or "send again" prefilled with the last terms). */
 export const fromOffer = (offer: OfferFieldsFragment): OfferFormValues => ({
 	offerPrice: String(offer.offerPrice),
+	offerCurrency: offer.offerCurrency,
 	offerDeliveryDays: String(offer.offerDeliveryDays),
 	offerMessage: offer.offerMessage,
 	productId: offer.productData?._id ?? '',

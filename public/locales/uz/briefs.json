@@ -1,17 +1,17 @@
 {
 	"list": {
-		"post": "Brief joylash",
-		"tabsLabel": "Brief holati",
+		"post": "Eʼlon joylash",
+		"tabsLabel": "Eʼlon holati",
 		"tabs": {
 			"open": "Ochiq",
 			"closed": "Yopilgan"
 		},
-		"searchLabel": "Brieflarni qidirish",
+		"searchLabel": "Eʼlonlarni qidirish",
 		"sortLabel": "Saralash",
 		"categoriesLabel": "Kategoriyalar",
-		"loading": "Brieflar yuklanmoqda…",
-		"errorTitle": "Brieflarni yuklab boʻlmadi",
-		"resultsLabel": "Brieflar"
+		"loading": "Eʼlonlar yuklanmoqda…",
+		"errorTitle": "Eʼlonlarni yuklab boʻlmadi",
+		"resultsLabel": "Eʼlonlar"
 	},
 	"empty": {
 		"pageTitle": "Bu sahifa boʻsh",
@@ -34,16 +34,16 @@
 	},
 	"closedOn": "{{date}} da yopilgan",
 	"seo": {
-		"title": "Brieflar: AI agent qidirayotgan bizneslar",
+		"title": "Eʼlonlar: AI agent qidirayotgan bizneslar",
 		"description": "Bizneslar oʻzlariga kerakli AI agentni byudjet va muddati bilan tasvirlaydi. Savol bering va toʻgʻridan-toʻgʻri bogʻlaning.",
-		"categoryTitle": "{{category}} brieflari",
-		"categoryDescription": "{{category}} AI agentlarini qidirayotgan bizneslar. Byudjetlar USD da, savollar ochiq.",
+		"categoryTitle": "{{category}} eʼlonlari",
+		"categoryDescription": "{{category}} AI agentlarini qidirayotgan bizneslar. Byudjetlar USD yoki soʻmda, savollar ochiq.",
 		"closed": "Yopilgan: {{title}}",
 		"paged": "{{title}} — {{page}}-sahifa"
 	},
 	"detail": {
 		"breadcrumb": "Joylashuv",
-		"errorTitle": "Bu briefni yuklab boʻlmadi",
+		"errorTitle": "Bu eʼlonni yuklab boʻlmadi",
 		"posted": "{{date}} da joylangan",
 		"budget": "Byudjet",
 		"deadline": "Muddat",
@@ -51,9 +51,9 @@
 		"deadlinePassed": "Muddat oʻtib ketgan.",
 		"postedBy": "Muallif",
 		"profile": "@{{nick}} profili",
-		"authorBriefs_one": "{{count}} ta brief",
-		"authorBriefs_other": "{{count}} ta brief",
-		"closedComments": "Bu brief yopilgan. Savollarni oʻqish mumkin, lekin yangisini qoʻshib boʻlmaydi.",
+		"authorBriefs_one": "{{count}} ta eʼlon",
+		"authorBriefs_other": "{{count}} ta eʼlon",
+		"closedComments": "Bu eʼlon yopilgan. Savollarni oʻqish mumkin, lekin yangisini qoʻshib boʻlmaydi.",
 		"commentPlaceholder": "Koʻlam, vositalar yoki muddat haqida soʻrang. Narx haqidagi gaplarni toʻgʻridan-toʻgʻri aloqaga qoldiring.",
 		"contacts": {
 			"title": "Toʻgʻridan-toʻgʻri bogʻlanish",
@@ -69,17 +69,17 @@
 		}
 	},
 	"mine": {
-		"title": "Mening brieflarim",
+		"title": "Mening eʼlonlarim",
 		"subtitle": "Nima kerakligini yozing, kreatorlar oʻzlari sizga murojaat qiladi.",
-		"loading": "Brieflaringiz yuklanmoqda…",
-		"errorTitle": "Brieflaringizni yuklab boʻlmadi",
-		"tabsLabel": "Brief holati",
+		"loading": "Eʼlonlaringiz yuklanmoqda…",
+		"errorTitle": "Eʼlonlaringizni yuklab boʻlmadi",
+		"tabsLabel": "Eʼlon holati",
 		"tabs": {
 			"all": "Hammasi",
 			"open": "Ochiq",
 			"closed": "Yopilgan"
 		},
-		"listLabel": "Brieflaringiz",
+		"listLabel": "Eʼlonlaringiz",
 		"deadlineWas": "Muddat {{date}} edi",
 		"reopenHint": "Muddat oʻtib ketgan. Qayta ochish uchun yangi sana belgilang.",
 		"actions": {
@@ -98,12 +98,12 @@
 			"delete": "“{{title}}” oʻchirildi."
 		},
 		"errors": {
-			"changed": "Bu brief shu orada oʻzgartirilgan yoki oʻchirilgan. Roʻyxat qayta yuklandi."
+			"changed": "Bu eʼlon shu orada oʻzgartirilgan yoki oʻchirilgan. Roʻyxat qayta yuklandi."
 		},
 		"confirmDelete": {
 			"title": "“{{title}}” oʻchirilsinmi?",
-			"text": "Buni qaytarib boʻlmaydi: brief va uning sahifasi hamma uchun yoʻqoladi. Takliflarni toʻxtatish uchun uni yoping.",
-			"confirm": "Briefni oʻchirish"
+			"text": "Buni qaytarib boʻlmaydi: eʼlon va uning sahifasi hamma uchun yoʻqoladi. Takliflarni toʻxtatish uchun uni yoping.",
+			"confirm": "Eʼlonni oʻchirish"
 		},
 		"reopen": {
 			"title": "“{{title}}” ni qayta ochish",
@@ -113,27 +113,27 @@
 			"withoutDeadline": "Muddatsiz qayta ochish"
 		},
 		"empty": {
-			"title": "Birinchi briefingizni joylang",
+			"title": "Birinchi eʼloningizni joylang",
 			"text": "Vazifa, ishlatadigan vositalaringiz va hajmni yozing. Kreatorlar izohlarda javob beradi va sizga bogʻlanadi.",
-			"action": "Brief joylash"
+			"action": "Eʼlon joylash"
 		},
 		"emptyTab": {
-			"all": "Brieflar yoʻq",
-			"open": "Ochiq brieflar yoʻq",
-			"closed": "Yopilgan brieflar yoʻq",
-			"action": "Barcha brieflarni koʻrsatish"
+			"all": "Eʼlonlar yoʻq",
+			"open": "Ochiq eʼlonlar yoʻq",
+			"closed": "Yopilgan eʼlonlar yoʻq",
+			"action": "Barcha eʼlonlarni koʻrsatish"
 		},
-		"note": "Yopilgan brieflar izohlari bilan ochiq koʻrinib turadi, lekin yangi savol qabul qilmaydi. Oʻchirilgan brief butunlay yoʻqoladi."
+		"note": "Yopilgan eʼlonlar izohlari bilan ochiq koʻrinib turadi, lekin yangi savol qabul qilmaydi. Oʻchirilgan eʼlon butunlay yoʻqoladi."
 	},
 	"form": {
-		"newTitle": "Brief joylash",
-		"newCrumb": "Yangi brief",
-		"newSubtitle": "Kreatorlarga nima kerakligini ayting. Yaxshi brieflar bir kun ichida javob oladi.",
+		"newTitle": "Eʼlon joylash",
+		"newCrumb": "Yangi eʼlon",
+		"newSubtitle": "Kreatorlarga nima kerakligini ayting. Yaxshi eʼlonlar bir kun ichida javob oladi.",
 		"editTitle": "“{{title}}” ni tahrirlash",
 		"editSubtitle": "Oʻzgarishlar ochiq sahifada darhol koʻrinadi.",
-		"loading": "Brief yuklanmoqda…",
-		"backToList": "Mening brieflarimga qaytish",
-		"closedNote": "Bu brief yopilgan. Uni tahrirlash mumkin; yangi savollar uchun Mening brieflarim sahifasida qayta oching.",
+		"loading": "Eʼlon yuklanmoqda…",
+		"backToList": "Mening eʼlonlarimga qaytish",
+		"closedNote": "Bu eʼlon yopilgan. Uni tahrirlash mumkin; yangi savollar uchun Mening eʼlonlarim sahifasida qayta oching.",
 		"optional": "(ixtiyoriy)",
 		"title": {
 			"label": "Sarlavha",
@@ -149,25 +149,25 @@
 		},
 		"budget": {
 			"label": "Byudjet",
-			"inputLabel": "Byudjet (USD)",
+			"inputLabel": "Byudjet",
 			"openToOffers": "Takliflar kutilmoqda (aniq byudjet yoʻq)"
 		},
 		"deadline": {
 			"label": "Muddat (ixtiyoriy)",
-			"hint": "Bugun yoki keyingi sana. Muddat oʻtsa ham, siz yopmaguningizcha brief ochiq qoladi."
+			"hint": "Bugun yoki keyingi sana. Muddat oʻtsa ham, siz yopmaguningizcha eʼlon ochiq qoladi."
 		},
-		"publicNote": "Briefingiz hammaga koʻrinadi. Kontaktlaringiz faqat tizimga kirgan aʼzolarga koʻrsatiladi.",
-		"submitCreate": "Briefni joylash",
+		"publicNote": "Eʼloningiz hammaga koʻrinadi. Kontaktlaringiz faqat tizimga kirgan aʼzolarga koʻrsatiladi.",
+		"submitCreate": "Eʼlonni joylash",
 		"submitEdit": "Oʻzgarishlarni saqlash",
 		"created": "“{{title}}” joylandi.",
 		"saved": "“{{title}}” saqlandi.",
 		"leave": "Saqlanmagan oʻzgarishlar bor. Sahifadan chiqasizmi?",
 		"tips": {
-			"title": "Yaxshi brief qanday boʻladi",
+			"title": "Yaxshi eʼlon qanday boʻladi",
 			"task": "Texnologiyani emas, vazifani yozing. “Telegramʼdan buyurtma qabul qilish” “GPT bot yasash”dan yaxshiroq.",
 			"tools": "Ishlatayotgan vositalaringizni ayting: Google Sheets, Telegram, 1C, Instagram.",
 			"numbers": "Raqamlar bering: kuniga nechta xabar, buyurtma yoki fayl.",
-			"lifecycle": "Kreator topgach briefni yopishingiz, koʻproq taklif kerak boʻlsa keyin qayta ochishingiz mumkin."
+			"lifecycle": "Kreator topgach eʼlonni yopishingiz, koʻproq taklif kerak boʻlsa keyin qayta ochishingiz mumkin."
 		},
 		"errors": {
 			"titleRequired": "Sarlavha kiriting.",
@@ -179,9 +179,10 @@
 			"budgetPositive": "Byudjet 0 dan katta boʻlishi kerak.",
 			"deadlineFuture": "Bugungi yoki keyingi sanani tanlang.",
 			"server": "Bu maydonni tekshiring.",
-			"gone": "Bu brief oʻchirilgan yoki endi sizniki emas.",
-			"saveFailed": "Brief saqlanmadi",
-			"loadFailed": "Briefni yuklab boʻlmadi"
+			"gone": "Bu eʼlon oʻchirilgan yoki endi sizniki emas.",
+			"saveFailed": "Eʼlon saqlanmadi",
+			"loadFailed": "Eʼlonni yuklab boʻlmadi",
+			"budgetWhole": "Soʻmni tiyinsiz, butun son bilan yozing."
 		}
 	},
 	"feed": {
@@ -206,10 +207,10 @@
 			}
 		},
 		"live": {
-			"openOnly_one": "Hozir {{formatted}} ta brief ochiq",
-			"openOnly_other": "Hozir {{formatted}} ta brief ochiq",
-			"withBudget_one": "Hozir {{formatted}} ta brief ochiq, eʼlon qilingan budjetlar jami {{budget}}",
-			"withBudget_other": "Hozir {{formatted}} ta brief ochiq, eʼlon qilingan budjetlar jami {{budget}}"
+			"openOnly_one": "Hozir {{formatted}} ta eʼlon ochiq",
+			"openOnly_other": "Hozir {{formatted}} ta eʼlon ochiq",
+			"withBudget_one": "Hozir {{formatted}} ta eʼlon ochiq, koʻrsatilgan budjetlar jami {{budget}}",
+			"withBudget_other": "Hozir {{formatted}} ta eʼlon ochiq, koʻrsatilgan budjetlar jami {{budget}}"
 		},
 		"filters": {
 			"all": "Hammasi",
@@ -230,14 +231,14 @@
 			"discussed": "Eng koʻp muhokama qilingan"
 		},
 		"results": {
-			"open_one": "ta ochiq brief",
-			"open_other": "ta ochiq brief",
-			"closed_one": "ta yopilgan brief",
-			"closed_other": "ta yopilgan brief",
+			"open_one": "ta ochiq eʼlon",
+			"open_other": "ta ochiq eʼlon",
+			"closed_one": "ta yopilgan eʼlon",
+			"closed_other": "ta yopilgan eʼlon",
 			"for": "“{{text}}” boʻyicha"
 		},
-		"hiddenPast_one": "{{count}} ta briefning muddati oʻtgan. Koʻrsatish",
-		"hiddenPast_other": "{{count}} ta briefning muddati oʻtgan. Koʻrsatish",
+		"hiddenPast_one": "{{count}} ta eʼlonning muddati oʻtgan. Koʻrsatish",
+		"hiddenPast_other": "{{count}} ta eʼlonning muddati oʻtgan. Koʻrsatish",
 		"status": {
 			"past": "Muddati oʻtgan"
 		},
@@ -259,33 +260,33 @@
 			"count_other": "{{formatted}} ta savol"
 		},
 		"contactAfterSignIn": "Kirgandan soʻng bogʻlanish",
-		"view": "Briefni koʻrish",
+		"view": "Eʼlonni koʻrish",
 		"cta": {
 			"title": "Agent yaratish kerakmi?",
-			"text": "Vazifani briefda tasvirlang. Maxsus agent yaratadigan kreatorlar uni bugunoq koʻradi."
+			"text": "Vazifani eʼlonda tasvirlang. Maxsus agent yaratadigan kreatorlar uni bugunoq koʻradi."
 		},
 		"showing": "{{total}} tadan {{shown}} tasi koʻrsatilmoqda",
 		"showMore_one": "Yana {{count}} tasini koʻrsatish",
 		"showMore_other": "Yana {{count}} tasini koʻrsatish",
 		"empty": {
 			"noMatch": {
-				"title": "Mos brief topilmadi",
-				"text": "Qidiruvni kengaytirish uchun filtrni olib tashlang yoki briefni oʻzingiz joylang."
+				"title": "Mos eʼlon topilmadi",
+				"text": "Qidiruvni kengaytirish uchun filtrni olib tashlang yoki eʼlonni oʻzingiz joylang."
 			},
 			"open": {
-				"title": "Hali ochiq brieflar yoʻq",
+				"title": "Hali ochiq eʼlonlar yoʻq",
 				"text": "Biznes oʻziga nima kerakligini joylasa, u shu yerda chiqadi."
 			},
 			"closed": {
-				"title": "Hali yopilgan brieflar yoʻq",
-				"text": "Biznes kreator tanlab, briefini yopsa, u shu yerda chiqadi."
+				"title": "Hali yopilgan eʼlonlar yoʻq",
+				"text": "Biznes kreator tanlab, eʼlonini yopsa, u shu yerda chiqadi."
 			},
-			"briefFor": "“{{text}}” uchun brief joylash",
+			"briefFor": "“{{text}}” uchun eʼlon joylash",
 			"clearAll": "Barcha filtrlarni tozalash"
 		}
 	},
 	"save": {
-		"save": "Briefni saqlash: {{title}}",
+		"save": "Eʼlonni saqlash: {{title}}",
 		"unsave": "Saqlanganlardan olib tashlash: {{title}}",
 		"label": "Saqlash",
 		"savedLabel": "Saqlangan"

@@ -161,7 +161,7 @@ export const BriefFeedRow = ({ brief, index, guest, now, headingLevel = 'h2' }: 
 							color: fixed ? 'ink' : 'primary.main',
 						}}
 					>
-						{fixed ? format.price(brief.briefBudget as number) : t('briefs:budget.open')}
+						{fixed ? format.price(brief.briefBudget as number, brief.briefCurrency) : t('briefs:budget.open')}
 					</Typography>
 				</Box>
 				<Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>

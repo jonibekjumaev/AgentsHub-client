@@ -9,15 +9,15 @@
 	},
 	"deletedMember": "Oʻchirilgan aʼzo",
 	"app": {
-		"name": "AgentsHub",
-		"rebuilding": "AgentsHub qayta qurilmoqda."
+		"name": "AiHubs",
+		"rebuilding": "AiHubs qayta qurilmoqda."
 	},
 	"brand": {
-		"start": "Agents",
-		"end": "Hub"
+		"start": "Ai",
+		"end": "Hubs"
 	},
 	"seo": {
-		"description": "AgentsHub — AI agentlar marketpleysi. Biznesingiz uchun agent toping yoki brief joylang va kreatorlarning takliflarini oling."
+		"description": "AiHubs — AI agentlar marketpleysi. Biznesingiz uchun agent toping yoki eʼlon joylang va kreatorlarning takliflarini oling."
 	},
 	"a11y": {
 		"skipToContent": "Asosiy qismga oʻtish"
@@ -25,7 +25,7 @@
 	"nav": {
 		"label": "Asosiy menyu",
 		"agents": "Agentlar",
-		"briefs": "Brieflar",
+		"briefs": "Eʼlonlar",
 		"creators": "Kreatorlar",
 		"community": "Hamjamiyat",
 		"openMenu": "Menyuni ochish",
@@ -53,8 +53,8 @@
 	"footer": {
 		"faq": "Koʻp soʻraladigan savollar",
 		"about": "Biz haqimizda",
-		"copyright": "© {{year}} AgentsHub",
-		"prices": "Barcha narxlar AQSh dollarida.",
+		"copyright": "© {{year}} AiHubs",
+		"prices": "Narxlar USD yoki soʻmda, har bir kreator belgilaganidek.",
 		"tagline": "Bizneslar AI agent topadigan, kreatorlar ularni yaratadigan joy.",
 		"founder": "Asoschi",
 		"contact": "Aloqa",
@@ -66,7 +66,7 @@
 		},
 		"categories": "Kategoriyalar",
 		"sell": "Agentingizni soting",
-		"answerBriefs": "Brieflarga javob berish",
+		"answerBriefs": "Eʼlonlarga javob berish",
 		"ranking": "Reyting qanday ishlaydi"
 	},
 	"dashboardNav": {
@@ -78,11 +78,11 @@
 		},
 		"overview": "Umumiy koʻrinish",
 		"myAgents": "Mening agentlarim",
-		"myBriefs": "Mening brieflarim",
+		"myBriefs": "Mening eʼlonlarim",
 		"articles": "Maqolalar",
 		"conversations": "Suhbatlar",
 		"favorites": "Sevimlilar",
-		"savedBriefs": "Saqlangan brieflar",
+		"savedBriefs": "Saqlangan eʼlonlar",
 		"myOffers": "Mening takliflarim",
 		"invites": "Chaqiruvlar",
 		"messages": "Xabarlar",
@@ -94,7 +94,7 @@
 		"settings": "Profil sozlamalari",
 		"members": "Aʼzolar",
 		"agents": "Agentlar",
-		"briefs": "Brieflar",
+		"briefs": "Eʼlonlar",
 		"groups": {
 			"workspace": "Ish maydoni",
 			"library": "Kutubxona",
@@ -200,11 +200,11 @@
 		"unread_other": "Oʻqilmagan ({{count}})",
 		"unreadMark": "(oʻqilmagan)",
 		"type": {
-			"OFFER_RECEIVED": "«{{title}}» briefiga taklif yubordi",
-			"OFFER_WITHDRAWN": "«{{title}}» briefidagi taklifini qaytarib oldi",
-			"OFFER_ACCEPTED": "«{{title}}» briefidagi taklifingizni qabul qildi",
-			"OFFER_DECLINED": "«{{title}}» briefidagi taklifingizni rad etdi",
-			"INVITE": "sizni «{{title}}» briefiga taklif yuborishga chaqirdi",
+			"OFFER_RECEIVED": "«{{title}}» eʼloniga taklif yubordi",
+			"OFFER_WITHDRAWN": "«{{title}}» eʼlonidagi taklifini qaytarib oldi",
+			"OFFER_ACCEPTED": "«{{title}}» eʼlonidagi taklifingizni qabul qildi",
+			"OFFER_DECLINED": "«{{title}}» eʼlonidagi taklifingizni rad etdi",
+			"INVITE": "sizni «{{title}}» eʼloniga taklif yuborishga chaqirdi",
 			"COMMENT": "«{{title}}»ga izoh qoldirdi",
 			"COMMENT_PROFILE": "profilingizga izoh qoldirdi",
 			"FOLLOW": "sizga obuna boʻldi",
@@ -217,14 +217,14 @@
 		"launcherSubtitle": "Kerakli AI agentni toping",
 		"open": "AI yordamchini ochish",
 		"title": "AI yordamchi",
-		"subtitle": "Biznesingiz muammosiga mos AgentsHub agentlarini topadi",
+		"subtitle": "Biznesingiz muammosiga mos AiHubs agentlarini topadi",
 		"close": "Yordamchini yopish",
 		"reset": "Yangi suhbat",
-		"intro": "Biznesingizdagi muammoni yozing, men AgentsHubʼdan mos AI agentlarni topaman.",
+		"intro": "Biznesingizdagi muammoni yozing, men AiHubsʼdan mos AI agentlarni topaman.",
 		"examplesLabel": "Masalan, soʻrang",
 		"example1": "Kafem bor, Instagramʼdagi buyurtmalarga ulgurolmayapman",
 		"example2": "Klinikam uchun qabulga yozadigan agent",
-		"example3": "AgentsHubʼda takliflar qanday ishlaydi?",
+		"example3": "AiHubsʼda takliflar qanday ishlaydi?",
 		"placeholder": "AI agentlar haqida istalgan savol",
 		"inputLabel": "AI yordamchiga savolingiz",
 		"send": "Yuborish",
@@ -236,10 +236,10 @@
 		"searchOnly": "Eng yaqin natijalar:",
 		"noPicks": "Mos agent topilmadi. Muammoni boshqacha soʻzlar bilan yozib koʻring.",
 		"seeAll": "Barcha natijalar",
-		"briefIntro": "Hozircha mos agent yoʻq. Buni brief qilib joylang, creatorlar sizga taklif yuborishadi.",
-		"postBrief": "Buni brief qilib joylash",
-		"supportIntro": "Bunga inson yordam bera oladi. AgentsHub supportga yozing:",
-		"supportSubject": "AgentsHub support",
+		"briefIntro": "Hozircha mos agent yoʻq. Buni eʼlon sifatida joylang, creatorlar sizga taklif yuborishadi.",
+		"postBrief": "Buni eʼlon sifatida joylash",
+		"supportIntro": "Bunga inson yordam bera oladi. AiHubs supportga yozing:",
+		"supportSubject": "AiHubs support",
 		"supportBody": "AI yordamchiga bergan savolim: {{question}}",
 		"supportLink": "Supportga email yozish",
 		"limitGuest": "Bugungi bepul savollar tugadi. Davom etish uchun tizimga kiring.",
@@ -293,17 +293,22 @@
 				"failed": "Qoralama yozishda xatolik yuz berdi. Qayta urinib koʻring."
 			},
 			"brief": {
-				"teaser": "Muammoingizni oʻz soʻzlaringiz bilan ayting, u creatorlar tushunadigan aniq brief yozib beradi.",
+				"teaser": "Muammoingizni oʻz soʻzlaringiz bilan ayting, u creatorlar tushunadigan aniq eʼlon yozib beradi.",
 				"notesLabel": "Sizga nima kerak? Oʻz soʻzlaringiz bilan yozing",
 				"notesHint": "Bir necha gap yetarli: nimaga vaqtingiz ketyapti, qaysi vositalardan foydalanasiz, agent nima qilishi kerak.",
 				"placeholder": "Masalan: Tort buyurtmalarini Telegramʼda olamiz, baʼzilari yoʻqolib ketadi. Mijozlarga javob beradigan va buyurtmalarni Google Sheetʼga yozadigan narsa kerak."
 			},
 			"agent": {
-				"teaser": "Agentingizni qisqacha tasvirlang, u eʼloningiz uchun nom, tavsif va teglarni yozib beradi.",
+				"teaser": "Agentingizni qisqacha tasvirlang, u agentingiz uchun nom, tavsif va teglarni yozib beradi.",
 				"notesLabel": "Agentingizni oʻz soʻzlaringiz bilan tasvirlang",
 				"notesHint": "Nima qiladi, kim uchun, qaysi vositalar bilan ishlaydi. Narx va demo havola sizda qoladi.",
 				"placeholder": "Masalan: Kichik doʻkonlar uchun mijozlar savollariga javob beradigan, buyurtma qabul qilib egasiga yuboradigan Telegram bot."
 			}
 		}
+	},
+	"currency": {
+		"label": "Valyuta",
+		"USD": "USD ($)",
+		"UZS": "UZS (soʻm)"
 	}
 }

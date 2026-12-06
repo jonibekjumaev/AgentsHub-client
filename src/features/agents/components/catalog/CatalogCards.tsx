@@ -33,7 +33,7 @@ const stretchedLinkSx = {
 const Price = ({ agent }: { agent: CatalogAgentFragment }) => {
 	const { t } = useTranslation('common');
 	const format = useFormat();
-	const { productPricing: pricing, productPrice: price } = agent;
+	const { productPricing: pricing, productPrice: price, productCurrency: currency } = agent;
 	const sx = {
 		fontFamily: fonts.display,
 		fontSize: 24,
@@ -58,7 +58,7 @@ const Price = ({ agent }: { agent: CatalogAgentFragment }) => {
 	}
 	return (
 		<Box component="span" sx={{ ...sx, color: 'ink' }}>
-			{format.price(price)}
+			{format.price(price, currency)}
 			{pricing === 'SUBSCRIPTION' && (
 				<Box
 					component="span"

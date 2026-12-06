@@ -229,7 +229,7 @@ const AgentTable = ({ agents }: { agents: AgentCardFragment[] }) => {
 								</Stack>
 							</TableCell>
 							<TableCell sx={wide}>
-								<PriceTag pricing={agent.productPricing} price={agent.productPrice} />
+								<PriceTag pricing={agent.productPricing} price={agent.productPrice} currency={agent.productCurrency} />
 							</TableCell>
 							<TableCell align="right" sx={{ ...wide, fontVariantNumeric: 'tabular-nums' }}>
 								{format.compact(agent.productLikes)}

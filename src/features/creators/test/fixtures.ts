@@ -57,6 +57,7 @@ export const makeCatalogCreator = (patch: Record<string, unknown> = {}, index = 
 			productCategory: 'CUSTOMER_SUPPORT',
 			productPricing: 'SUBSCRIPTION',
 			productPrice: 49,
+			productCurrency: 'USD' as const,
 		},
 		{
 			__typename: 'CreatorProduct' as const,
@@ -65,6 +66,7 @@ export const makeCatalogCreator = (patch: Record<string, unknown> = {}, index = 
 			productCategory: 'CUSTOMER_SUPPORT',
 			productPricing: 'FREE',
 			productPrice: null,
+			productCurrency: 'USD' as const,
 		},
 	],
 	meFollowed: [] as { __typename: 'MeFollowed'; followerId: string; followingId: string; myFollowing: boolean }[],

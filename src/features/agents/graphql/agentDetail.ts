@@ -14,6 +14,7 @@ export const AgentDetailQuery = graphql(`
 			productCategory
 			productPricing
 			productPrice
+			productCurrency
 			productDemoUrl
 			productTags
 				productLikes
