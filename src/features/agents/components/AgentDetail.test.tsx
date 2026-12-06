@@ -57,16 +57,16 @@ describe('AgentDetail', () => {
 		expect(screen.getByRole('heading', { name: /^Questions and answers/ })).toBeInTheDocument();
 	});
 
-	it('puts price + creator right after the gallery and before About (the mobile order; md moves it right)', async () => {
+	it('puts price + creator before About (the mobile order; md moves it right) and shows no images (D-61)', async () => {
 		renderDetail([detailMock(), moreMock([])]);
 
-		const gallery = (await screen.findByRole('group', { name: 'Screenshots' })) as Node;
-		const price = screen.getByText('Subscription · billed monthly · USD');
+		const price = await screen.findByText('Subscription · billed monthly · USD');
 		const about = screen.getByRole('heading', { name: 'About this agent' });
 		const follows = (a: Node, b: Node) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
 
-		expect(follows(gallery, price)).toBe(true);
 		expect(follows(price, about)).toBe(true);
+		expect(screen.queryByRole('group', { name: 'Screenshots' })).not.toBeInTheDocument();
+		expect(document.querySelector('img')).toBeNull();
 	});
 
 	it('keeps the description plain text with its line breaks (white-space: pre-line)', async () => {
@@ -125,7 +125,7 @@ describe('AgentDetail', () => {
 });
 
 describe('AgentDetailSeo', () => {
-	it('renders title, trimmed description, og:image from the first image and a query-free canonical', async () => {
+	it('renders title, trimmed description, no og:image (D-61) and a query-free canonical', async () => {
 		mockRouter.setCurrentUrl(`/agents/${AGENT_ID}?utm_source=x`);
 		renderWithProviders(
 			<>
@@ -143,7 +143,7 @@ describe('AgentDetailSeo', () => {
 		expect(description.startsWith('Answers questions. Long text.')).toBe(true);
 		expect(description.length).toBeLessThanOrEqual(160);
 		expect(description.endsWith('…')).toBe(true);
-		expect(meta('meta[property="og:image"]', 'content')).toBe('http://localhost:3005/uploads/product/one.png');
+		expect(document.querySelector('meta[property="og:image"]')).toBeNull();
 		expect(meta('link[rel="canonical"]', 'href')).toBe(`${SITE}/agents/${AGENT_ID}`);
 	});
 });

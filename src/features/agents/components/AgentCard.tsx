@@ -4,7 +4,7 @@ import { PlayArrowRounded as PlayArrowRoundedIcon } from '@mui/icons-material';
 import { useTranslation } from 'next-i18next';
 import type { AgentCardFragment } from '@/gql/graphql';
 import { Avatar } from '@/shared/ui/Avatar';
-import { CategoryIcon, categoryTint } from '@/shared/ui/CategoryIcon';
+import { CategoryBadge, categoryTint } from '@/shared/ui/CategoryIcon';
 import { PriceTag } from '@/shared/ui/PriceTag';
 import { medalColors } from '@/shared/ui/medal';
 import { visuallyHidden } from '@/shared/ui/visuallyHidden';
@@ -115,7 +115,7 @@ const Tags = ({ tags, shown }: { tags: readonly string[]; shown: number }) => {
  */
 export const AgentCard = ({ agent, headingLevel = 'h2', rank }: AgentCardProps) => {
 	const { t } = useTranslation('common');
-	const [tint, ink] = categoryTint(agent.productCategory);
+	const [, ink] = categoryTint(agent.productCategory);
 	const creator = agent.memberData;
 
 	return (
@@ -143,21 +143,7 @@ export const AgentCard = ({ agent, headingLevel = 'h2', rank }: AgentCardProps) 
 			}}
 		>
 			<Box sx={{ display: 'flex', alignItems: 'center', gap: 2.5, minHeight: 40 }}>
-				<Box
-					aria-hidden="true"
-					sx={{
-						flex: 'none',
-						width: 40,
-						height: 40,
-						display: 'grid',
-						placeItems: 'center',
-						borderRadius: '11px',
-						bgcolor: tint,
-						color: ink,
-					}}
-				>
-					<CategoryIcon category={agent.productCategory} size={21} />
-				</Box>
+				<CategoryBadge category={agent.productCategory} />
 				<Typography
 					component="span"
 					sx={{

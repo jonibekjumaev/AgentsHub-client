@@ -64,7 +64,6 @@ const agentsMock = (active: number, paused: number): MockedResponse => ({
 									productStatus: 'PAUSED',
 									productPricing: 'FREE',
 									productPrice: null,
-									productImages: [],
 									productViews: 1,
 									productLikes: 1,
 									productComments: 0,

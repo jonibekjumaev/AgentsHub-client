@@ -108,7 +108,7 @@
 		},
 		"empty": {
 			"title": "List your first agent",
-			"text": "Add an agent with a clear title, honest pricing and a few screenshots. You can edit it any time.",
+			"text": "Add an agent with a clear title, an honest price and a demo link. You can edit it any time.",
 			"action": "List your first agent"
 		},
 		"emptyTab": {

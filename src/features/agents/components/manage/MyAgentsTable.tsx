@@ -1,12 +1,11 @@
 import { useId } from 'react';
 import NextLink from 'next/link';
-import Image from 'next/image';
 import { Box, Button, Link, Stack, Typography } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material/styles';
 import { useTranslation } from 'next-i18next';
 import type { CreatorAgentRowFragment } from '@/gql/graphql';
 import { useFormat } from '@/shared/lib/format';
-import { mediaUrl } from '@/shared/lib/media';
+import { CategoryBadge } from '@/shared/ui/CategoryIcon';
 import { PriceTag } from '@/shared/ui/PriceTag';
 import { StatusChip } from '@/shared/ui/StatusChip';
 import { visuallyHidden } from '@/shared/ui/visuallyHidden';
@@ -104,7 +103,6 @@ export const MyAgentsTable = ({ agents, busyId, onAction }: MyAgentsTableProps) 
 				</thead>
 				<tbody>
 					{agents.map((agent) => {
-						const src = mediaUrl(agent.productImages[0]);
 						const busy = busyId === agent._id;
 						const title = agent.productTitle;
 						return (
@@ -116,19 +114,7 @@ export const MyAgentsTable = ({ agents, busyId, onAction }: MyAgentsTableProps) 
 							>
 								<Box component="th" scope="row" sx={{ ...cellSx, fontWeight: 'inherit' }}>
 									<Stack direction="row" spacing={3} alignItems="center">
-										<Box
-											sx={{
-												position: 'relative',
-												flex: 'none',
-												width: 40,
-												height: 40,
-												borderRadius: radiusPx.sm,
-												overflow: 'hidden',
-												bgcolor: 'accentSoft',
-											}}
-										>
-											{src && <Image src={src} alt="" fill sizes="40px" style={{ objectFit: 'cover' }} />}
-										</Box>
+										<CategoryBadge category={agent.productCategory} radius={radiusPx.sm} />
 										<Box sx={{ minWidth: 0 }}>
 											<Link
 												component={NextLink}

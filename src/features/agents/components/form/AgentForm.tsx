@@ -1,4 +1,4 @@
-import { useCallback, useId, useState } from 'react';
+import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
@@ -16,7 +16,6 @@ import { useToast } from '@/shared/ui/toast';
 import { AgentAiWriting, type AgentDraft } from '@/features/assistant';
 import { home, layout, radiusPx } from '@/theme/tokens';
 import { CreateAgentMutation, UpdateAgentMutation } from '../../graphql/agentForm';
-import { useImageUploads } from '../../hooks/useImageUploads';
 import {
 	DEMO_URL_MAX,
 	DESC_MAX,
@@ -32,7 +31,6 @@ import {
 import { AGENT_CATEGORIES, AGENT_PRICINGS } from '../../lib/listQuery';
 import { MY_AGENTS_PATH, agentPreviewHref } from '../../lib/myAgents';
 import { AgentCard } from '../AgentCard';
-import { ImageManager } from './ImageManager';
 import { TagsField } from './TagsField';
 
 type AgentFormProps = {
@@ -51,7 +49,6 @@ const FIELDS: FieldPath<AgentFormValues>[] = [
 	'productPrice',
 	'productDemoUrl',
 	'productTags',
-	'productImages',
 	'productDesc',
 ];
 
@@ -98,7 +95,6 @@ const LivePreview = ({ control, agentId, creator }: LivePreviewProps) => {
 						productDesc: desc.trim(),
 						productTags: tags,
 						productDemoUrl: demoUrl.trim() || null,
-						productImages: [],
 						productLikes: 0,
 						productViews: 0,
 						memberData: creator,
@@ -124,16 +120,14 @@ const Section = ({ title, id, children }: { title: string; id: string; children:
 
 /**
  * AgentForm.html, for create and edit. Validation mirrors the API (agentFormSchema); the API stays the
- * final judge and its field errors are mapped back onto the fields. Images upload as soon as they are
- * picked; the form can't be submitted while one is still uploading or failed.
+ * final judge and its field errors are mapped back onto the fields. Agents have no images (D-61).
  */
 export const AgentForm = ({ mode, agentId, initialValues, creator }: AgentFormProps) => {
 	const { t } = useTranslation(['agents', 'common', 'errors']);
 	const router = useRouter();
 	const toast = useToast();
-	const ids = { basics: useId(), pricing: useId(), images: useId(), details: useId() };
+	const ids = { basics: useId(), pricing: useId(), details: useId() };
 	const [formError, setFormError] = useState<unknown>(null);
-	const [imagesError, setImagesError] = useState<string | null>(null);
 
 	const { control, handleSubmit, setValue, getValues, setError, setFocus, formState } = useForm<AgentFormValues, unknown, ValidAgentForm>({
 		// The form holds '' for an unpicked category / pricing, which the schema rejects with its own message;
@@ -145,18 +139,11 @@ export const AgentForm = ({ mode, agentId, initialValues, creator }: AgentFormPr
 	// Only the pricing re-renders the whole form (it shows / hides the price); the preview watches the rest itself.
 	const pricing = useWatch({ control, name: 'productPricing' });
 
-	const onPathsChange = useCallback(
-		(paths: string[]) => setValue('productImages', paths, { shouldDirty: true, shouldValidate: formState.isSubmitted }),
-		[setValue, formState.isSubmitted],
-	);
-	const uploads = useImageUploads(initialValues.productImages, onPathsChange);
-
 	const [createAgent, createState] = useMutation(CreateAgentMutation, { update: forgetCreatorLists });
 	const [updateAgent, updateState] = useMutation(UpdateAgentMutation, { update: forgetCreatorLists });
 	const saving = createState.loading || updateState.loading;
 
-	const dirty = formState.isDirty || uploads.uploading;
-	const { allowNavigation } = useUnsavedChangesGuard(dirty && !saving, t('agents:form.leave'));
+	const { allowNavigation } = useUnsavedChangesGuard(formState.isDirty && !saving, t('agents:form.leave'));
 
 	/** API errors back onto the fields; anything else in the alert above the buttons. */
 	const showServerError = (error: unknown) => {
@@ -181,11 +168,6 @@ export const AgentForm = ({ mode, agentId, initialValues, creator }: AgentFormPr
 
 	const onSubmit = handleSubmit(async (form) => {
 		setFormError(null);
-		if (uploads.uploading || uploads.hasErrors) {
-			setImagesError(t(uploads.uploading ? 'agents:form.errors.imagesUploading' : 'agents:form.errors.imagesFailed'));
-			return;
-		}
-		setImagesError(null);
 		try {
 			let savedId = agentId ?? '';
 			if (mode === 'create') {
@@ -205,7 +187,7 @@ export const AgentForm = ({ mode, agentId, initialValues, creator }: AgentFormPr
 		}
 	});
 
-	/** D-58: the AI draft fills title, category, description and tags; images, pricing and the demo link stay the creator's. */
+	/** D-58: the AI draft fills title, category, description and tags; pricing and the demo link stay the creator's. */
 	const applyAiDraft = (draft: AgentDraft) => {
 		const options = { shouldDirty: true, shouldValidate: true } as const;
 		setValue('productTitle', draft.productTitle, options);
@@ -354,10 +336,6 @@ export const AgentForm = ({ mode, agentId, initialValues, creator }: AgentFormPr
 							/>
 						</Box>
 					)}
-				</Section>
-
-				<Section title={t('agents:form.sections.images')} id={ids.images}>
-					<ImageManager uploads={uploads} headingId={ids.images} error={imagesError ?? errorText('productImages')} />
 				</Section>
 
 				<Section title={t('agents:form.sections.details')} id={ids.details}>

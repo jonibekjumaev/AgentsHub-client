@@ -1,6 +1,5 @@
 import { useId, useState } from 'react';
 import NextLink from 'next/link';
-import Image from 'next/image';
 import { useQuery } from '@apollo/client';
 import { Box, IconButton, Link, ListItemIcon, Menu, MenuItem, Skeleton, Stack, Typography } from '@mui/material';
 import {
@@ -16,7 +15,7 @@ import { useTranslation } from 'next-i18next';
 import type { CreatorAgentRowFragment } from '@/gql/graphql';
 import { ProductStatus } from '@/gql/enums';
 import { useFormat } from '@/shared/lib/format';
-import { mediaUrl } from '@/shared/lib/media';
+import { CategoryBadge } from '@/shared/ui/CategoryIcon';
 import { ConfirmDialog } from '@/shared/ui/ConfirmDialog';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { StatusChip } from '@/shared/ui/StatusChip';
@@ -48,7 +47,6 @@ const AgentRow = ({ agent, busy, onAction }: RowProps) => {
 	const [anchor, setAnchor] = useState<HTMLElement | null>(null);
 	const menuId = useId();
 	const title = agent.productTitle;
-	const src = mediaUrl(agent.productImages[0]);
 	const action = menuAction(agent.productStatus);
 	const live = agent.productStatus === ProductStatus.Active;
 	const close = () => setAnchor(null);
@@ -68,19 +66,7 @@ const AgentRow = ({ agent, busy, onAction }: RowProps) => {
 				bgcolor: live ? 'surface' : 'surfaceMuted',
 			}}
 		>
-			<Box
-				sx={{
-					position: 'relative',
-					flex: 'none',
-					width: 40,
-					height: 40,
-					borderRadius: radiusPx.sm,
-					overflow: 'hidden',
-					bgcolor: 'accentSoft',
-				}}
-			>
-				{src && <Image src={src} alt="" fill sizes="40px" style={{ objectFit: 'cover' }} />}
-			</Box>
+			<CategoryBadge category={agent.productCategory} radius={radiusPx.sm} />
 			<Box sx={{ flex: 1, minWidth: 0 }}>
 				<Link
 					component={NextLink}

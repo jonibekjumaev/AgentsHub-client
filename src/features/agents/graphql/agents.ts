@@ -1,8 +1,8 @@
 import { graphql } from '@/gql';
 
 /**
- * What an AgentCard shows: category, title, description, tags, demo, creator and price. productImages and
- * productViews are not on the card itself; the creator's agent table (ProfileAgents) reads them from this fragment.
+ * What an AgentCard shows: category, title, description, tags, demo, creator and price. productViews is not on the
+ * card itself; the creator's agent table (ProfileAgents) reads it from this fragment.
  * Public fields only: no contacts.
  */
 export const AgentCardFragment = graphql(`
@@ -15,7 +15,6 @@ export const AgentCardFragment = graphql(`
 		productDesc
 		productTags
 		productDemoUrl
-		productImages
 		productLikes
 		productViews
 		memberData {

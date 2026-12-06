@@ -70,12 +70,6 @@
 		"about": "Agent haqida",
 		"tagsLabel": "Teglar",
 		"tagLink": "{{tag}} tegli agentlarni koʻrsatish",
-		"gallery": {
-			"label": "Skrinshotlar",
-			"show": "{{count}} ta skrinshotdan {{index}}-sini koʻrsatish",
-			"alt": "{{title}} — {{count}} ta skrinshotdan {{index}}-si",
-			"noImage": "Hozircha skrinshotlar yoʻq"
-		},
 		"price": {
 			"FREE": "Bepul foydalanish",
 			"ONE_TIME": "Bir martalik toʻlov · USD",
@@ -135,7 +129,6 @@
 		"sections": {
 			"basics": "Asosiy maʼlumotlar",
 			"pricing": "Narx",
-			"images": "Rasmlar",
 			"details": "Tafsilotlar"
 		},
 		"title": {
@@ -163,26 +156,6 @@
 			"monthly": "Oylik narx (USD)",
 			"perMonth": "/ oy"
 		},
-		"images": {
-			"label": "{{count}} ta rasmdan {{index}}-si",
-			"cover": "Muqova",
-			"remove": "{{index}}-rasmni olib tashlash",
-			"uploading": "{{index}}-rasm yuklanmoqda",
-			"failed": "{{index}}-rasm yuklanmadi.",
-			"retry": "Qayta urinish",
-			"earlier": "{{index}}-rasmni oldinga surish",
-			"later": "{{index}}-rasmni orqaga surish",
-			"add": "Rasm qoʻshish",
-			"hint": "JPG yoki PNG, har biri {{mb}} MB gacha, koʻpi bilan {{max}} ta rasm. Birinchi rasm muqova boʻladi.",
-			"moved": "{{from}}-rasm {{to}}-oʻringa koʻchirildi.",
-			"removed": "{{index}}-rasm olib tashlandi.",
-			"rejectedTitle": "Baʼzi fayllar qoʻshilmadi:",
-			"rejected": {
-				"type": "{{name}}: faqat JPG va PNG rasmlarni yuklash mumkin.",
-				"size": "{{name}}: {{mb}} MB dan katta.",
-				"count": "{{name}}: bitta agentda koʻpi bilan {{max}} ta rasm boʻlishi mumkin."
-			}
-		},
 		"tags": {
 			"label": "Teglar (ixtiyoriy)",
 			"remove": "{{tag}} tegini olib tashlash",
@@ -207,10 +180,6 @@
 			"demoUrlLength": "Demo URL koʻpi bilan 500 belgidan iborat boʻlishi mumkin.",
 			"tagsMax": "Koʻpi bilan 10 ta teg qoʻshish mumkin.",
 			"tagLength": "Teg 1 tadan {{max}} tagacha belgidan iborat boʻlishi kerak.",
-			"imagesRequired": "Kamida bitta rasm qoʻshing.",
-			"imagesMax": "Bitta agentda koʻpi bilan 10 ta rasm boʻlishi mumkin.",
-			"imagesUploading": "Barcha rasmlar yuklanib boʻlishini kuting.",
-			"imagesFailed": "Baʼzi rasmlar yuklanmadi. Qayta urinib koʻring yoki ularni olib tashlang.",
 			"descRequired": "Tavsif kiriting.",
 			"descLength": "Tavsif 20 tadan 3000 tagacha belgidan iborat boʻlishi kerak.",
 			"server": "Bu qiymat qabul qilinmadi. Tekshirib, qayta urinib koʻring.",

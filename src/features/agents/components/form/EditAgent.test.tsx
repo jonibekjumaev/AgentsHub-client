@@ -24,7 +24,6 @@ const stored = {
 	productPrice: 49,
 	productDemoUrl: 'https://demo.example.com',
 	productTags: ['telegram'],
-	productImages: ['uploads/product/a.png'],
 	productDesc: 'Answers customer questions in Telegram.',
 	productLikes: 3,
 	productViews: 10,
@@ -70,7 +69,6 @@ describe('EditAgent', () => {
 		expect(screen.getByRole('radio', { name: /Subscription/ })).toBeChecked();
 		expect(screen.getByRole('spinbutton', { name: /Price per month/ })).toHaveValue(49);
 		expect(screen.getByRole('button', { name: 'Remove tag telegram' })).toBeInTheDocument();
-		expect(screen.getByRole('listitem', { name: 'Image 1 of 1' })).toBeInTheDocument();
 		expect(screen.getByText(/This agent is paused/)).toBeInTheDocument();
 		expect(screen.getByRole('button', { name: 'Save changes' })).toBeDisabled();
 	});
@@ -93,7 +91,6 @@ describe('EditAgent', () => {
 							productPrice: null,
 							productDemoUrl: null,
 							productTags: stored.productTags,
-							productImages: stored.productImages,
 							productDesc: stored.productDesc,
 							updatedAt: '2026-10-18T12:00:00.000Z',
 						},

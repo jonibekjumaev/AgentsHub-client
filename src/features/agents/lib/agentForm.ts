@@ -13,9 +13,6 @@ export const TITLE_MAX = 100;
 export const DESC_MIN = 20;
 export const DESC_MAX = 3000;
 export const DEMO_URL_MAX = 500;
-export const IMAGES_MIN = 1;
-/** The DTO has no maximum; the upload endpoint takes at most 10 files per request, and so does the form. */
-export const IMAGES_MAX = 10;
 
 export type AgentFormValues = {
 	productTitle: string;
@@ -26,8 +23,6 @@ export type AgentFormValues = {
 	productDemoUrl: string;
 	/** Already normalized by the tag input: trimmed, lowercased, unique. */
 	productTags: string[];
-	/** Uploaded paths, cover first. */
-	productImages: string[];
 	productDesc: string;
 };
 
@@ -38,7 +33,6 @@ export const EMPTY_AGENT_FORM: AgentFormValues = {
 	productPrice: '',
 	productDemoUrl: '',
 	productTags: [],
-	productImages: [],
 	productDesc: '',
 };
 
@@ -94,9 +88,6 @@ export const agentFormSchema = z
 		productTags: z
 			.array(z.string().check(z.minLength(1), z.maxLength(TAG_MAX_LENGTH), z.regex(/\S/)))
 			.check(z.maxLength(TAGS_MAX, key('tagsMax'))),
-		productImages: z
-			.array(z.string())
-			.check(z.minLength(IMAGES_MIN, key('imagesRequired')), z.maxLength(IMAGES_MAX, key('imagesMax'))),
 		productDesc: z
 			.string()
 			.check(
@@ -131,7 +122,6 @@ export const toProductInput = (form: ValidAgentForm): ProductInput => ({
 	...(isPaidPricing(form.productPricing) && { productPrice: parsePrice(form.productPrice) ?? undefined }),
 	...(form.productDemoUrl !== '' && { productDemoUrl: form.productDemoUrl }),
 	...(form.productTags.length > 0 && { productTags: form.productTags }),
-	productImages: form.productImages,
 	productDesc: form.productDesc,
 });
 
@@ -156,7 +146,6 @@ export const toProductUpdate = (agentId: string, initial: AgentFormValues, form:
 	}
 	if (form.productDemoUrl !== initial.productDemoUrl) update.productDemoUrl = form.productDemoUrl === '' ? null : form.productDemoUrl;
 	if (!sameList(form.productTags, initial.productTags)) update.productTags = form.productTags;
-	if (!sameList(form.productImages, initial.productImages)) update.productImages = form.productImages;
 	if (form.productDesc !== initial.productDesc) update.productDesc = form.productDesc;
 	return Object.keys(update).length > 1 ? update : null;
 };
@@ -169,6 +158,5 @@ export const fromAgent = (agent: OwnerAgentQuery['getProduct']): AgentFormValues
 	productPrice: agent.productPrice == null ? '' : String(agent.productPrice),
 	productDemoUrl: agent.productDemoUrl ?? '',
 	productTags: agent.productTags ?? [],
-	productImages: agent.productImages,
 	productDesc: agent.productDesc,
 });

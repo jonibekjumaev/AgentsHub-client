@@ -9,7 +9,6 @@ export const CreatorAgentRowFragment = graphql(`
 		productStatus
 		productPricing
 		productPrice
-		productImages
 		productViews
 		productLikes
 		productComments

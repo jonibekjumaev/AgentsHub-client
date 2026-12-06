@@ -301,7 +301,7 @@
 			"agent": {
 				"teaser": "Describe your agent roughly; it writes the title, description and tags for your listing.",
 				"notesLabel": "Describe your agent in your own words",
-				"notesHint": "What it does, who it's for, which tools it works with. Images and pricing stay yours.",
+				"notesHint": "What it does, who it's for, which tools it works with. Pricing and the demo link stay yours.",
 				"placeholder": "e.g. A Telegram bot that answers customer questions for small shops, takes orders and sends them to the owner."
 			}
 		}

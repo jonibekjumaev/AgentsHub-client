@@ -70,12 +70,6 @@
 		"about": "About this agent",
 		"tagsLabel": "Tags",
 		"tagLink": "Show agents tagged {{tag}}",
-		"gallery": {
-			"label": "Screenshots",
-			"show": "Show screenshot {{index}} of {{count}}",
-			"alt": "{{title}} — screenshot {{index}} of {{count}}",
-			"noImage": "No screenshots yet"
-		},
 		"price": {
 			"FREE": "Free to use",
 			"ONE_TIME": "One-time payment · USD",
@@ -135,7 +129,6 @@
 		"sections": {
 			"basics": "Basics",
 			"pricing": "Pricing",
-			"images": "Images",
 			"details": "Details"
 		},
 		"title": {
@@ -163,26 +156,6 @@
 			"monthly": "Price per month (USD)",
 			"perMonth": "/ month"
 		},
-		"images": {
-			"label": "Image {{index}} of {{count}}",
-			"cover": "Cover",
-			"remove": "Remove image {{index}}",
-			"uploading": "Uploading image {{index}}",
-			"failed": "Image {{index}} didn’t upload.",
-			"retry": "Retry",
-			"earlier": "Move image {{index}} earlier",
-			"later": "Move image {{index}} later",
-			"add": "Add images",
-			"hint": "JPG or PNG, up to {{mb}} MB each, up to {{max}} images. The first image is the cover.",
-			"moved": "Image {{from}} moved to position {{to}}.",
-			"removed": "Image {{index}} removed.",
-			"rejectedTitle": "Some files were not added:",
-			"rejected": {
-				"type": "{{name}}: only JPG and PNG images can be uploaded.",
-				"size": "{{name}}: larger than {{mb}} MB.",
-				"count": "{{name}}: an agent can have up to {{max}} images."
-			}
-		},
 		"tags": {
 			"label": "Tags (optional)",
 			"remove": "Remove tag {{tag}}",
@@ -207,10 +180,6 @@
 			"demoUrlLength": "The demo URL can be at most 500 characters.",
 			"tagsMax": "You can add up to 10 tags.",
 			"tagLength": "A tag can be 1 to {{max}} characters.",
-			"imagesRequired": "Add at least one image.",
-			"imagesMax": "An agent can have up to 10 images.",
-			"imagesUploading": "Wait until every image has finished uploading.",
-			"imagesFailed": "Some images didn’t upload. Retry or remove them.",
 			"descRequired": "Enter a description.",
 			"descLength": "The description must be 20 to 3000 characters.",
 			"server": "This value was not accepted. Check it and try again.",

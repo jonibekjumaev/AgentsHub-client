@@ -17,7 +17,6 @@ const valid: AgentFormValues = {
 	productPrice: '49',
 	productDemoUrl: '',
 	productTags: ['telegram'],
-	productImages: ['uploads/product/a.png'],
 	productDesc: 'Answers customer questions in Telegram.',
 };
 
@@ -42,7 +41,6 @@ describe('agentFormSchema', () => {
 			productTitle: 'agents:form.errors.titleRequired',
 			productCategory: 'agents:form.errors.categoryRequired',
 			productPrice: 'agents:form.errors.priceRequired',
-			productImages: 'agents:form.errors.imagesRequired',
 			productDesc: 'agents:form.errors.descRequired',
 		});
 		expect(errorsOf(EMPTY_AGENT_FORM).productPricing).toBe('agents:form.errors.pricingRequired');
@@ -82,12 +80,6 @@ describe('agentFormSchema', () => {
 		});
 	});
 
-	it('takes 1–10 images', () => {
-		expect(errorsOf({ ...valid, productImages: [] }).productImages).toBe('agents:form.errors.imagesRequired');
-		const eleven = Array.from({ length: 11 }, (_, index) => `uploads/product/${index}.png`);
-		expect(errorsOf({ ...valid, productImages: eleven }).productImages).toBe('agents:form.errors.imagesMax');
-	});
-
 	it('takes up to 10 tags', () => {
 		const eleven = Array.from({ length: 11 }, (_, index) => `t${index}`);
 		expect(errorsOf({ ...valid, productTags: eleven }).productTags).toBe('agents:form.errors.tagsMax');
@@ -125,7 +117,6 @@ describe('toProductInput', () => {
 			productPricing: 'SUBSCRIPTION',
 			productPrice: 49,
 			productTags: ['telegram'],
-			productImages: ['uploads/product/a.png'],
 			productDesc: 'Answers customer questions in Telegram.',
 		});
 		const free = toProductInput(parse({ ...valid, productPricing: 'FREE', productPrice: '49', productTags: [] }));
@@ -150,11 +141,6 @@ describe('toProductUpdate (only what changed, §1.4)', () => {
 			productDemoUrl: null,
 			productTags: [],
 		});
-	});
-
-	it('sends a reordered image list', () => {
-		const withTwo = { ...stored, productImages: ['a', 'b'] };
-		expect(toProductUpdate(ID, withTwo, parse({ ...withTwo, productImages: ['b', 'a'] }))).toEqual({ _id: ID, productImages: ['b', 'a'] });
 	});
 
 	it('D-03: switching to FREE / CUSTOM sends no price (the API clears it)', () => {
@@ -189,7 +175,6 @@ describe('fromAgent', () => {
 				productPrice: null,
 				productDemoUrl: null,
 				productTags: null,
-				productImages: ['a'],
 				productDesc: 'D',
 				productLikes: 0,
 				productViews: 0,

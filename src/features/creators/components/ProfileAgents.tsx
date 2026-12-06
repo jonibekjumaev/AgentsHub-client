@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
-import Image from 'next/image';
 import NextLink from 'next/link';
 import { useQuery } from '@apollo/client';
 import {
@@ -31,7 +30,7 @@ import { AGENT_CATEGORIES, AgentCard, AgentsListQuery, SEARCH_TEXT_MAX, agentHre
 import type { AgentCategory } from '@/gql/enums';
 import type { AgentCardFragment, MemberProfileQuery as MemberProfileData } from '@/gql/graphql';
 import { useFormat } from '@/shared/lib/format';
-import { mediaUrl } from '@/shared/lib/media';
+import { CategoryBadge } from '@/shared/ui/CategoryIcon';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { Pagination } from '@/shared/ui/Pagination';
@@ -191,28 +190,6 @@ const Toolbar = ({ filters, onChange, layout, onLayout }: ToolbarProps) => {
 	);
 };
 
-const Thumb = ({ image }: { image: string | undefined }) => {
-	const src = mediaUrl(image);
-	return (
-		<Box
-			sx={{
-				position: 'relative',
-				flex: 'none',
-				width: 64,
-				height: 44,
-				borderRadius: radiusPx.sm,
-				overflow: 'hidden',
-				display: 'grid',
-				placeItems: 'center',
-				bgcolor: 'accentSoft',
-				color: 'primary.main',
-			}}
-		>
-			{src ? <Image src={src} alt="" fill sizes="64px" style={{ objectFit: 'cover' }} /> : <SmartToyOutlinedIcon aria-hidden="true" fontSize="small" />}
-		</Box>
-	);
-};
-
 /** List view: one row per agent. Price and likes hide on phones; the title link opens the agent. */
 const AgentTable = ({ agents }: { agents: AgentCardFragment[] }) => {
 	const { t } = useTranslation(['creators', 'common']);
@@ -240,7 +217,7 @@ const AgentTable = ({ agents }: { agents: AgentCardFragment[] }) => {
 						<TableRow key={agent._id} hover>
 							<TableCell sx={{ py: 3 }}>
 								<Stack direction="row" spacing={3} alignItems="center" sx={{ minWidth: 0 }}>
-									<Thumb image={agent.productImages[0]} />
+									<CategoryBadge category={agent.productCategory} radius={radiusPx.sm} />
 									<Box sx={{ minWidth: 0 }}>
 										<Link component={NextLink} href={agentHref(agent._id)} underline="hover" sx={{ display: 'block', color: 'ink', fontWeight: 700, overflowWrap: 'anywhere' }}>
 											{agent.productTitle}

@@ -170,7 +170,7 @@
 			"title": "Kreatorlar uchun",
 			"step1": {
 				"title": "Agentingizni joylang",
-				"text": "Skrinshotlar, demo havola va aniq narx qoʻshing."
+				"text": "Aniq tavsif, demo havola va narx qoʻshing."
 			},
 			"step2": {
 				"title": "Ochiq brieflarga javob bering",
@@ -217,7 +217,7 @@
 			},
 			"sell": {
 				"q": "Oʻz agentimni sotsam boʻladimi?",
-				"a": "Ha. Skrinshotlar, demo havola va aniq narx bilan eʼlon yarating — u marketplace da chiqadi."
+				"a": "Ha. Aniq tavsif, demo havola va narx bilan eʼlon yarating — u marketplace da chiqadi."
 			}
 		}
 	}

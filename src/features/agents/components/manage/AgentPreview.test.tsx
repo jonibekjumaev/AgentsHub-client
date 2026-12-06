@@ -25,7 +25,6 @@ const ownerAgent = (productStatus: 'ACTIVE' | 'PAUSED') => ({
 	productPrice: 49,
 	productDemoUrl: 'https://demo.example.com/supportpilot',
 	productTags: ['telegram', 'crm'],
-	productImages: ['uploads/product/one.png', 'uploads/product/two.png', 'uploads/product/three.png'],
 	productDesc: 'Answers customer questions in Telegram.\nHands hard cases to your team.',
 	productLikes: 128,
 	productViews: 2300,

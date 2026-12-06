@@ -16,7 +16,6 @@ export const OwnerAgentQuery = graphql(`
 			productPrice
 			productDemoUrl
 			productTags
-			productImages
 			productDesc
 			productLikes
 			productViews
@@ -47,20 +46,8 @@ export const UpdateAgentMutation = graphql(`
 			productPrice
 			productDemoUrl
 			productTags
-			productImages
 			productDesc
 			updatedAt
 		}
-	}
-`);
-
-/**
- * One file per request (not imagesUploader): each image gets its own progress, its own error and
- * retry, and can be cancelled — imagesUploader is all-or-nothing for the whole batch.
- * Returns the stored path, e.g. "uploads/product/<uuid>.png".
- */
-export const UploadAgentImageMutation = graphql(`
-	mutation UploadAgentImage($file: Upload!) {
-		imageUploader(file: $file, target: "product")
 	}
 `);

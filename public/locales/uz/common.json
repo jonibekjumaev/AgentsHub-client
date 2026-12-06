@@ -301,7 +301,7 @@
 			"agent": {
 				"teaser": "Agentingizni qisqacha tasvirlang, u eʼloningiz uchun nom, tavsif va teglarni yozib beradi.",
 				"notesLabel": "Agentingizni oʻz soʻzlaringiz bilan tasvirlang",
-				"notesHint": "Nima qiladi, kim uchun, qaysi vositalar bilan ishlaydi. Rasmlar va narx sizda qoladi.",
+				"notesHint": "Nima qiladi, kim uchun, qaysi vositalar bilan ishlaydi. Narx va demo havola sizda qoladi.",
 				"placeholder": "Masalan: Kichik doʻkonlar uchun mijozlar savollariga javob beradigan, buyurtma qabul qilib egasiga yuboradigan Telegram bot."
 			}
 		}

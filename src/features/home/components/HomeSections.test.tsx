@@ -27,7 +27,6 @@ const agent = (index: number, patch: Record<string, unknown> = {}) => ({
 	productCategory: 'CUSTOMER_SUPPORT',
 	productPricing: 'SUBSCRIPTION',
 	productPrice: 49,
-	productImages: [],
 	productLikes: 1,
 	productViews: 3,
 	productDesc: `Answers the questions of shop ${index}.`,

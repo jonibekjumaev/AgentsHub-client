@@ -19,7 +19,6 @@ const row = (index: number, patch: Record<string, unknown> = {}) => ({
 	productStatus: 'ACTIVE' as ProductStatus,
 	productPricing: 'ONE_TIME' as const,
 	productPrice: 29,
-	productImages: [],
 	productViews: 640,
 	productLikes: 1,
 	productComments: 0,

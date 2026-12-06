@@ -70,12 +70,6 @@
 		"about": "에이전트 소개",
 		"tagsLabel": "태그",
 		"tagLink": "{{tag}} 태그가 있는 에이전트 보기",
-		"gallery": {
-			"label": "스크린샷",
-			"show": "스크린샷 {{count}}개 중 {{index}}번째 보기",
-			"alt": "{{title}} — 스크린샷 {{count}}개 중 {{index}}번째",
-			"noImage": "아직 스크린샷이 없습니다"
-		},
 		"price": {
 			"FREE": "무료로 사용",
 			"ONE_TIME": "일회성 결제 · USD",
@@ -135,7 +129,6 @@
 		"sections": {
 			"basics": "기본 정보",
 			"pricing": "가격",
-			"images": "이미지",
 			"details": "세부 정보"
 		},
 		"title": {
@@ -163,26 +156,6 @@
 			"monthly": "월 가격 (USD)",
 			"perMonth": "/ 월"
 		},
-		"images": {
-			"label": "이미지 {{count}}개 중 {{index}}번째",
-			"cover": "대표",
-			"remove": "이미지 {{index}} 삭제",
-			"uploading": "이미지 {{index}} 업로드 중",
-			"failed": "이미지 {{index}}을(를) 업로드하지 못했습니다.",
-			"retry": "다시 시도",
-			"earlier": "이미지 {{index}}을(를) 앞으로 이동",
-			"later": "이미지 {{index}}을(를) 뒤로 이동",
-			"add": "이미지 추가",
-			"hint": "JPG 또는 PNG, 개당 최대 {{mb}}MB, 최대 {{max}}개. 첫 번째 이미지가 대표 이미지입니다.",
-			"moved": "이미지 {{from}}이(가) {{to}}번째로 이동했습니다.",
-			"removed": "이미지 {{index}}이(가) 삭제되었습니다.",
-			"rejectedTitle": "일부 파일이 추가되지 않았습니다:",
-			"rejected": {
-				"type": "{{name}}: JPG와 PNG 이미지만 업로드할 수 있습니다.",
-				"size": "{{name}}: {{mb}}MB보다 큽니다.",
-				"count": "{{name}}: 에이전트당 이미지는 최대 {{max}}개입니다."
-			}
-		},
 		"tags": {
 			"label": "태그 (선택)",
 			"remove": "태그 {{tag}} 삭제",
@@ -207,10 +180,6 @@
 			"demoUrlLength": "데모 URL은 최대 500자입니다.",
 			"tagsMax": "태그는 최대 10개까지 추가할 수 있습니다.",
 			"tagLength": "태그는 1~{{max}}자여야 합니다.",
-			"imagesRequired": "이미지를 1개 이상 추가하세요.",
-			"imagesMax": "에이전트당 이미지는 최대 10개입니다.",
-			"imagesUploading": "모든 이미지 업로드가 끝날 때까지 기다려 주세요.",
-			"imagesFailed": "일부 이미지를 업로드하지 못했습니다. 다시 시도하거나 삭제하세요.",
 			"descRequired": "설명을 입력하세요.",
 			"descLength": "설명은 20~3000자여야 합니다.",
 			"server": "이 값은 허용되지 않습니다. 확인 후 다시 시도하세요.",

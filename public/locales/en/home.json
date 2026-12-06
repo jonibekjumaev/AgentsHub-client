@@ -170,7 +170,7 @@
 			"title": "For creators",
 			"step1": {
 				"title": "List your agent",
-				"text": "Add screenshots, a demo link and a clear price."
+				"text": "Add a clear description, a demo link and a price."
 			},
 			"step2": {
 				"title": "Answer open briefs",
@@ -217,7 +217,7 @@
 			},
 			"sell": {
 				"q": "Can I sell my own agent?",
-				"a": "Yes. Create a listing with screenshots, a demo link and a clear price, and it appears in the marketplace."
+				"a": "Yes. Create a listing with a clear description, a demo link and a price, and it appears in the marketplace."
 			}
 		}
 	}

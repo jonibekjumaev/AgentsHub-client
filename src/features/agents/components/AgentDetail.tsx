@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import NextLink from 'next/link';
-import Image from 'next/image';
 import { useQuery } from '@apollo/client';
 import { Box, Button, Chip, Link, Skeleton, Stack, Typography } from '@mui/material';
 import { OpenInNew as OpenInNewIcon } from '@mui/icons-material';
@@ -9,8 +8,8 @@ import { CommentsSection, productCommentTarget } from '@/features/comments';
 import { FollowButton } from '@/features/follows';
 import type { AgentDetailQuery as AgentDetailData } from '@/gql/graphql';
 import { useFormat } from '@/shared/lib/format';
-import { mediaUrl } from '@/shared/lib/media';
 import { Avatar } from '@/shared/ui/Avatar';
+import { CategoryBadge } from '@/shared/ui/CategoryIcon';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { PriceTag } from '@/shared/ui/PriceTag';
 import { visuallyHidden } from '@/shared/ui/visuallyHidden';
@@ -30,7 +29,6 @@ import { AgentDetailQuery } from '../graphql/agentDetail';
 import { MORE_FROM_SHOWN, isExternalHttpUrl, moreFromVariables } from '../lib/detail';
 import { DEFAULT_FILTERS, agentsHref } from '../lib/listQuery';
 import { agentHref } from './AgentCard';
-import { AgentGallery } from './AgentGallery';
 import { CreatorContacts } from './CreatorContacts';
 import { LikeButton } from './LikeButton';
 
@@ -197,7 +195,6 @@ const MoreFromCreator = ({ agentId, creator }: { agentId: string; creator: Creat
 				sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 5, m: 0, p: 0, listStyle: 'none' }}
 			>
 				{others.map((agent) => {
-					const src = mediaUrl(agent.productImages[0]);
 					return (
 						<li key={agent._id}>
 							<Link
@@ -218,19 +215,7 @@ const MoreFromCreator = ({ agentId, creator }: { agentId: string; creator: Creat
 									'&:hover': { borderColor: 'primary.main' },
 								}}
 							>
-								<Box
-									sx={{
-										position: 'relative',
-										flex: 'none',
-										width: 52,
-										height: 52,
-										borderRadius: radiusPx.md,
-										overflow: 'hidden',
-										bgcolor: 'accentSoft',
-									}}
-								>
-									{src && <Image src={src} alt="" fill sizes="52px" style={{ objectFit: 'cover' }} />}
-								</Box>
+								<CategoryBadge category={agent.productCategory} size={52} iconSize={26} radius={radiusPx.md} />
 								<Box sx={{ minWidth: 0 }}>
 									<Typography sx={{ fontWeight: 800, overflowWrap: 'anywhere' }}>{agent.productTitle}</Typography>
 									<Typography variant="meta" component="span" sx={{ display: 'inline-flex', gap: 1, alignItems: 'baseline' }}>
@@ -253,7 +238,7 @@ const DetailSkeleton = () => {
 		<Box role="status" aria-busy="true" aria-label={t('common:status.loading')} sx={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
 			<Box sx={{ flex: '999 1 560px', minWidth: 0 }}>
 				<Skeleton variant="text" width="60%" sx={{ fontSize: 40 }} aria-hidden="true" />
-				<Skeleton variant="rounded" sx={{ mt: 4, aspectRatio: '16 / 10', height: 'auto' }} aria-hidden="true" />
+				<Skeleton variant="rounded" height={220} sx={{ mt: 4 }} aria-hidden="true" />
 			</Box>
 			<Box sx={{ flex: '1 1 340px', minWidth: 0 }}>
 				<Skeleton variant="rounded" height={220} aria-hidden="true" />
@@ -263,8 +248,8 @@ const DetailSkeleton = () => {
 };
 
 /**
- * /agents/[id], in the catalog language: the night band (breadcrumb, category pill, title, update date), the gallery
- * and "About" cards, an aside with the price + like and the creator + contacts, then questions and "More from".
+ * /agents/[id], in the catalog language: the night band (breadcrumb, category pill, title, update date), the "About"
+ * card (agents have no images, D-61), an aside with the price + like and the creator + contacts, then questions and "More from".
  * Public data comes from the SSR cache; contacts load after auth.
  * variant 'owner' renders the same view inside the dashboard preview; that page loads the data itself.
  */
@@ -286,10 +271,10 @@ export const AgentDetail = ({ agentId, variant = 'public' }: { agentId: string; 
 	const content = (
 		<>
 			{/*
-			  DOM order = the mobile order: (owner: header), gallery, price + creator, about, questions.
+			  DOM order = the mobile order: (owner: header), price + creator, about, questions.
 			  From md the price + creator column moves to the right and spans every row.
 			*/}
-			<Box sx={{ ...detailGridSx, gridTemplateRows: { md: owner ? 'auto auto auto 1fr' : 'auto auto 1fr' } }}>
+			<Box sx={{ ...detailGridSx, gridTemplateRows: { md: owner ? 'auto auto 1fr' : 'auto 1fr' } }}>
 				{owner && (
 					// The dashboard preview has no night band: the title sits in the page, as before.
 					<Box component="header" sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
@@ -307,9 +292,6 @@ export const AgentDetail = ({ agentId, variant = 'public' }: { agentId: string; 
 						</Typography>
 					</Box>
 				)}
-				<Box sx={{ ...cardSx, p: { xs: 3, sm: 4 } }}>
-					<AgentGallery title={agent.productTitle} images={agent.productImages} />
-				</Box>
 				<Box component="aside" sx={detailAsideSx}>
 					<PriceBox agent={agent} owner={owner} />
 					{!owner && (creator ? <CreatorBox agentId={agent._id} creator={creator} /> : <DeletedAuthorBox />)}

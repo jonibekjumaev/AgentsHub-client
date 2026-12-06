@@ -11,7 +11,6 @@ export const makeAgent = (patch: Partial<AgentCardFragment> = {}, index = 0) => 
 	productDesc: 'Answers customer questions from your help center and hands complex tickets to a human.',
 	productTags: ['support', 'tickets', 'zendesk'],
 	productDemoUrl: 'https://demo.example.com/supportpilot',
-	productImages: ['uploads/product/cover.png'],
 	productLikes: 128,
 	productViews: 2300,
 	memberData: { __typename: 'Member' as const, _id: '6ac7992dd87bde19b9216c99', memberNick: 'nova_labs', memberImage: '' },
@@ -33,7 +32,6 @@ export const makeAgentDetail = (patch: Record<string, unknown> = {}) => ({
 	productPrice: 49,
 	productDemoUrl: 'https://demo.example.com/supportpilot',
 	productTags: ['telegram', 'crm'],
-	productImages: ['uploads/product/one.png', 'uploads/product/two.png', 'uploads/product/three.png'],
 	productLikes: 128,
 	productViews: 2300,
 	productComments: 2,
@@ -53,7 +51,6 @@ export const makeAgentDetail = (patch: Record<string, unknown> = {}) => ({
 /** A CatalogAgent (the /agents card) as the API returns it; meLiked is empty for a guest. */
 export const makeCatalogAgent = (patch: Record<string, unknown> = {}, index = 0) => ({
 	...makeAgent({}, index),
-	productImages: [] as string[],
 	productLikes: 12,
 	productDesc: `Answers customer questions, agent ${index}.`,
 	productComments: 0,

@@ -19,7 +19,7 @@ const product = {
 	productTitle: 'InstaReply bot',
 	productPricing: 'SUBSCRIPTION',
 	productPrice: 29,
-	productImages: [],
+	productCategory: 'CUSTOMER_SUPPORT',
 	memberData: { __typename: 'Member', _id: '6ac7992dd87bde19b9218102', memberNick: 'aziz' },
 };
 

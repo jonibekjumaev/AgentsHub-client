@@ -8,6 +8,7 @@ import {
 	SchoolOutlined as SchoolOutlinedIcon,
 	TrackChangesOutlined as TrackChangesOutlinedIcon,
 } from '@mui/icons-material';
+import { Box } from '@mui/material';
 import type { AgentCategory } from '@/gql/enums';
 import { home } from '@/theme/tokens';
 
@@ -36,4 +37,22 @@ export const CategoryIcon = ({ category, size = 24 }: { category: AgentCategory;
 
 /** [tint, icon color] of a category. */
 export const categoryTint = (category: AgentCategory) => home.categories[category];
+
+type CategoryBadgeProps = { category: AgentCategory; size?: number; iconSize?: number; radius?: string };
+
+/**
+ * The category icon on its tint in a square: an agent's picture everywhere it is shown (cards, rows, thumbnails),
+ * since agents have no images (D-61). Decorative: the agent's title is always next to it.
+ */
+export const CategoryBadge = ({ category, size = 40, iconSize = 21, radius = '11px' }: CategoryBadgeProps) => {
+	const [tint, ink] = categoryTint(category);
+	return (
+		<Box
+			aria-hidden="true"
+			sx={{ flex: 'none', width: size, height: size, display: 'grid', placeItems: 'center', borderRadius: radius, bgcolor: tint, color: ink }}
+		>
+			<CategoryIcon category={category} size={iconSize} />
+		</Box>
+	);
+};
 
