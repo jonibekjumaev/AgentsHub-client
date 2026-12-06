@@ -28,6 +28,7 @@ export const NavLinks = ({ column = false, onNavigate }: { column?: boolean; onN
 						onClick={onNavigate}
 						sx={{
 							fontSize: column ? 15 : 14,
+							whiteSpace: 'nowrap',
 							fontWeight: active ? 700 : 600,
 							color: active ? 'primary.main' : 'body',
 							'&:hover': { color: 'primary.main' },

@@ -9,7 +9,7 @@
 		"likes_other": "layk"
 	},
 	"list": {
-		"searchLabel": "Kreatorlarni qidirish",
+		"searchLabel": "Agent yaratuvchilarni qidirish",
 		"sortLabel": "Saralash",
 		"sort": {
 			"rank": "Reyting boʻyicha",
@@ -21,39 +21,39 @@
 			"views": "Eng koʻp koʻrilgan",
 			"newest": "Eng yangi"
 		},
-		"loading": "Kreatorlar yuklanmoqda…",
-		"errorTitle": "Kreatorlarni yuklab boʻlmadi",
-		"resultsLabel": "Kreatorlar",
-		"results_one": "ta kreator",
-		"results_other": "ta kreator",
+		"loading": "Agent yaratuvchilar yuklanmoqda…",
+		"errorTitle": "Agent yaratuvchilarni yuklab boʻlmadi",
+		"resultsLabel": "Agent yaratuvchilar",
+		"results_one": "ta agent yaratuvchi",
+		"results_other": "ta agent yaratuvchi",
 		"resultsFor": "“{{text}}” boʻyicha",
-		"hiddenEmpty_one": "{{count}} ta kreatorda hali agent yoʻq. Koʻrsatish",
-		"hiddenEmpty_other": "{{count}} ta kreatorda hali agent yoʻq. Koʻrsatish",
+		"hiddenEmpty_one": "{{count}} ta agent yaratuvchining hali agenti yoʻq. Koʻrsatish",
+		"hiddenEmpty_other": "{{count}} ta agent yaratuvchining hali agenti yoʻq. Koʻrsatish",
 		"showing": "{{total}} tadan {{shown}} tasi koʻrsatilmoqda",
 		"showMore_one": "Yana {{count}} tasini koʻrsatish",
 		"showMore_other": "Yana {{count}} tasini koʻrsatish"
 	},
 	"empty": {
-		"noneTitle": "Hali kreatorlar yoʻq",
-		"noneText": "Kreatorlar qoʻshilgach, shu yerda chiqadi.",
-		"noResultsTitle": "Mos kreator topilmadi",
+		"noneTitle": "Hali agent yaratuvchilar yoʻq",
+		"noneText": "Agent yaratuvchilar qoʻshilgach, shu yerda chiqadi.",
+		"noResultsTitle": "Mos agent yaratuvchi topilmadi",
 		"noResultsText": "Qisqaroq yoki boshqacha yozib qidiring.",
 		"clear": "Qidiruvni tozalash",
 		"pageTitle": "Bu sahifa boʻsh",
 		"firstPage": "1-sahifaga oʻtish",
 		"noMatch": {
-			"title": "Mos kreator topilmadi",
-			"text": "Boshqa ism yoki kategoriyani sinab koʻring yoki eʼlon joylang, kreatorlar oʻzlari bogʻlanadi."
+			"title": "Mos agent yaratuvchi topilmadi",
+			"text": "Boshqa ism yoki kategoriyani sinab koʻring yoki buyurtma bering, agent yaratuvchilar oʻzlari bogʻlanadi."
 		},
 		"noFollows": {
 			"title": "Siz hali hech kimni kuzatmayapsiz",
-			"text": "Yangi agentlarini birinchi boʻlib koʻrish uchun kreatorlarni kuzating. Ularning profillari shu yerda toʻplanadi."
+			"text": "Yangi agentlarini birinchi boʻlib koʻrish uchun agent yaratuvchilarni kuzating. Ularning profillari shu yerda toʻplanadi."
 		},
-		"postBrief": "Buning oʻrniga eʼlon joylash",
+		"postBrief": "Buning oʻrniga buyurtma berish",
 		"clearAll": "Barcha filtrlarni tozalash"
 	},
 	"seo": {
-		"title": "AI agent kreatorlari",
+		"title": "AI agent yaratuvchilar",
 		"description": "AiHubsʼda AI agent yaratadigan odamlar va jamoalar, layk va koʻrishlar reytingi bilan.",
 		"paged": "{{title}} — {{page}}-sahifa",
 		"profileTitle": "{{name}} (@{{nick}})",
@@ -84,17 +84,17 @@
 		"tabs": {
 			"label": "Profil boʻlimlari",
 			"agents": "Agentlar",
-			"briefs": "Ochiq eʼlonlar",
+			"briefs": "Ochiq buyurtmalar",
 			"articles": "Maqolalar",
 			"followers": "Kuzatuvchilar",
 			"following": "Kuzatayotganlari"
 		},
 		"workError": "Roʻyxatni yuklab boʻlmadi",
 		"noAgents": "Hali ochiq agentlar yoʻq",
-		"noBriefs": "Ochiq eʼlonlar yoʻq",
+		"noBriefs": "Ochiq buyurtmalar yoʻq",
 		"noArticles": "Hali maqolalar yoʻq",
-		"showMoreBriefs_one": "Yana {{count}} ta eʼlonni koʻrsatish",
-		"showMoreBriefs_other": "Yana {{count}} ta eʼlonni koʻrsatish",
+		"showMoreBriefs_one": "Yana {{count}} ta buyurtmani koʻrsatish",
+		"showMoreBriefs_other": "Yana {{count}} ta buyurtmani koʻrsatish",
 		"showMoreArticles_one": "Yana {{count}} ta maqolani koʻrsatish",
 		"showMoreArticles_other": "Yana {{count}} ta maqolani koʻrsatish",
 		"cardLabel": "{{name}} profili",
@@ -104,13 +104,13 @@
 		"copyFailed": "Nusxalab boʻlmadi. Matnni belgilab, qoʻlda nusxalang.",
 		"sections": {
 			"agents": "@{{nick}} yaratgan va sotayotgan AI agentlar.",
-			"briefs": "@{{nick}} joylagan ochiq eʼlonlar.",
+			"briefs": "@{{nick}} bergan ochiq buyurtmalar.",
 			"articles": "@{{nick}} yozgan qoʻllanma va maqolalar.",
 			"followers": "@{{nick}} ni kuzatayotgan aʼzolar.",
 			"following": "@{{nick}} kuzatayotgan aʼzolar."
 		},
 		"noAgentsText": "@{{nick}} agent joylaganda, u shu yerda chiqadi.",
-		"noBriefsText": "@{{nick}} eʼlon joylaganda, u shu yerda chiqadi.",
+		"noBriefsText": "@{{nick}} buyurtma berganda, u shu yerda chiqadi.",
 		"noArticlesText": "@{{nick}} maqola yozganda, u shu yerda chiqadi.",
 		"agents": {
 			"categoryLabel": "Kategoriya",
@@ -130,10 +130,10 @@
 	},
 	"hero": {
 		"title": "Agent yaratayotgan odamlar bilan tanishing",
-		"text": "Kreatorni nima yaratishiga qarab toping, yangi agentlari uchun kuzating yoki maxsus agent uchun bogʻlaning.",
+		"text": "Agent yaratuvchini nima yasashiga qarab toping, yangi agentlari uchun kuzating yoki maxsus agent uchun bogʻlaning.",
 		"stats": "{{creators}}, {{agents}} joylangan",
-		"creators_one": "{{formatted}} ta kreator",
-		"creators_other": "{{formatted}} ta kreator",
+		"creators_one": "{{formatted}} ta agent yaratuvchi",
+		"creators_other": "{{formatted}} ta agent yaratuvchi",
 		"agents_one": "{{formatted}} ta agent",
 		"agents_other": "{{formatted}} ta agent",
 		"examples": {
@@ -147,19 +147,19 @@
 	},
 	"become": {
 		"title": "AI agent yaratasizmi?",
-		"text": "Kreator profilini yarating, agentlaringizni joylang va layk hamda koʻrishlar bilan reytingda koʻtariling.",
-		"action": "Kreator boʻlish"
+		"text": "Agent yaratuvchi profilini oching, agentlaringizni joylang va layk hamda koʻrishlar bilan reytingda koʻtariling.",
+		"action": "Agent yaratuvchi boʻlish"
 	},
 	"filters": {
 		"buildsFor": "Kim uchun agent yaratadi",
 		"all": "Hammasi",
-		"withAgents": "Faqat agenti bor kreatorlar",
+		"withAgents": "Faqat agenti borlar",
 		"following": "Kuzatilayotganlar",
 		"remove": "Filtrni olib tashlash: {{label}}",
 		"clearAll": "Hammasini tozalash"
 	},
 	"card": {
-		"noBio": "Bu kreator hali oʻzi haqida yozmagan.",
+		"noBio": "Bu agent yaratuvchi hali oʻzi haqida yozmagan.",
 		"agentsBy": "{{name}} agentlari",
 		"seeAll_one": "{{count}} ta agentni koʻrish",
 		"seeAll_other": "Barcha {{count}} ta agentni koʻrish",

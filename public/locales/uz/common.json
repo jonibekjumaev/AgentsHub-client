@@ -17,7 +17,7 @@
 		"end": "Hubs"
 	},
 	"seo": {
-		"description": "AiHubs — AI agentlar marketpleysi. Biznesingiz uchun agent toping yoki eʼlon joylang va kreatorlarning takliflarini oling."
+		"description": "AiHubs — AI agentlar marketpleysi. Biznesingiz uchun agent toping yoki buyurtma bering va agent yaratuvchilarning takliflarini oling."
 	},
 	"a11y": {
 		"skipToContent": "Asosiy qismga oʻtish"
@@ -25,8 +25,8 @@
 	"nav": {
 		"label": "Asosiy menyu",
 		"agents": "Agentlar",
-		"briefs": "Eʼlonlar",
-		"creators": "Kreatorlar",
+		"briefs": "Buyurtmalar",
+		"creators": "Agent yaratuvchilar",
 		"community": "Hamjamiyat",
 		"openMenu": "Menyuni ochish",
 		"closeMenu": "Menyuni yopish",
@@ -54,35 +54,35 @@
 		"faq": "Koʻp soʻraladigan savollar",
 		"about": "Biz haqimizda",
 		"copyright": "© {{year}} AiHubs",
-		"prices": "Narxlar USD yoki soʻmda, har bir kreator belgilaganidek.",
-		"tagline": "Bizneslar AI agent topadigan, kreatorlar ularni yaratadigan joy.",
+		"prices": "Narxlar USD yoki soʻmda, har bir agent yaratuvchi belgilaganidek.",
+		"tagline": "Bizneslar AI agent topadigan, agent yaratuvchilar ularni yasaydigan joy.",
 		"founder": "Asoschi",
 		"contact": "Aloqa",
 		"email": "Email",
 		"columns": {
 			"marketplace": "Marketplace",
-			"creators": "Kreatorlar uchun",
+			"creators": "Agent yaratuvchilar uchun",
 			"company": "Kompaniya"
 		},
 		"categories": "Kategoriyalar",
 		"sell": "Agentingizni soting",
-		"answerBriefs": "Eʼlonlarga javob berish",
+		"answerBriefs": "Buyurtmalarga javob berish",
 		"ranking": "Reyting qanday ishlaydi"
 	},
 	"dashboardNav": {
 		"label": "Boshqaruv paneli",
 		"titles": {
-			"CREATOR": "Kreator",
+			"CREATOR": "Agent yaratuvchi",
 			"USER": "Mening hisobim",
 			"ADMIN": "Admin"
 		},
 		"overview": "Umumiy koʻrinish",
 		"myAgents": "Mening agentlarim",
-		"myBriefs": "Mening eʼlonlarim",
+		"myBriefs": "Mening buyurtmalarim",
 		"articles": "Maqolalar",
 		"conversations": "Suhbatlar",
 		"favorites": "Sevimlilar",
-		"savedBriefs": "Saqlangan eʼlonlar",
+		"savedBriefs": "Saqlangan buyurtmalar",
 		"myOffers": "Mening takliflarim",
 		"invites": "Chaqiruvlar",
 		"messages": "Xabarlar",
@@ -94,7 +94,7 @@
 		"settings": "Profil sozlamalari",
 		"members": "Aʼzolar",
 		"agents": "Agentlar",
-		"briefs": "Eʼlonlar",
+		"briefs": "Buyurtmalar",
 		"groups": {
 			"workspace": "Ish maydoni",
 			"library": "Kutubxona",
@@ -178,7 +178,7 @@
 		},
 		"MemberType": {
 			"USER": "Foydalanuvchi",
-			"CREATOR": "Kreator",
+			"CREATOR": "Agent yaratuvchi",
 			"ADMIN": "Admin"
 		}
 	},
@@ -200,11 +200,11 @@
 		"unread_other": "Oʻqilmagan ({{count}})",
 		"unreadMark": "(oʻqilmagan)",
 		"type": {
-			"OFFER_RECEIVED": "«{{title}}» eʼloniga taklif yubordi",
-			"OFFER_WITHDRAWN": "«{{title}}» eʼlonidagi taklifini qaytarib oldi",
-			"OFFER_ACCEPTED": "«{{title}}» eʼlonidagi taklifingizni qabul qildi",
-			"OFFER_DECLINED": "«{{title}}» eʼlonidagi taklifingizni rad etdi",
-			"INVITE": "sizni «{{title}}» eʼloniga taklif yuborishga chaqirdi",
+			"OFFER_RECEIVED": "«{{title}}» buyurtmasiga taklif yubordi",
+			"OFFER_WITHDRAWN": "«{{title}}» buyurtmasidagi taklifini qaytarib oldi",
+			"OFFER_ACCEPTED": "«{{title}}» buyurtmasidagi taklifingizni qabul qildi",
+			"OFFER_DECLINED": "«{{title}}» buyurtmasidagi taklifingizni rad etdi",
+			"INVITE": "sizni «{{title}}» buyurtmasiga taklif yuborishga chaqirdi",
 			"COMMENT": "«{{title}}»ga izoh qoldirdi",
 			"COMMENT_PROFILE": "profilingizga izoh qoldirdi",
 			"FOLLOW": "sizga obuna boʻldi",
@@ -236,8 +236,8 @@
 		"searchOnly": "Eng yaqin natijalar:",
 		"noPicks": "Mos agent topilmadi. Muammoni boshqacha soʻzlar bilan yozib koʻring.",
 		"seeAll": "Barcha natijalar",
-		"briefIntro": "Hozircha mos agent yoʻq. Buni eʼlon sifatida joylang, creatorlar sizga taklif yuborishadi.",
-		"postBrief": "Buni eʼlon sifatida joylash",
+		"briefIntro": "Hozircha mos agent yoʻq. Shu boʻyicha buyurtma bering, agent yaratuvchilar sizga taklif yuborishadi.",
+		"postBrief": "Shu boʻyicha buyurtma berish",
 		"supportIntro": "Bunga inson yordam bera oladi. AiHubs supportga yozing:",
 		"supportSubject": "AiHubs support",
 		"supportBody": "AI yordamchiga bergan savolim: {{question}}",
@@ -293,7 +293,7 @@
 				"failed": "Qoralama yozishda xatolik yuz berdi. Qayta urinib koʻring."
 			},
 			"brief": {
-				"teaser": "Muammoingizni oʻz soʻzlaringiz bilan ayting, u creatorlar tushunadigan aniq eʼlon yozib beradi.",
+				"teaser": "Muammoingizni oʻz soʻzlaringiz bilan ayting, u agent yaratuvchilar tushunadigan aniq buyurtma yozib beradi.",
 				"notesLabel": "Sizga nima kerak? Oʻz soʻzlaringiz bilan yozing",
 				"notesHint": "Bir necha gap yetarli: nimaga vaqtingiz ketyapti, qaysi vositalardan foydalanasiz, agent nima qilishi kerak.",
 				"placeholder": "Masalan: Tort buyurtmalarini Telegramʼda olamiz, baʼzilari yoʻqolib ketadi. Mijozlarga javob beradigan va buyurtmalarni Google Sheetʼga yozadigan narsa kerak."

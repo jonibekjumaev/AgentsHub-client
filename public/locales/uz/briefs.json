@@ -1,17 +1,17 @@
 {
 	"list": {
-		"post": "Eʼlon joylash",
-		"tabsLabel": "Eʼlon holati",
+		"post": "Buyurtma berish",
+		"tabsLabel": "Buyurtma holati",
 		"tabs": {
 			"open": "Ochiq",
 			"closed": "Yopilgan"
 		},
-		"searchLabel": "Eʼlonlarni qidirish",
+		"searchLabel": "Buyurtmalarni qidirish",
 		"sortLabel": "Saralash",
 		"categoriesLabel": "Kategoriyalar",
-		"loading": "Eʼlonlar yuklanmoqda…",
-		"errorTitle": "Eʼlonlarni yuklab boʻlmadi",
-		"resultsLabel": "Eʼlonlar"
+		"loading": "Buyurtmalar yuklanmoqda…",
+		"errorTitle": "Buyurtmalarni yuklab boʻlmadi",
+		"resultsLabel": "Buyurtmalar"
 	},
 	"empty": {
 		"pageTitle": "Bu sahifa boʻsh",
@@ -34,16 +34,16 @@
 	},
 	"closedOn": "{{date}} da yopilgan",
 	"seo": {
-		"title": "Eʼlonlar: AI agent qidirayotgan bizneslar",
+		"title": "Buyurtmalar: AI agent qidirayotgan bizneslar",
 		"description": "Bizneslar oʻzlariga kerakli AI agentni byudjet va muddati bilan tasvirlaydi. Savol bering va toʻgʻridan-toʻgʻri bogʻlaning.",
-		"categoryTitle": "{{category}} eʼlonlari",
+		"categoryTitle": "{{category}} buyurtmalari",
 		"categoryDescription": "{{category}} AI agentlarini qidirayotgan bizneslar. Byudjetlar USD yoki soʻmda, savollar ochiq.",
 		"closed": "Yopilgan: {{title}}",
 		"paged": "{{title}} — {{page}}-sahifa"
 	},
 	"detail": {
 		"breadcrumb": "Joylashuv",
-		"errorTitle": "Bu eʼlonni yuklab boʻlmadi",
+		"errorTitle": "Bu buyurtmani yuklab boʻlmadi",
 		"posted": "{{date}} da joylangan",
 		"budget": "Byudjet",
 		"deadline": "Muddat",
@@ -51,9 +51,9 @@
 		"deadlinePassed": "Muddat oʻtib ketgan.",
 		"postedBy": "Muallif",
 		"profile": "@{{nick}} profili",
-		"authorBriefs_one": "{{count}} ta eʼlon",
-		"authorBriefs_other": "{{count}} ta eʼlon",
-		"closedComments": "Bu eʼlon yopilgan. Savollarni oʻqish mumkin, lekin yangisini qoʻshib boʻlmaydi.",
+		"authorBriefs_one": "{{count}} ta buyurtma",
+		"authorBriefs_other": "{{count}} ta buyurtma",
+		"closedComments": "Bu buyurtma yopilgan. Savollarni oʻqish mumkin, lekin yangisini qoʻshib boʻlmaydi.",
 		"commentPlaceholder": "Koʻlam, vositalar yoki muddat haqida soʻrang. Narx haqidagi gaplarni toʻgʻridan-toʻgʻri aloqaga qoldiring.",
 		"contacts": {
 			"title": "Toʻgʻridan-toʻgʻri bogʻlanish",
@@ -69,17 +69,17 @@
 		}
 	},
 	"mine": {
-		"title": "Mening eʼlonlarim",
-		"subtitle": "Nima kerakligini yozing, kreatorlar oʻzlari sizga murojaat qiladi.",
-		"loading": "Eʼlonlaringiz yuklanmoqda…",
-		"errorTitle": "Eʼlonlaringizni yuklab boʻlmadi",
-		"tabsLabel": "Eʼlon holati",
+		"title": "Mening buyurtmalarim",
+		"subtitle": "Nima kerakligini yozing, agent yaratuvchilar oʻzlari sizga murojaat qiladi.",
+		"loading": "Buyurtmalaringiz yuklanmoqda…",
+		"errorTitle": "Buyurtmalaringizni yuklab boʻlmadi",
+		"tabsLabel": "Buyurtma holati",
 		"tabs": {
 			"all": "Hammasi",
 			"open": "Ochiq",
 			"closed": "Yopilgan"
 		},
-		"listLabel": "Eʼlonlaringiz",
+		"listLabel": "Buyurtmalaringiz",
 		"deadlineWas": "Muddat {{date}} edi",
 		"reopenHint": "Muddat oʻtib ketgan. Qayta ochish uchun yangi sana belgilang.",
 		"actions": {
@@ -98,12 +98,12 @@
 			"delete": "“{{title}}” oʻchirildi."
 		},
 		"errors": {
-			"changed": "Bu eʼlon shu orada oʻzgartirilgan yoki oʻchirilgan. Roʻyxat qayta yuklandi."
+			"changed": "Bu buyurtma shu orada oʻzgartirilgan yoki oʻchirilgan. Roʻyxat qayta yuklandi."
 		},
 		"confirmDelete": {
 			"title": "“{{title}}” oʻchirilsinmi?",
-			"text": "Buni qaytarib boʻlmaydi: eʼlon va uning sahifasi hamma uchun yoʻqoladi. Takliflarni toʻxtatish uchun uni yoping.",
-			"confirm": "Eʼlonni oʻchirish"
+			"text": "Buni qaytarib boʻlmaydi: buyurtma va uning sahifasi hamma uchun yoʻqoladi. Takliflarni toʻxtatish uchun uni yoping.",
+			"confirm": "Buyurtmani oʻchirish"
 		},
 		"reopen": {
 			"title": "“{{title}}” ni qayta ochish",
@@ -113,27 +113,27 @@
 			"withoutDeadline": "Muddatsiz qayta ochish"
 		},
 		"empty": {
-			"title": "Birinchi eʼloningizni joylang",
-			"text": "Vazifa, ishlatadigan vositalaringiz va hajmni yozing. Kreatorlar izohlarda javob beradi va sizga bogʻlanadi.",
-			"action": "Eʼlon joylash"
+			"title": "Birinchi buyurtmangizni bering",
+			"text": "Vazifa, ishlatadigan vositalaringiz va hajmni yozing. Agent yaratuvchilar izohlarda javob beradi va sizga bogʻlanadi.",
+			"action": "Buyurtma berish"
 		},
 		"emptyTab": {
-			"all": "Eʼlonlar yoʻq",
-			"open": "Ochiq eʼlonlar yoʻq",
-			"closed": "Yopilgan eʼlonlar yoʻq",
-			"action": "Barcha eʼlonlarni koʻrsatish"
+			"all": "Buyurtmalar yoʻq",
+			"open": "Ochiq buyurtmalar yoʻq",
+			"closed": "Yopilgan buyurtmalar yoʻq",
+			"action": "Barcha buyurtmalarni koʻrsatish"
 		},
-		"note": "Yopilgan eʼlonlar izohlari bilan ochiq koʻrinib turadi, lekin yangi savol qabul qilmaydi. Oʻchirilgan eʼlon butunlay yoʻqoladi."
+		"note": "Yopilgan buyurtmalar izohlari bilan ochiq koʻrinib turadi, lekin yangi savol qabul qilmaydi. Oʻchirilgan buyurtma butunlay yoʻqoladi."
 	},
 	"form": {
-		"newTitle": "Eʼlon joylash",
-		"newCrumb": "Yangi eʼlon",
-		"newSubtitle": "Kreatorlarga nima kerakligini ayting. Yaxshi eʼlonlar bir kun ichida javob oladi.",
+		"newTitle": "Buyurtma berish",
+		"newCrumb": "Yangi buyurtma",
+		"newSubtitle": "Agent yaratuvchilarga nima kerakligini ayting. Yaxshi buyurtmalar bir kun ichida javob oladi.",
 		"editTitle": "“{{title}}” ni tahrirlash",
 		"editSubtitle": "Oʻzgarishlar ochiq sahifada darhol koʻrinadi.",
-		"loading": "Eʼlon yuklanmoqda…",
-		"backToList": "Mening eʼlonlarimga qaytish",
-		"closedNote": "Bu eʼlon yopilgan. Uni tahrirlash mumkin; yangi savollar uchun Mening eʼlonlarim sahifasida qayta oching.",
+		"loading": "Buyurtma yuklanmoqda…",
+		"backToList": "Mening buyurtmalarimga qaytish",
+		"closedNote": "Bu buyurtma yopilgan. Uni tahrirlash mumkin; yangi savollar uchun Mening buyurtmalarim sahifasida qayta oching.",
 		"optional": "(ixtiyoriy)",
 		"title": {
 			"label": "Sarlavha",
@@ -154,20 +154,20 @@
 		},
 		"deadline": {
 			"label": "Muddat (ixtiyoriy)",
-			"hint": "Bugun yoki keyingi sana. Muddat oʻtsa ham, siz yopmaguningizcha eʼlon ochiq qoladi."
+			"hint": "Bugun yoki keyingi sana. Muddat oʻtsa ham, siz yopmaguningizcha buyurtma ochiq qoladi."
 		},
-		"publicNote": "Eʼloningiz hammaga koʻrinadi. Kontaktlaringiz faqat tizimga kirgan aʼzolarga koʻrsatiladi.",
-		"submitCreate": "Eʼlonni joylash",
+		"publicNote": "Buyurtmangiz hammaga koʻrinadi. Kontaktlaringiz faqat tizimga kirgan aʼzolarga koʻrsatiladi.",
+		"submitCreate": "Buyurtmani yuborish",
 		"submitEdit": "Oʻzgarishlarni saqlash",
 		"created": "“{{title}}” joylandi.",
 		"saved": "“{{title}}” saqlandi.",
 		"leave": "Saqlanmagan oʻzgarishlar bor. Sahifadan chiqasizmi?",
 		"tips": {
-			"title": "Yaxshi eʼlon qanday boʻladi",
+			"title": "Yaxshi buyurtma qanday boʻladi",
 			"task": "Texnologiyani emas, vazifani yozing. “Telegramʼdan buyurtma qabul qilish” “GPT bot yasash”dan yaxshiroq.",
 			"tools": "Ishlatayotgan vositalaringizni ayting: Google Sheets, Telegram, 1C, Instagram.",
 			"numbers": "Raqamlar bering: kuniga nechta xabar, buyurtma yoki fayl.",
-			"lifecycle": "Kreator topgach eʼlonni yopishingiz, koʻproq taklif kerak boʻlsa keyin qayta ochishingiz mumkin."
+			"lifecycle": "Agent yaratuvchi topgach buyurtmani yopishingiz, koʻproq taklif kerak boʻlsa keyin qayta ochishingiz mumkin."
 		},
 		"errors": {
 			"titleRequired": "Sarlavha kiriting.",
@@ -179,9 +179,9 @@
 			"budgetPositive": "Byudjet 0 dan katta boʻlishi kerak.",
 			"deadlineFuture": "Bugungi yoki keyingi sanani tanlang.",
 			"server": "Bu maydonni tekshiring.",
-			"gone": "Bu eʼlon oʻchirilgan yoki endi sizniki emas.",
-			"saveFailed": "Eʼlon saqlanmadi",
-			"loadFailed": "Eʼlonni yuklab boʻlmadi",
+			"gone": "Bu buyurtma oʻchirilgan yoki endi sizniki emas.",
+			"saveFailed": "Buyurtma saqlanmadi",
+			"loadFailed": "Buyurtmani yuklab boʻlmadi",
 			"budgetWhole": "Soʻmni tiyinsiz, butun son bilan yozing."
 		}
 	},
@@ -207,10 +207,10 @@
 			}
 		},
 		"live": {
-			"openOnly_one": "Hozir {{formatted}} ta eʼlon ochiq",
-			"openOnly_other": "Hozir {{formatted}} ta eʼlon ochiq",
-			"withBudget_one": "Hozir {{formatted}} ta eʼlon ochiq, koʻrsatilgan budjetlar jami {{budget}}",
-			"withBudget_other": "Hozir {{formatted}} ta eʼlon ochiq, koʻrsatilgan budjetlar jami {{budget}}"
+			"openOnly_one": "Hozir {{formatted}} ta buyurtma ochiq",
+			"openOnly_other": "Hozir {{formatted}} ta buyurtma ochiq",
+			"withBudget_one": "Hozir {{formatted}} ta buyurtma ochiq, koʻrsatilgan budjetlar jami {{budget}}",
+			"withBudget_other": "Hozir {{formatted}} ta buyurtma ochiq, koʻrsatilgan budjetlar jami {{budget}}"
 		},
 		"filters": {
 			"all": "Hammasi",
@@ -231,14 +231,14 @@
 			"discussed": "Eng koʻp muhokama qilingan"
 		},
 		"results": {
-			"open_one": "ta ochiq eʼlon",
-			"open_other": "ta ochiq eʼlon",
-			"closed_one": "ta yopilgan eʼlon",
-			"closed_other": "ta yopilgan eʼlon",
+			"open_one": "ta ochiq buyurtma",
+			"open_other": "ta ochiq buyurtma",
+			"closed_one": "ta yopilgan buyurtma",
+			"closed_other": "ta yopilgan buyurtma",
 			"for": "“{{text}}” boʻyicha"
 		},
-		"hiddenPast_one": "{{count}} ta eʼlonning muddati oʻtgan. Koʻrsatish",
-		"hiddenPast_other": "{{count}} ta eʼlonning muddati oʻtgan. Koʻrsatish",
+		"hiddenPast_one": "{{count}} ta buyurtmaning muddati oʻtgan. Koʻrsatish",
+		"hiddenPast_other": "{{count}} ta buyurtmaning muddati oʻtgan. Koʻrsatish",
 		"status": {
 			"past": "Muddati oʻtgan"
 		},
@@ -260,33 +260,33 @@
 			"count_other": "{{formatted}} ta savol"
 		},
 		"contactAfterSignIn": "Kirgandan soʻng bogʻlanish",
-		"view": "Eʼlonni koʻrish",
+		"view": "Buyurtmani koʻrish",
 		"cta": {
 			"title": "Agent yaratish kerakmi?",
-			"text": "Vazifani eʼlonda tasvirlang. Maxsus agent yaratadigan kreatorlar uni bugunoq koʻradi."
+			"text": "Vazifani buyurtmada tasvirlang. Agent yaratuvchilar uni bugunoq koʻradi."
 		},
 		"showing": "{{total}} tadan {{shown}} tasi koʻrsatilmoqda",
 		"showMore_one": "Yana {{count}} tasini koʻrsatish",
 		"showMore_other": "Yana {{count}} tasini koʻrsatish",
 		"empty": {
 			"noMatch": {
-				"title": "Mos eʼlon topilmadi",
-				"text": "Qidiruvni kengaytirish uchun filtrni olib tashlang yoki eʼlonni oʻzingiz joylang."
+				"title": "Mos buyurtma topilmadi",
+				"text": "Qidiruvni kengaytirish uchun filtrni olib tashlang yoki buyurtmani oʻzingiz bering."
 			},
 			"open": {
-				"title": "Hali ochiq eʼlonlar yoʻq",
+				"title": "Hali ochiq buyurtmalar yoʻq",
 				"text": "Biznes oʻziga nima kerakligini joylasa, u shu yerda chiqadi."
 			},
 			"closed": {
-				"title": "Hali yopilgan eʼlonlar yoʻq",
-				"text": "Biznes kreator tanlab, eʼlonini yopsa, u shu yerda chiqadi."
+				"title": "Hali yopilgan buyurtmalar yoʻq",
+				"text": "Biznes agent yaratuvchini tanlab, buyurtmasini yopsa, u shu yerda chiqadi."
 			},
-			"briefFor": "“{{text}}” uchun eʼlon joylash",
+			"briefFor": "“{{text}}” uchun buyurtma berish",
 			"clearAll": "Barcha filtrlarni tozalash"
 		}
 	},
 	"save": {
-		"save": "Eʼlonni saqlash: {{title}}",
+		"save": "Buyurtmani saqlash: {{title}}",
 		"unsave": "Saqlanganlardan olib tashlash: {{title}}",
 		"label": "Saqlash",
 		"savedLabel": "Saqlangan"

@@ -1,7 +1,7 @@
 {
 	"inbox": {
 		"title": "Xabarlar",
-		"subtitle": "Eʼlonlardagi takliflar boʻyicha suhbatlar.",
+		"subtitle": "Buyurtmalardagi takliflar boʻyicha suhbatlar.",
 		"listLabel": "Suhbatlar",
 		"you": "Siz:",
 		"noMessages": "Hali xabar yoʻq",
@@ -9,8 +9,8 @@
 		"unread_other": "{{count}} ta oʻqilmagan xabar",
 		"errorTitle": "Suhbatlarni yuklab boʻlmadi",
 		"emptyTitle": "Hali suhbat yoʻq",
-		"emptyTextCreator": "Eʼlon egasi taklifingiz boʻyicha yozsa, suhbat shu yerda chiqadi.",
-		"emptyTextUser": "Eʼlonlaringizdagi taklifdan suhbat oching.",
+		"emptyTextCreator": "Buyurtma egasi taklifingiz boʻyicha yozsa, suhbat shu yerda chiqadi.",
+		"emptyTextUser": "Buyurtmalaringizdagi taklifdan suhbat oching.",
 		"pick": "Oʻqish uchun suhbatni tanlang."
 	},
 	"thread": {

@@ -24,16 +24,16 @@
 		"contacts": "Kontaktlar",
 		"joined": "Qoʻshilgan",
 		"agent": "Agent",
-		"creator": "Kreator",
+		"creator": "Agent yaratuvchi",
 		"category": "Kategoriya",
 		"stats": "Layk · koʻrish",
 		"updated": "Yangilangan",
-		"brief": "Eʼlon",
+		"brief": "Buyurtma",
 		"author": "Muallif",
 		"deadline": "Muddat",
 		"created": "Yaratilgan",
 		"article": "Maqola",
-		"owner": "Eʼlon egasi",
+		"owner": "Buyurtma egasi",
 		"offer": "Taklif",
 		"chat": "Suhbat",
 		"lastMessage": "Oxirgi xabar"
@@ -91,8 +91,8 @@
 		"subtitle": "Barcha agentlar, toʻxtatilgan va oʻchirilganlari bilan."
 	},
 	"briefs": {
-		"title": "Eʼlonlar",
-		"subtitle": "Barcha eʼlonlar. Muddati oʻtgan eʼlon qayta ochilsa, muddati olib tashlanadi."
+		"title": "Buyurtmalar",
+		"subtitle": "Barcha buyurtmalar. Muddati oʻtgan buyurtma qayta ochilsa, muddati olib tashlanadi."
 	},
 	"articles": {
 		"title": "Maqolalar",
@@ -111,7 +111,7 @@
 	"conversations": {
 		"title": "Suhbatlar",
 		"subtitle": "Takliflar boʻyicha suhbatlar. Kim va qachon yozganini koʻrasiz, xabarlarning oʻzini hech qachon. Yangi xabarlarni toʻxtatish uchun suhbatni bloklang.",
-		"deletedBrief": "Oʻchirilgan eʼlon",
+		"deletedBrief": "Oʻchirilgan buyurtma",
 		"noMessages": "Hali xabar yoʻq"
 	}
 }

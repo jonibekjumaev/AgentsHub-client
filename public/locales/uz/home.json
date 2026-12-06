@@ -1,16 +1,16 @@
 {
 	"seo": {
 		"title": "AiHubs — biznesingiz uchun AI agentlar",
-		"description": "Mustaqil kreatorlarning tayyor AI agentlarini koʻring yoki eʼlon joylang va kreatorlar oʻzlari murojaat qilsin. Narxlar USD yoki soʻmda."
+		"description": "Mustaqil agent yaratuvchilarning tayyor AI agentlarini koʻring yoki buyurtma bering va ular oʻzlari murojaat qilsin. Narxlar USD yoki soʻmda."
 	},
 	"hero": {
 		"eyebrow": "Marketplace for AI agents",
 		"title": "Biznesingizni <accent>AI agentlar</accent> bilan rivojlantiring va avtomatlashtiring.",
-		"text": "Tayyor AI agentlarni oling — yoki eʼlon joylang, kreatorlar yaratib berishadi.",
+		"text": "Tayyor AI agentlarni oling — yoki buyurtma bering, agent yaratuvchilar yasab berishadi.",
 		"searchLabel": "Agentlarni qidirish",
 		"searchPlaceholder": "Agentingiz nima qilishi kerak?",
 		"search": "Agentlarni qidirish",
-		"postBrief": "Eʼlon joylash",
+		"postBrief": "Buyurtma berish",
 		"sell": "Agentingizni soting",
 		"samplesLabel": "Ishlayotgan agentlar namunasi",
 		"caption": "AiHubs agentlari bajara oladigan vazifalar namunasi",
@@ -51,7 +51,7 @@
 			"shop": {
 				"name": "E-commerce agent",
 				"output": "900 ta xaridorga mahsulot tavsiya qildi",
-				"metricLabel": "Oʻrtacha buyurtma",
+				"metricLabel": "Oʻrtacha chek",
 				"metricValue": "+14%"
 			},
 			"scheduler": {
@@ -97,9 +97,9 @@
 	},
 	"categories": {
 		"title": "Vositadan emas, vazifadan boshlang",
-		"text": "Nima qilish kerakligini tanlang. Bu kategoriyalar agentlar va eʼlonlar uchun bir xil.",
+		"text": "Nima qilish kerakligini tanlang. Bu kategoriyalar agentlar va buyurtmalar uchun bir xil.",
 		"listLabel": "Agent kategoriyalari",
-		"postBrief": "Buning uchun eʼlon joylang",
+		"postBrief": "Buning uchun buyurtma bering",
 		"items": {
 			"CUSTOMER_SUPPORT": "Mijozlarga kecha-kunduz javob bering.",
 			"SALES": "Lid toping va oʻz vaqtida bogʻlaning.",
@@ -135,13 +135,13 @@
 	},
 	"briefs": {
 		"title": "Bizneslar soʻrayapti",
-		"all": "Barcha eʼlonlar",
+		"all": "Barcha buyurtmalar",
 		"open": "Ochiq",
 		"noComments": "Hali izoh yoʻq",
-		"listLabel": "Ochiq eʼlonlar",
+		"listLabel": "Ochiq buyurtmalar",
 		"invite": {
 			"title": "Sizga ham agent kerakmi?",
-			"text": "Vazifani eʼlonda yozing — kreatorlar uni bugunoq koʻradi."
+			"text": "Vazifani buyurtmada yozing — agent yaratuvchilar uni bugunoq koʻradi."
 		}
 	},
 	"how": {
@@ -153,27 +153,27 @@
 				"text": "Kategoriya, narx turi va teglar boʻyicha saralang."
 			},
 			"step2": {
-				"title": "Mosi yoʻqmi? Eʼlon joylang",
+				"title": "Mosi yoʻqmi? Buyurtma bering",
 				"text": "Ehtiyojni yozing. Byudjet va muddat ixtiyoriy."
 			},
 			"step3": {
-				"title": "Kreator bilan bogʻlaning",
+				"title": "Agent yaratuvchi bilan bogʻlaning",
 				"text": "Tafsilotlarni email yoki Telegram orqali kelishing."
 			},
 			"cta": {
 				"primary": "Agentlarni koʻrish",
-				"secondary": "Eʼlon joylash",
+				"secondary": "Buyurtma berish",
 				"note": "Roʻyxatdan oʻtish bepul."
 			}
 		},
 		"creator": {
-			"title": "Kreatorlar uchun",
+			"title": "Agent yaratuvchilar uchun",
 			"step1": {
 				"title": "Agentingizni joylang",
 				"text": "Aniq tavsif, demo havola va narx qoʻshing."
 			},
 			"step2": {
-				"title": "Ochiq eʼlonlarga javob bering",
+				"title": "Ochiq buyurtmalarga javob bering",
 				"text": "Izohlarda savol bering, keyin bogʻlaning."
 			},
 			"step3": {
@@ -182,38 +182,38 @@
 			},
 			"cta": {
 				"primary": "Agentingizni soting",
-				"secondary": "Ochiq eʼlonlar",
+				"secondary": "Ochiq buyurtmalar",
 				"note": "Joylash bepul."
 			}
 		},
 		"sidesLabel": "Tomoningizni tanlang"
 	},
 	"cta": {
-		"title": "Kreatorlarga nima yaratishni ayting.",
-		"text": "Ikki daqiqada eʼlon joylang — kreatorlar bugunoq koʻradi. Agent yaratib boʻlganmisiz? Joylang va topilsin.",
-		"action": "Eʼlon joylash"
+		"title": "Agent yaratuvchilarga nima kerakligini ayting.",
+		"text": "Ikki daqiqada buyurtma bering — agent yaratuvchilar bugunoq koʻradi. Agent yaratib boʻlganmisiz? Joylang va topilsin.",
+		"action": "Buyurtma berish"
 	},
 	"sellAgent": "Agentingizni soting",
 	"faq": {
 		"title": "Yaxshi savollar",
-		"text": "Bu yerda javob yoʻqmi? Hamjamiyatda soʻrang — kreatorlar va bizneslar javob beradi.",
+		"text": "Bu yerda javob yoʻqmi? Hamjamiyatda soʻrang — agent yaratuvchilar va bizneslar javob beradi.",
 		"community": "Hamjamiyatga oʻtish",
 		"items": {
 			"pricing": {
 				"q": "Narxlar qanday ishlaydi?",
-				"a": "Har bir agent bepul, bir martalik, oylik yoki kelishilgan, kreator belgilaganidek USD yoki soʻmda. Yakuniy tafsilotlarni kreator bilan toʻgʻridan-toʻgʻri kelishasiz."
+				"a": "Har bir agent bepul, bir martalik, oylik yoki kelishilgan, agent yaratuvchi belgilaganidek USD yoki soʻmda. Yakuniy tafsilotlarni agent yaratuvchi bilan toʻgʻridan-toʻgʻri kelishasiz."
 			},
 			"contacts": {
 				"q": "Email va Telegramni kim koʻradi?",
 				"a": "Faqat tizimga kirgan aʼzolar. Kirmagan mehmonlar kontaktlaringizni hech qachon koʻrmaydi."
 			},
 			"ranking": {
-				"q": "Agentlar va kreatorlar qanday baholanadi?",
+				"q": "Agentlar va agent yaratuvchilar qanday baholanadi?",
 				"a": "Har kecha, boshqa aʼzolarning layk va koʻrishlari boʻyicha. Koʻproq agent joylash sizni yuqoriga koʻtarmaydi."
 			},
 			"brief": {
-				"q": "Eʼlon nima?",
-				"a": "Sizga kerak boʻlgan agentning qisqa tavsifi. Byudjet va muddat ixtiyoriy, kreatorlar izohlarda savol beradi."
+				"q": "Buyurtma nima?",
+				"a": "Sizga kerak boʻlgan agentning qisqa tavsifi. Byudjet va muddat ixtiyoriy, agent yaratuvchilar izohlarda savol beradi."
 			},
 			"sell": {
 				"q": "Oʻz agentimni sotsam boʻladimi?",

@@ -48,18 +48,18 @@
 		"pageTitle": "Bu sahifa boʻsh",
 		"firstPage": "Birinchi sahifaga oʻtish",
 		"title": "Bu ishni qiladigan agent hali yoʻq",
-		"text": "Qidiruvni kengaytirish uchun filtrni olib tashlang yoki eʼlon joylang — kreatorlar siz uchun yaratadi.",
-		"briefFor": "“{{text}}” uchun eʼlon joylash",
+		"text": "Qidiruvni kengaytirish uchun filtrni olib tashlang yoki buyurtma bering — agent yaratuvchilar siz uchun yasab berishadi.",
+		"briefFor": "“{{text}}” uchun buyurtma berish",
 		"clearAll": "Barcha filtrlarni tozalash"
 	},
 	"briefCta": {
 		"title": "Mos kelmadimi?",
-		"text": "Eʼlon joylang — maxsus agent yaratadigan kreatorlar uni bugunoq koʻradi.",
-		"action": "Eʼlon joylash"
+		"text": "Buyurtma bering — agent yaratuvchilar uni bugunoq koʻradi.",
+		"action": "Buyurtma berish"
 	},
 	"seo": {
 		"title": "AI agentlar",
-		"description": "Mustaqil kreatorlarning tayyor AI agentlarini koʻring: mijozlarni qoʻllab-quvvatlash, savdo, marketing, kontent va boshqalar. Narxlar USD yoki soʻmda.",
+		"description": "Mustaqil agent yaratuvchilarning tayyor AI agentlarini koʻring: mijozlarni qoʻllab-quvvatlash, savdo, marketing, kontent va boshqalar. Narxlar USD yoki soʻmda.",
 		"categoryTitle": "{{category}} boʻyicha AI agentlar",
 		"categoryDescription": "{{category}} kategoriyasidagi tayyor AI agentlar. Narx, like va koʻrishlar sonini solishtiring.",
 		"paged": "{{title}} — {{page}}-sahifa"
@@ -74,7 +74,7 @@
 			"FREE": "Bepul foydalanish",
 			"ONE_TIME": "Bir martalik toʻlov · {{currency}}",
 			"SUBSCRIPTION": "Obuna · har oy toʻlanadi · {{currency}}",
-			"CUSTOM": "Narx kelishiladi — kreator bilan bogʻlaning"
+			"CUSTOM": "Narx kelishiladi — agent yaratuvchi bilan bogʻlaning"
 		},
 		"demo": "Jonli demoni ochish",
 		"newTab": "(yangi oynada ochiladi)",
@@ -83,7 +83,7 @@
 		"views_one": "{{formatted}} marta koʻrilgan",
 		"views_other": "{{formatted}} marta koʻrilgan",
 		"creator": {
-			"title": "Kreator",
+			"title": "Agent yaratuvchi",
 			"agents_one": "{{count}} ta agent",
 			"agents_other": "{{count}} ta agent",
 			"followers_one": "{{count}} ta obunachi",
@@ -92,13 +92,13 @@
 		},
 		"contacts": {
 			"guestTitle": "Kontaktlar faqat aʼzolar uchun",
-			"guestText": "Bu kreatorning email va Telegram manzilini koʻrish uchun tizimga kiring. Bu kreatorlarni spamdan himoya qiladi.",
+			"guestText": "Bu agent yaratuvchining email va Telegram manzilini koʻrish uchun tizimga kiring. Bu ularni spamdan himoya qiladi.",
 			"login": "Bogʻlanish uchun kirish",
 			"loading": "Kontaktlar yuklanmoqda…",
 			"email": "Email",
 			"telegram": "Telegram",
 			"visible": "Tizimga kirganingiz uchun koʻrinmoqda.",
-			"none": "Bu kreator hali kontakt maʼlumotlarini qoʻshmagan.",
+			"none": "Bu agent yaratuvchi hali kontakt maʼlumotlarini qoʻshmagan.",
 			"error": "Kontaktlarni yuklab boʻlmadi"
 		},
 		"moreFrom": "@{{nick}} ning boshqa agentlari",
@@ -122,7 +122,7 @@
 		"previewTitle": "Agent nomi",
 		"submitCreate": "Agentni joylash",
 		"submitEdit": "Oʻzgarishlarni saqlash",
-		"publishNote": "Yangi agentlar joylangan zahoti qidiruvda chiqadi. Eʼlonni istalgan vaqt Mening agentlarim boʻlimidan toʻxtatib qoʻyish mumkin.",
+		"publishNote": "Yangi agentlar joylangan zahoti qidiruvda chiqadi. Agentni istalgan vaqt Mening agentlarim boʻlimidan toʻxtatib qoʻyish mumkin.",
 		"created": "“{{title}}” joylandi.",
 		"saved": "“{{title}}” dagi oʻzgarishlar saqlandi.",
 		"leave": "Saqlanmagan oʻzgarishlar bor. Sahifadan chiqib ketsangiz, ular yoʻqoladi. Chiqasizmi?",

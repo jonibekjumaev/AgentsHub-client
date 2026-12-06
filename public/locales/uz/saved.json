@@ -15,10 +15,10 @@
 		"emptyText": "Ochgan agentlaringiz shu yerda chiqadi."
 	},
 	"briefs": {
-		"title": "Saqlangan eʼlonlar",
-		"subtitle": "Keyinroq qaytish uchun saqlagan eʼlonlaringiz. Oʻchirilgan eʼlonlar roʻyxatdan tushib qoladi.",
-		"emptyTitle": "Hali saqlangan eʼlonlar yoʻq",
-		"emptyText": "Lentadagi eʼlonni saqlang, u shu yerda turadi.",
-		"browse": "Eʼlonlarni koʻrish"
+		"title": "Saqlangan buyurtmalar",
+		"subtitle": "Keyinroq qaytish uchun saqlagan buyurtmalaringiz. Oʻchirilgan buyurtmalar roʻyxatdan tushib qoladi.",
+		"emptyTitle": "Hali saqlangan buyurtmalar yoʻq",
+		"emptyText": "Lentadagi buyurtmani saqlang, u shu yerda turadi.",
+		"browse": "Buyurtmalarni koʻrish"
 	}
 }
