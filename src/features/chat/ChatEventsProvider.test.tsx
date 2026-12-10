@@ -90,6 +90,22 @@ describe('ChatEventsProvider (D-49, D-50)', () => {
 		}
 	});
 
+	it('reconnects with the token held now: after a password change only the new one works (D-68)', () => {
+		vi.useFakeTimers();
+		try {
+			const { socket } = mount();
+			expect(socket.url).toContain('token=token-1');
+			act(() => socket.onopen?.());
+			setToken('token-2'); // changePassword stored the new token; the server closed the socket (4001)
+			act(() => socket.onclose?.());
+			act(() => vi.advanceTimersByTime(2000));
+
+			expect(FakeSocket.last!.url).toContain('token=token-2');
+		} finally {
+			vi.useRealTimers();
+		}
+	});
+
 	it('opens no socket for an admin', () => {
 		mount({ ...member, memberType: 'ADMIN' } as Me);
 		expect(FakeSocket.last).toBeNull();

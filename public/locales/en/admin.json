@@ -84,7 +84,8 @@
 	},
 	"members": {
 		"title": "Members",
-		"subtitle": "Block, unblock or delete members. Types and passwords can't be changed here."
+		"subtitle": "Block, unblock or delete members. Types and passwords can't be changed here.",
+		"unverified": "not confirmed"
 	},
 	"agents": {
 		"title": "Agents",

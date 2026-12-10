@@ -3,6 +3,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import type { Me } from '@/auth';
+import { getToken, setToken } from '@/auth/session';
 import { renderWithProviders } from '@/test/renderWithProviders';
 import { ChangePasswordMutation } from '../graphql/account';
 import { PasswordForm } from './PasswordForm';
@@ -22,11 +23,16 @@ const fill = async () => {
 	await user.click(screen.getByRole('button', { name: 'Change password' }));
 };
 
-describe('PasswordForm (S7, D-24/D-26)', () => {
-	it('changes the password and clears the form', async () => {
-		renderWithProviders(<PasswordForm />, { auth: { status: 'member', me }, mocks: [changeMock({ data: { changePassword: true } })] });
+describe('PasswordForm (S7, D-24/D-26, D-68)', () => {
+	it('changes the password, keeps this session on the returned token and clears the form', async () => {
+		setToken('old-token');
+		renderWithProviders(<PasswordForm />, {
+			auth: { status: 'member', me },
+			mocks: [changeMock({ data: { changePassword: { __typename: 'Member', _id: me._id, accessToken: 'new-token' } } })],
+		});
 		await fill();
-		expect(await screen.findByText('Your password is changed.')).toBeInTheDocument();
+		expect(await screen.findByText('Password changed. Your other devices are signed out.')).toBeInTheDocument();
+		expect(getToken()).toBe('new-token');
 		expect(screen.getByLabelText(/Current password/)).toHaveValue('');
 	});
 

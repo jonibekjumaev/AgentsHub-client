@@ -9,7 +9,6 @@ const me = (patch: Partial<CreatorStatsQuery['getMe']> = {}): CreatorStatsQuery[
 	memberImage: '',
 	memberDesc: null,
 	memberTelegram: null,
-	memberEmail: null,
 	memberProducts: 0,
 	memberArticles: 0,
 	memberViews: 0,
@@ -37,9 +36,8 @@ describe('profileChecklist', () => {
 		]);
 	});
 
-	it('counts Telegram or e-mail as a contact', () => {
+	it('counts the Telegram username as the contact (phone and email are private, D-68)', () => {
 		expect(doneKeys({ memberTelegram: 'nova_labs' })).toEqual(['contact']);
-		expect(doneKeys({ memberEmail: 'hi@nova.dev' })).toEqual(['contact']);
 	});
 
 	it('does not count a blank bio', () => {

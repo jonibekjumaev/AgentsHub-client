@@ -73,7 +73,6 @@
 			"label": "연락처",
 			"hidden": "게스트에게는 숨겨집니다",
 			"telegram": "Telegram",
-			"email": "이메일",
 			"copy": "{{label}} 복사",
 			"copied": "{{label}}을(를) 복사했습니다"
 		},

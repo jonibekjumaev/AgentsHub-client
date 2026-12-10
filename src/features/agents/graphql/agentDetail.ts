@@ -51,7 +51,6 @@ export const AgentViewerQuery = graphql(`
 			}
 			memberData {
 				_id
-				memberEmail
 				memberTelegram
 			}
 		}

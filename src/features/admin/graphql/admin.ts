@@ -13,7 +13,9 @@ export const AdminMembersQuery = graphql(`
 				memberFullName
 				memberImage
 				memberPhone
+				memberPhoneVerified
 				memberEmail
+				memberEmailVerified
 				memberProducts
 				memberBriefs
 				createdAt

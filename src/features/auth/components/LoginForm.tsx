@@ -1,7 +1,8 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'next/router';
-import { Box, Divider, Typography } from '@mui/material';
+import NextLink from 'next/link';
+import { Box, Divider, Link, Typography } from '@mui/material';
 import { useTranslation } from 'next-i18next';
 import { RHFPasswordField, RHFTextField } from '@/shared/ui/RHFTextField';
 import { SubmitButton } from '@/shared/ui/SubmitButton';
@@ -59,6 +60,9 @@ export const LoginForm = () => {
 					label={t('auth:fields.password')}
 					autoComplete="current-password"
 				/>
+				<Link component={NextLink} href="/forgot-password" variant="body2" sx={{ alignSelf: 'flex-end', fontWeight: 600, mt: -2 }}>
+					{t('auth:login.forgot')}
+				</Link>
 				<SubmitButton size="large" loading={isSubmitting}>
 					{t('auth:login.submit')}
 				</SubmitButton>

@@ -1,0 +1,14 @@
+# Only what `next build` needs goes into the build context (Dockerfile).
+node_modules
+.next
+coverage
+*.tsbuildinfo
+.git
+.github
+.vscode
+.claude
+docs
+# never bake a local env file into the image: production values come in as build args
+.env
+.env.*
+!.env.example

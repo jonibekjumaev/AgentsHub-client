@@ -10,7 +10,6 @@ import {
 	ContentCopyOutlined as ContentCopyOutlinedIcon,
 	LinkOutlined as LinkOutlinedIcon,
 	LockOutlined as LockOutlinedIcon,
-	MailOutline as MailOutlineIcon,
 	VisibilityOutlined as VisibilityOutlinedIcon,
 	Telegram as TelegramIcon,
 } from '@mui/icons-material';
@@ -145,8 +144,8 @@ const ContactsBox = ({ viewer }: { viewer: Viewer }) => {
 		if (viewer.error) return <ErrorState error={viewer.error} title={t('creators:profile.contacts.error')} onRetry={() => void viewer.refetch()} />;
 		return <Skeleton variant="rounded" height={72} aria-hidden="true" />;
 	}
-	const { memberEmail: email, memberTelegram: telegram } = viewer.data.getMember;
-	if (!email && !telegram) {
+	const { memberTelegram: telegram } = viewer.data.getMember; // the only public contact (D-68)
+	if (!telegram) {
 		return (
 			<Box sx={contactBoxSx}>
 				<Typography variant="body2" sx={{ color: 'bodySoft' }}>
@@ -165,7 +164,6 @@ const ContactsBox = ({ viewer }: { viewer: Viewer }) => {
 					href={telegramHref(telegram)}
 				/>
 			)}
-			{email && <ContactRow icon={<MailOutlineIcon />} label={t('creators:profile.contacts.email')} value={email} href={`mailto:${email}`} />}
 			<Typography variant="caption" component="p" sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
 				<VisibilityOutlinedIcon aria-hidden="true" sx={{ fontSize: 14 }} />
 				{t('creators:profile.contacts.visible')}

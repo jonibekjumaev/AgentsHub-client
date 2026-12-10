@@ -84,7 +84,8 @@
 	},
 	"members": {
 		"title": "Aʼzolar",
-		"subtitle": "Aʼzolarni bloklash, blokdan chiqarish yoki oʻchirish. Tur va parolni bu yerda oʻzgartirib boʻlmaydi."
+		"subtitle": "Aʼzolarni bloklash, blokdan chiqarish yoki oʻchirish. Tur va parolni bu yerda oʻzgartirib boʻlmaydi.",
+		"unverified": "tasdiqlanmagan"
 	},
 	"agents": {
 		"title": "Agentlar",

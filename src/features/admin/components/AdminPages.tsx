@@ -76,7 +76,14 @@ export const AdminMembers = () => {
 					item.memberStatus === 'DELETE' ? deletedMember(t('common:deletedMember'), item.memberNick) : member(item._id, item.memberNick),
 					t(`common:enums.MemberType.${item.memberType}`),
 					t(`admin:memberStatus.${item.memberStatus}`),
-					[item.memberPhone, item.memberEmail].filter(Boolean).join(' · '),
+					// D-68: an unverified value (members from before codes) never gets reset codes; say so
+					[
+						[item.memberPhone, item.memberPhoneVerified],
+						[item.memberEmail, item.memberEmailVerified],
+					]
+						.filter(([value]) => value)
+						.map(([value, verified]) => (verified ? value : `${value} (${t('admin:members.unverified')})`))
+						.join(' · '),
 					format.date(item.createdAt),
 				],
 			}))}

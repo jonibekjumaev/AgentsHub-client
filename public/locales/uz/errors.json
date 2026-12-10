@@ -5,7 +5,17 @@
 		"tooMany": "Juda koʻp notoʻgʻri urinish. Bir necha daqiqa kutib, qayta urining."
 	},
 	"signup": {
-		"conflict": "Bu nik yoki telefon raqam allaqachon band. Boshqasini kiriting yoki tizimga kiring."
+		"conflict": "Bu nik band. Boshqasini tanlang."
+	},
+	"verify": {
+		"notOnTelegram": "Bu raqam Telegramda yoʻq. Uning oʻrniga emailni tanlang.",
+		"codeInvalid": "Kod notoʻgʻri yoki muddati oʻtgan. Tekshiring yoki yangisini soʻrang.",
+		"expired": "Tasdiqlash muddati tugadi. Telefon raqam yoki emailni qayta tasdiqlang.",
+		"wait": "Yangi kod soʻrashdan oldin bir daqiqa kuting.",
+		"tooMany": "Juda koʻp kod soʻraldi. Keyinroq urinib koʻring.",
+		"unavailable": "Hozir kod yuborib boʻlmayapti. Keyinroq urinib koʻring.",
+		"registered": "Bu telefon raqam yoki email bilan akkaunt allaqachon bor. Tizimga kiring.",
+		"invalidTarget": "Telefon raqam yoki emailni tekshiring."
 	},
 	"network": "Serverga ulanib boʻlmadi. Internet aloqasini tekshirib, qayta urinib koʻring.",
 	"unauthenticated": "Davom etish uchun tizimga kiring.",

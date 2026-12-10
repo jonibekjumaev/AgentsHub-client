@@ -34,14 +34,13 @@ export const loginSchema = z.object({
 	memberPassword: z.string().check(z.minLength(1, 'auth:validation.passwordRequired')),
 });
 
-/** MemberInput: memberType USER or CREATOR only (D-14), E.164 phone (D-25), new-password rule (D-26). */
+/**
+ * MemberInput: memberType USER or CREATOR only (D-14), new-password rule (D-26). The phone number or email is not
+ * here (D-68): it was verified in the step before, and the signup sends that step's token.
+ */
 export const signupSchema = z.object({
 	memberType: z.enum([MemberType.User, MemberType.Creator], { error: 'auth:validation.roleRequired' }),
 	memberNick: nick,
-	memberPhone: z.pipe(
-		z.pipe(z.string(), z.transform(normalizePhone)),
-		z.string().check(z.minLength(1, 'auth:validation.phoneRequired'), z.regex(E164_PHONE, 'auth:validation.phoneFormat')),
-	),
 	memberPassword: z
 		.string()
 		.check(
@@ -49,6 +48,67 @@ export const signupSchema = z.object({
 			z.refine((value) => utf8Bytes(value) <= PASSWORD_MAX_BYTES, 'auth:validation.passwordMaxBytes'),
 		),
 });
+
+/** D-68 "Forgot password?", last step: the new password (D-26 rule, like signup) twice. */
+export const resetPasswordSchema = z
+	.object({
+		newPassword: z
+			.string()
+			.check(
+				z.minLength(PASSWORD_MIN, 'auth:validation.passwordMin'),
+				z.refine((value) => utf8Bytes(value) <= PASSWORD_MAX_BYTES, 'auth:validation.passwordMaxBytes'),
+			),
+		confirmPassword: z.string(),
+	})
+	.check(
+		z.superRefine(
+			(value, ctx) => {
+				if (value.confirmPassword !== value.newPassword) {
+					ctx.addIssue({
+						code: 'custom',
+						path: ['confirmPassword'],
+						message: 'auth:validation.confirmMismatch',
+						input: value.confirmPassword,
+					});
+				}
+			},
+			// also while the new password itself is still invalid, like the change-password form
+			{ when: () => true },
+		),
+	);
+export type ResetPasswordValues = z.input<typeof resetPasswordSchema>;
+
+/** D-68: where the code goes. TELEGRAM: a phone number on Telegram; EMAIL: an email. */
+export type VerificationChannelValue = 'TELEGRAM' | 'EMAIL';
+
+export const EMAIL_MAX = 254;
+// a light check: the API decides (class-validator isEmail); this only catches obvious typos before a request
+const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const CODE_LENGTH = 6;
+const CODE_SHAPE = new RegExp(`^\\d{${CODE_LENGTH}}$`);
+
+/** The target as the API wants it, or the i18n key of what is wrong with it. */
+export const parseTarget = (
+	channel: VerificationChannelValue,
+	raw: string,
+): { ok: true; value: string } | { ok: false; key: string } => {
+	if (channel === 'TELEGRAM') {
+		const phone = normalizePhone(raw);
+		if (!phone) return { ok: false, key: 'auth:validation.phoneRequired' };
+		return E164_PHONE.test(phone) ? { ok: true, value: phone } : { ok: false, key: 'auth:validation.phoneFormat' };
+	}
+	const email = raw.trim().toLowerCase();
+	if (!email) return { ok: false, key: 'auth:validation.emailRequired' };
+	return email.length <= EMAIL_MAX && EMAIL_SHAPE.test(email)
+		? { ok: true, value: email }
+		: { ok: false, key: 'auth:validation.emailFormat' };
+};
+
+/** The 6-digit code, digits only (spaces people paste are dropped), or the i18n key of what is wrong. */
+export const parseCode = (raw: string): { ok: true; value: string } | { ok: false; key: string } => {
+	const code = raw.replace(/\s/g, '');
+	return CODE_SHAPE.test(code) ? { ok: true, value: code } : { ok: false, key: 'auth:validation.codeFormat' };
+};
 
 /** The new-password rule alone, for the live hint under the field. */
 export const meetsPasswordRule = (password: string) =>

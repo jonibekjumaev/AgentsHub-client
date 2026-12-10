@@ -16,10 +16,7 @@ import { UpdateAccountMutation, UploadAvatarMutation } from '../graphql/account'
 import {
 	AccountErrorMessage,
 	DESC_MAX,
-	EMAIL_INVALID_PREFIX,
-	EMAIL_MAX,
 	FULL_NAME_MAX,
-	PHONE_FORMAT_PREFIX,
 	TELEGRAM_FORMAT_PREFIX,
 	accountFormSchema,
 	toMemberUpdate,
@@ -31,9 +28,12 @@ import {
 const AVATAR_TYPES = ['image/png', 'image/jpeg', 'image/jpg'];
 const AVATAR_MAX_BYTES = 15_000_000;
 
-type ProfileFormProps = { memberId: string; initialValues: AccountFormValues };
+type ProfileFormProps = {
+	memberId: string;
+	initialValues: AccountFormValues;
+};
 
-/** Profile settings: picture, nick, name, phone, contacts, description (§3.1). */
+/** Profile settings: picture, nick, name, Telegram, description (§3.1). The verified phone / email: ContactForm. */
 export const ProfileForm = ({ memberId, initialValues }: ProfileFormProps) => {
 	const { t } = useTranslation(['account', 'auth', 'common', 'errors']);
 	const toast = useToast();
@@ -70,12 +70,9 @@ export const ProfileForm = ({ memberId, initialValues }: ProfileFormProps) => {
 		const field = (name: FieldPath<AccountFormValues>, message: string) => setError(name, { message }, { shouldFocus: true });
 		if (getErrorCode(error) === ErrorCode.Conflict || messages.includes(AccountErrorMessage.Taken)) {
 			field('memberNick', 'account:errors.taken');
-			setError('memberPhone', { message: 'account:errors.taken' });
 			return;
 		}
-		if (messages.some((message) => message.startsWith(PHONE_FORMAT_PREFIX))) return field('memberPhone', 'auth:validation.phoneFormat');
 		if (messages.some((message) => message.startsWith(TELEGRAM_FORMAT_PREFIX))) return field('memberTelegram', 'account:errors.telegramFormat');
-		if (messages.some((message) => message.startsWith(EMAIL_INVALID_PREFIX))) return field('memberEmail', 'account:errors.email');
 		setFormError(error);
 	};
 
@@ -151,22 +148,6 @@ export const ProfileForm = ({ memberId, initialValues }: ProfileFormProps) => {
 			<Box sx={{ display: 'grid', gap: 5, gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' } }}>
 				<RHFTextField control={control} name="memberNick" label={t('auth:fields.nick')} hint={t('account:profile.nickHint')} required />
 				<RHFTextField control={control} name="memberFullName" label={t('account:profile.fullName')} maxLength={FULL_NAME_MAX} />
-				<RHFTextField
-					control={control}
-					name="memberPhone"
-					label={t('auth:fields.phone')}
-					hint={t('auth:signup.phoneHint')}
-					type="tel"
-					inputProps={{ inputMode: 'tel', autoComplete: 'tel' }}
-					required
-				/>
-				<RHFTextField
-					control={control}
-					name="memberEmail"
-					label={t('account:profile.email')}
-					type="email"
-					inputProps={{ autoComplete: 'email', maxLength: EMAIL_MAX }}
-				/>
 				<RHFTextField
 					control={control}
 					name="memberTelegram"

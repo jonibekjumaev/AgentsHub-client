@@ -12,11 +12,11 @@
 			},
 			"contact": {
 				"q": "How do I buy an agent?",
-				"a": "Open the agent, check its price and demo, then contact the creator by email or Telegram. Payment and setup are agreed directly with them."
+				"a": "Open the agent, check its price and demo, then message the creator on Telegram. Payment and setup are agreed directly with them."
 			},
 			"contacts": {
-				"q": "Who can see my email and Telegram?",
-				"a": "Only signed-in members. Guests never see contact details."
+				"q": "Who can see my phone number, email and Telegram?",
+				"a": "Nobody sees your phone number or email: they are only for signing up and getting codes. Your Telegram username is shown only to signed-in members."
 			},
 			"pricing": {
 				"q": "What do the price types mean?",
@@ -40,7 +40,11 @@
 			},
 			"password": {
 				"q": "I forgot my password.",
-				"a": "Password recovery isn't available yet. Contact support from the email linked to your account."
+				"a": "Use \"Forgot password?\" on the login page: enter your nickname, type the code sent to your confirmed phone number (in Telegram) or email, and choose a new password. If your account has neither, confirm one in Settings while you are still logged in; if you can no longer log in, contact support."
+			},
+			"changeContact": {
+				"q": "How do I change my phone number or email?",
+				"a": "In Settings, under \"Phone and email\": choose Change or Add, type the new one and your current password, then the code we send to it. Password reset codes then go to the one you confirmed last."
 			},
 			"blocked": {
 				"q": "Why was I signed out with a \"blocked\" message?",

@@ -21,7 +21,7 @@ const member: Me = {
 	memberTelegram: null,
 };
 
-const viewerMock = (memberEmail: string | null, memberTelegram: string | null): MockedResponse => ({
+const viewerMock = (memberTelegram: string | null): MockedResponse => ({
 	request: { query: AgentViewerQuery, variables: { productId: AGENT_ID } },
 	result: {
 		data: {
@@ -30,7 +30,7 @@ const viewerMock = (memberEmail: string | null, memberTelegram: string | null): 
 				_id: AGENT_ID,
 				productViews: 2301,
 				meLiked: [],
-				memberData: { __typename: 'Member', _id: CREATOR_ID, memberEmail, memberTelegram },
+				memberData: { __typename: 'Member', _id: CREATOR_ID, memberTelegram },
 			},
 		},
 	},
@@ -50,7 +50,7 @@ describe('CreatorContacts', () => {
 			'href',
 			`/login?next=%2Fagents%2F${AGENT_ID}`,
 		);
-		expect(screen.queryByText('Email')).not.toBeInTheDocument();
+		expect(screen.queryByText('Telegram')).not.toBeInTheDocument();
 	});
 
 	it('shows a skeleton while the session is unknown', () => {
@@ -59,25 +59,24 @@ describe('CreatorContacts', () => {
 		expect(screen.queryByRole('link', { name: 'Log in to contact' })).not.toBeInTheDocument();
 	});
 
-	it('loads and links the contacts for a signed-in member', async () => {
+	it('loads and links the Telegram username for a signed-in member, never an email (D-68)', async () => {
 		renderWithProviders(<CreatorContacts agentId={AGENT_ID} />, {
 			auth: { status: 'member', me: member },
-			mocks: [viewerMock('hello@nova.dev', 'nova_labs')],
+			mocks: [viewerMock('nova_labs')],
 		});
 
 		expect(screen.getByRole('status', { name: 'Loading contacts…' })).toBeInTheDocument();
-		const email = await screen.findByRole('link', { name: 'hello@nova.dev' });
-		expect(email).toHaveAttribute('href', 'mailto:hello@nova.dev');
-		expect(screen.getByRole('link', { name: '@nova_labs' })).toHaveAttribute('href', 'https://t.me/nova_labs');
+		expect(await screen.findByRole('link', { name: '@nova_labs' })).toHaveAttribute('href', 'https://t.me/nova_labs');
+		expect(screen.queryByText('Email')).not.toBeInTheDocument();
 		expect(screen.getByText('Visible because you are signed in.')).toBeInTheDocument();
 	});
 
 	it('says so when the creator has no contacts', async () => {
 		renderWithProviders(<CreatorContacts agentId={AGENT_ID} />, {
 			auth: { status: 'member', me: member },
-			mocks: [viewerMock(null, null)],
+			mocks: [viewerMock(null)],
 		});
-		expect(await screen.findByText('This creator hasn’t added contact details yet.')).toBeInTheDocument();
+		expect(await screen.findByText('This creator hasn’t added a Telegram username yet.')).toBeInTheDocument();
 	});
 
 	it('shows an error with retry when the contacts fail to load', async () => {
@@ -86,14 +85,14 @@ describe('CreatorContacts', () => {
 			auth: { status: 'member', me: member },
 			mocks: [
 				{ request: { query: AgentViewerQuery, variables: { productId: AGENT_ID } }, error: new TypeError('Failed to fetch') },
-				viewerMock('hello@nova.dev', null),
+				viewerMock('nova_labs'),
 			],
 		});
 
 		const alert = await screen.findByRole('alert');
 		expect(alert).toHaveTextContent('We couldn’t load the contacts');
 		await user.click(within(alert).getByRole('button', { name: 'Try again' }));
-		expect(await screen.findByRole('link', { name: 'hello@nova.dev' })).toBeInTheDocument();
+		expect(await screen.findByRole('link', { name: '@nova_labs' })).toBeInTheDocument();
 	});
 
 	it('treats a non-ACTIVE member like a guest', () => {

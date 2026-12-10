@@ -10,10 +10,14 @@ import { RHFPasswordField } from '@/shared/ui/RHFTextField';
 import { SubmitButton } from '@/shared/ui/SubmitButton';
 import { useToast } from '@/shared/ui/toast';
 import { home } from '@/theme/tokens';
+import { setToken } from '@/auth/session';
 import { ChangePasswordMutation } from '../graphql/account';
 import { AccountErrorMessage, EMPTY_PASSWORD_FORM, passwordFormSchema, type PasswordFormValues } from '../lib/accountForm';
 
-/** A separate form (§3.1 UI hints): current + new + confirm. Other sessions stay signed in (D-24). */
+/**
+ * A separate form (§3.1 UI hints): current + new + confirm. D-68: every other session ends; this one goes on with the
+ * token the change returns (the old one is refused from now on).
+ */
 export const PasswordForm = () => {
 	const { t } = useTranslation(['account', 'auth']);
 	const toast = useToast();
@@ -28,7 +32,9 @@ export const PasswordForm = () => {
 	const onSubmit = handleSubmit(async ({ currentPassword, newPassword }) => {
 		setFormError(null);
 		try {
-			await change({ variables: { input: { currentPassword, newPassword } } });
+			const { data } = await change({ variables: { input: { currentPassword, newPassword } } });
+			const accessToken = data?.changePassword.accessToken;
+			if (accessToken) setToken(accessToken);
 			reset(EMPTY_PASSWORD_FORM);
 			toast.success(t('account:password.changed'));
 		} catch (error) {

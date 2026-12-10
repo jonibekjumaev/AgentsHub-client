@@ -1,16 +1,19 @@
 import { graphql } from '@/gql';
 
-/** The signed-in member's editable profile (getMe returns the own contacts, D-33). */
+/** The signed-in member's editable profile (getMe returns the own contacts and private phone / email, D-33, D-68). */
 export const AccountQuery = graphql(`
 	query Account {
 		getMe {
 			_id
 			memberType
+			memberAuthType
 			memberNick
 			memberFullName
 			memberImage
 			memberPhone
+			memberPhoneVerified
 			memberEmail
+			memberEmailVerified
 			memberTelegram
 			memberDesc
 			memberBrowsePrivately
@@ -29,8 +32,6 @@ export const UpdateAccountMutation = graphql(`
 			memberNick
 			memberFullName
 			memberImage
-			memberPhone
-			memberEmail
 			memberTelegram
 			memberDesc
 		}
@@ -40,7 +41,39 @@ export const UpdateAccountMutation = graphql(`
 /** D-24: returns true, no new token; other sessions stay signed in. */
 export const ChangePasswordMutation = graphql(`
 	mutation ChangePassword($input: ChangePasswordInput!) {
-		changePassword(input: $input)
+		changePassword(input: $input) {
+			_id
+			accessToken
+		}
+	}
+`);
+
+/** D-68 step 5: the current password + a new phone number (Telegram) or email → a code to it. */
+export const RequestChannelChangeCodeMutation = graphql(`
+	mutation RequestChannelChangeCode($input: ChannelChangeRequest!) {
+		requestChannelChangeCode(input: $input) {
+			channel
+			maskedTarget
+			resendAfterSec
+			expiresInSec
+		}
+	}
+`);
+
+/**
+ * D-68 step 5: the code → the new phone number or email is the verified one (and where reset codes go). Returns the
+ * contact fields, so Apollo updates Member:<id> and the settings page re-renders without a refetch.
+ */
+export const ChangeVerifiedChannelMutation = graphql(`
+	mutation ChangeVerifiedChannel($input: ChannelChangeCheck!) {
+		changeVerifiedChannel(input: $input) {
+			_id
+			memberAuthType
+			memberPhone
+			memberPhoneVerified
+			memberEmail
+			memberEmailVerified
+		}
 	}
 `);
 

@@ -37,8 +37,7 @@ export const ChatEventsProvider = ({ children }: { children: ReactNode }) => {
 
 	useEffect(() => {
 		if (!memberId || typeof WebSocket === 'undefined') return;
-		const token = getToken();
-		if (!token) return;
+		if (!getToken()) return;
 		let attempts = 0;
 		let wasOpen = false;
 		let disposed = false;
@@ -46,6 +45,10 @@ export const ChatEventsProvider = ({ children }: { children: ReactNode }) => {
 		let socket: WebSocket | null = null;
 
 		const connect = () => {
+			// read the token at every (re)connect: after a password change the server closes this socket (4001, D-68)
+			// and only the new token is accepted
+			const token = getToken();
+			if (!token) return;
 			socket = new WebSocket(`${env.wsUrl.replace(/\/+$/, '')}?${new URLSearchParams({ token })}`);
 			socket.onopen = () => {
 				attempts = 0;

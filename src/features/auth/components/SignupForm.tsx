@@ -1,22 +1,41 @@
+import { useEffect, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Box, Typography } from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
+import { CheckCircle as CheckCircleIcon } from '@mui/icons-material';
 import { useTranslation } from 'next-i18next';
 import { RHFPasswordField, RHFTextField } from '@/shared/ui/RHFTextField';
 import { SubmitButton } from '@/shared/ui/SubmitButton';
 import { useGuestOnly } from '../hooks/useGuestOnly';
 import { useSignup } from '../hooks/useSignup';
+import { useSignupVerification, type VerifiedSignup } from '../hooks/useSignupVerification';
 import { meetsPasswordRule, signupSchema, type SignupData, type SignupValues } from '../schemas';
 import { AuthCard, AuthCardSkeleton } from './AuthCard';
 import { FormAlert } from './FormAlert';
 import { RoleCards } from './RoleCards';
+import { VerifyStep } from './VerifyStep';
 import { WhyAgentsHub } from './WhyAgentsHub';
 
-/** Signup.html: role cards (D-14), nick, E.164 phone (D-25), password (D-26), "Why AgentsHub" panel. */
+/**
+ * Signup.html in two steps (D-68): first a phone number (code in Telegram) or an email is proven, then role cards
+ * (D-14), nick and password (D-26) with the step's token. "Why AiHubs" panel beside.
+ */
 export const SignupForm = () => {
 	const { t } = useTranslation(['auth', 'errors']);
 	const showForm = useGuestOnly();
-	const { signup, errorKey } = useSignup();
+	const { signup, errorKey, reset } = useSignup();
+	const [verified, setVerified] = useState<VerifiedSignup | null>(null);
+	const step = useSignupVerification(setVerified);
+
+	// a token too old for signup: back to the code step, which says why
+	const { reportExpired } = step;
+	useEffect(() => {
+		if (errorKey !== 'errors:verify.expired') return;
+		setVerified(null);
+		reset();
+		reportExpired();
+	}, [errorKey, reset, reportExpired]);
+
 	const {
 		control,
 		handleSubmit,
@@ -24,23 +43,53 @@ export const SignupForm = () => {
 	} = useForm<SignupValues, unknown, SignupData>({
 		resolver: zodResolver(signupSchema),
 		// memberType starts unselected: the choice must be explicit (FRONTEND_MIGRATION §1.1).
-		defaultValues: { memberNick: '', memberPhone: '', memberPassword: '' },
+		defaultValues: { memberNick: '', memberPassword: '' },
 	});
 	const password = useWatch({ control, name: 'memberPassword' }) ?? '';
 
 	return (
 		<Box sx={{ width: '100%', maxWidth: 1100, display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'flex-start' }}>
 			<Box sx={{ flex: '999 1 460px', minWidth: 0 }}>
-				{showForm ? (
+				{showForm && !verified ? (
+					<AuthCard
+						title={t('auth:signup.title')}
+						subtitle={t('auth:verify.subtitle')}
+						onSubmit={(event) => {
+							event.preventDefault();
+							void step.submit();
+						}}
+					>
+						<VerifyStep step={step} />
+						<Typography variant="caption" component="p" sx={{ lineHeight: 1.6 }}>
+							{t('auth:signup.privacy')}
+						</Typography>
+					</AuthCard>
+				) : showForm && verified ? (
 					<AuthCard
 						title={t('auth:signup.title')}
 						subtitle={t('auth:signup.subtitle')}
 						onSubmit={handleSubmit(async (data) => {
-							await signup(data);
+							await signup({ ...data, verificationToken: verified.verificationToken });
 						})}
 					>
-						{errorKey && <FormAlert severity="error">{t(errorKey)}</FormAlert>}
+						{errorKey && errorKey !== 'errors:verify.expired' && (
+							<FormAlert severity="error">{t(errorKey)}</FormAlert>
+						)}
 
+						<Box
+							role="status"
+							sx={{ display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap', color: 'success.main' }}
+						>
+							<CheckCircleIcon fontSize="small" aria-hidden="true" />
+							<Typography sx={{ fontWeight: 600, color: 'text.primary' }}>
+								{t(verified.channel === 'TELEGRAM' ? 'auth:verify.verifiedPhone' : 'auth:verify.verifiedEmail', {
+									target: verified.maskedTarget,
+								})}
+							</Typography>
+							<Button variant="text" size="small" onClick={() => setVerified(null)} sx={{ ml: 'auto' }}>
+								{t('auth:verify.change')}
+							</Button>
+						</Box>
 						<RoleCards control={control} />
 						<RHFTextField
 							control={control}
@@ -50,16 +99,6 @@ export const SignupForm = () => {
 							hint={t('auth:signup.nickHint')}
 							autoComplete="username"
 							inputProps={{ autoCapitalize: 'none', spellCheck: false }}
-						/>
-						<RHFTextField
-							control={control}
-							name="memberPhone"
-							id="signup-phone"
-							label={t('auth:fields.phone')}
-							hint={t('auth:signup.phoneHint')}
-							type="tel"
-							autoComplete="tel"
-							inputProps={{ inputMode: 'tel' }}
 						/>
 						<RHFPasswordField
 							control={control}

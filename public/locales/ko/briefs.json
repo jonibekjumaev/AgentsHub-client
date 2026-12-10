@@ -59,11 +59,10 @@
 			"title": "직접 연락하기",
 			"loading": "연락처를 불러오는 중…",
 			"guestTitle": "연락처는 회원에게만 보입니다",
-			"guestText": "작성자의 이메일과 Telegram을 보려면 로그인하세요.",
+			"guestText": "작성자의 Telegram을 보려면 로그인하세요.",
 			"login": "로그인하고 연락처 보기",
 			"error": "연락처를 불러오지 못했습니다",
 			"none": "작성자가 아직 연락처를 추가하지 않았습니다. 댓글로 물어보세요.",
-			"email": "이메일",
 			"telegram": "Telegram",
 			"visible": "로그인했기 때문에 보입니다."
 		}

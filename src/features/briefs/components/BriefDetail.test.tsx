@@ -36,7 +36,7 @@ const viewerMock = (meSaved: boolean | null = false): MockedResponse => ({
 				meSaved,
 				meInvited: false,
 				meOffer: null,
-				memberData: { __typename: 'Member', _id: AUTHOR_ID, memberEmail: 'orders@bakery.test', memberTelegram: 'bakery_orders' },
+				memberData: { __typename: 'Member', _id: AUTHOR_ID, memberTelegram: 'bakery_orders' },
 			},
 		},
 	},
@@ -135,8 +135,8 @@ describe('BriefDetail (S4)', () => {
 			auth: { status: 'member', me: creator },
 		});
 
-		expect(await screen.findByRole('link', { name: 'orders@bakery.test' })).toHaveAttribute('href', 'mailto:orders@bakery.test');
-		expect(screen.getByRole('link', { name: '@bakery_orders' })).toHaveAttribute('href', 'https://t.me/bakery_orders');
+		expect(await screen.findByRole('link', { name: '@bakery_orders' })).toHaveAttribute('href', 'https://t.me/bakery_orders');
+		expect(screen.queryByText('Email')).not.toBeInTheDocument();
 		expect(screen.getByText('Visible because you are signed in.')).toBeInTheDocument();
 		expect(await screen.findByRole('button', { name: 'Post question' })).toBeInTheDocument();
 		const offerCard = screen.getByRole('region', { name: 'Your offer' });

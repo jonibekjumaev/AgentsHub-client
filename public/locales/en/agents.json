@@ -92,13 +92,12 @@
 		},
 		"contacts": {
 			"guestTitle": "Contacts are for members",
-			"guestText": "Log in to see this creator’s email and Telegram. It keeps creators safe from spam.",
+			"guestText": "Log in to see this creator’s Telegram. It keeps creators safe from spam.",
 			"login": "Log in to contact",
 			"loading": "Loading contacts…",
-			"email": "Email",
 			"telegram": "Telegram",
 			"visible": "Visible because you are signed in.",
-			"none": "This creator hasn’t added contact details yet.",
+			"none": "This creator hasn’t added a Telegram username yet.",
 			"error": "We couldn’t load the contacts"
 		},
 		"moreFrom": "More from @{{nick}}",

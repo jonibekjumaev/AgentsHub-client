@@ -175,6 +175,12 @@ export const ProductStatus = {
 } as const;
 
 export type ProductStatus = typeof ProductStatus[keyof typeof ProductStatus];
+export const VerificationChannel = {
+  Email: 'EMAIL',
+  Telegram: 'TELEGRAM'
+} as const;
+
+export type VerificationChannel = typeof VerificationChannel[keyof typeof VerificationChannel];
 export const VoiceStatus = {
   Empty: 'EMPTY',
   Heard: 'HEARD',

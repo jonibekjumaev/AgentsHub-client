@@ -44,7 +44,7 @@
 			"items": {
 				"photo": "프로필 사진 추가",
 				"bio": "짧은 소개 작성",
-				"contact": "Telegram 또는 이메일 추가",
+				"contact": "Telegram 사용자명 추가",
 				"agent": "첫 에이전트 추가",
 				"article": "첫 글 작성"
 			}

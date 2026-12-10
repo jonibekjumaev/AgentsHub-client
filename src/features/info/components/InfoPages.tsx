@@ -19,6 +19,7 @@ export const FAQ_ITEMS = [
 	'rank',
 	'pause',
 	'password',
+	'changeContact',
 	'blocked',
 ] as const;
 

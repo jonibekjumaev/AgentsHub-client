@@ -12,6 +12,9 @@ const uploadsPattern = () => {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	reactStrictMode: true,
+	// Docker (docs/DEPLOY.md in the API repo): `next build` also writes .next/standalone, a minimal server.js with only
+	// the node_modules it uses, so the production image needs no `yarn install`. `next dev` and `next start` ignore it.
+	output: 'standalone',
 	images: {
 		remotePatterns: [uploadsPattern()],
 	},

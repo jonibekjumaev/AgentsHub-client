@@ -1,7 +1,7 @@
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
 import { Box, Button, Link, Skeleton, Stack, Typography } from '@mui/material';
-import { LockOutlined as LockOutlinedIcon, MailOutline as MailOutlineIcon, Telegram as TelegramIcon } from '@mui/icons-material';
+import { LockOutlined as LockOutlinedIcon, Telegram as TelegramIcon } from '@mui/icons-material';
 import { useTranslation } from 'next-i18next';
 import { telegramHandle, telegramHref } from '@/shared/lib/telegram';
 import { ErrorState } from '@/shared/ui/ErrorState';
@@ -59,9 +59,8 @@ const MemberContacts = ({ viewer }: { viewer: ReturnType<typeof useBriefViewer> 
 		return <ErrorState error={error} title={t('briefs:detail.contacts.error')} onRetry={() => void refetch()} />;
 	}
 
-	const email = data?.getBrief.memberData?.memberEmail;
 	const telegram = data?.getBrief.memberData?.memberTelegram;
-	if (!email && !telegram) {
+	if (!telegram) {
 		return (
 			<Box sx={boxSx}>
 				<Typography variant="meta" sx={{ color: 'bodySoft' }}>
@@ -91,13 +90,6 @@ const MemberContacts = ({ viewer }: { viewer: ReturnType<typeof useBriefViewer> 
 				{t('briefs:detail.contacts.title')}
 			</Typography>
 			<Box component="ul" sx={{ m: 0, p: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
-				{email &&
-					row(
-						<MailOutlineIcon aria-hidden="true" sx={{ color: 'success.main', fontSize: 20 }} />,
-						t('briefs:detail.contacts.email'),
-						`mailto:${email}`,
-						email,
-					)}
 				{telegram &&
 					row(
 						<TelegramIcon aria-hidden="true" sx={{ color: brands.telegram, fontSize: 20 }} />,

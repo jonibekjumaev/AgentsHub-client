@@ -69,7 +69,6 @@
 			"label": "Contacts",
 			"hidden": "Hidden for guests",
 			"telegram": "Telegram",
-			"email": "Email",
 			"copy": "Copy {{label}}",
 			"copied": "{{label}} copied"
 		},

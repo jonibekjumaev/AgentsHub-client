@@ -59,11 +59,10 @@
 			"title": "Toʻgʻridan-toʻgʻri bogʻlanish",
 			"loading": "Kontaktlar yuklanmoqda…",
 			"guestTitle": "Kontaktlar faqat aʼzolar uchun",
-			"guestText": "Muallifning email va Telegram manzilini koʻrish uchun tizimga kiring.",
+			"guestText": "Muallifning Telegram manzilini koʻrish uchun tizimga kiring.",
 			"login": "Kontaktlarni koʻrish uchun kiring",
 			"error": "Kontaktlarni yuklab boʻlmadi",
 			"none": "Muallif hali kontakt qoʻshmagan. Izohlarda soʻrang.",
-			"email": "Email",
 			"telegram": "Telegram",
 			"visible": "Tizimga kirganingiz uchun koʻrinadi."
 		}

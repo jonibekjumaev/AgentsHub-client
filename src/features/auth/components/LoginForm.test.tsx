@@ -164,4 +164,9 @@ describe('LoginForm', { timeout: 15_000 }, () => {
 		expect(screen.queryByRole('button', { name: 'Log in' })).not.toBeInTheDocument();
 		expect(screen.getByRole('status', { name: 'Loading…' })).toBeInTheDocument();
 	});
+
+	it('links to "Forgot password?" (D-68)', () => {
+		renderWithProviders(<LoginForm />, { auth: { status: 'guest' } });
+		expect(screen.getByRole('link', { name: 'Forgot password?' })).toHaveAttribute('href', '/forgot-password');
+	});
 });

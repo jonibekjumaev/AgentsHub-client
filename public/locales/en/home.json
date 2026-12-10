@@ -84,7 +84,7 @@
 		"label": "Why AiHubs",
 		"contacts": {
 			"title": "Contacts stay private.",
-			"short": "Email and Telegram are shown only to signed-in members."
+			"short": "Telegram usernames are shown only to signed-in members. Phone numbers and emails are never shown."
 		},
 		"pricing": {
 			"title": "Clear pricing.",
@@ -158,7 +158,7 @@
 			},
 			"step3": {
 				"title": "Contact the creator directly",
-				"text": "Agree on the details by email or Telegram."
+				"text": "Agree on the details on Telegram or in on-site messages."
 			},
 			"cta": {
 				"primary": "Browse agents",
@@ -204,8 +204,8 @@
 				"a": "Every agent is free, one-time, monthly or custom, in US dollars or Uzbek soʻm, as the creator sets it. You agree on the final details directly with the creator."
 			},
 			"contacts": {
-				"q": "Who can see my email and Telegram?",
-				"a": "Only signed-in members. Visitors who are not logged in never see your contact details."
+				"q": "Who can see my phone number, email and Telegram?",
+				"a": "Nobody sees your phone number or email. Your Telegram username is shown only to signed-in members."
 			},
 			"ranking": {
 				"q": "How are agents and creators ranked?",

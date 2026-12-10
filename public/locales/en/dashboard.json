@@ -44,7 +44,7 @@
 			"items": {
 				"photo": "Add a profile photo",
 				"bio": "Write a short bio",
-				"contact": "Add Telegram or e-mail",
+				"contact": "Add your Telegram username",
 				"agent": "Add your first agent",
 				"article": "Write your first article"
 			}

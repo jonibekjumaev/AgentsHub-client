@@ -14,6 +14,8 @@ export const ErrorCode = {
 	Forbidden: 'FORBIDDEN',
 	// D-51: too many failed logins from this address for this nick
 	TooManyRequests: 'TOO_MANY_REQUESTS',
+	// D-68: verification codes can't be sent right now
+	ServiceUnavailable: 'SERVICE_UNAVAILABLE',
 	InternalServerError: 'INTERNAL_SERVER_ERROR',
 } as const;
 
@@ -25,6 +27,12 @@ export const ErrorCode = {
 export const ErrorMessage = {
 	PriceRequired: 'Price greater than 0 is required for ONE_TIME and SUBSCRIPTION pricing!',
 	PriceNotAllowed: 'Price is not allowed for FREE and CUSTOM pricing!',
+	// D-68 verification codes
+	NotOnTelegram: 'This phone number is not on Telegram. Choose email instead!',
+	VerificationCodeInvalid: 'Wrong or expired code. Check it or request a new one!',
+	VerificationTokenInvalid: 'Your verification has expired. Verify again!',
+	VerificationResendWait: 'Wait a minute before requesting a new code!',
+	TargetAlreadyRegistered: 'An account with this phone number or email already exists. Log in or reset your password!',
 } as const;
 
 export const ErrorReason = {
@@ -36,6 +44,14 @@ export type ErrorKey =
 	| 'errors:login.blocked'
 	| 'errors:login.tooMany'
 	| 'errors:signup.conflict'
+	| 'errors:verify.notOnTelegram'
+	| 'errors:verify.codeInvalid'
+	| 'errors:verify.expired'
+	| 'errors:verify.wait'
+	| 'errors:verify.tooMany'
+	| 'errors:verify.unavailable'
+	| 'errors:verify.registered'
+	| 'errors:verify.invalidTarget'
 	| 'errors:network'
 	| 'errors:unauthenticated'
 	| 'errors:forbidden'
@@ -111,4 +127,22 @@ export const toErrorKey = (error: unknown): ErrorKey => {
 	const code = getErrorCode(error);
 	if (code === 'NETWORK') return 'errors:network';
 	return (code && keyByCode[code]) || 'errors:unknown';
+};
+
+/** D-68: the message to show for a failed requestSignupCode / verifySignupCode (or a signup with an old token). */
+export const toVerificationErrorKey = (error: unknown): ErrorKey => {
+	const messages = getErrorMessages(error);
+	const has = (message: string) => messages.includes(message);
+	if (has(ErrorMessage.NotOnTelegram)) return 'errors:verify.notOnTelegram';
+	if (has(ErrorMessage.VerificationCodeInvalid)) return 'errors:verify.codeInvalid';
+	if (has(ErrorMessage.VerificationTokenInvalid)) return 'errors:verify.expired';
+	if (has(ErrorMessage.TargetAlreadyRegistered)) return 'errors:verify.registered';
+
+	const code = getErrorCode(error);
+	if (code === ErrorCode.TooManyRequests) {
+		return has(ErrorMessage.VerificationResendWait) ? 'errors:verify.wait' : 'errors:verify.tooMany';
+	}
+	if (code === ErrorCode.ServiceUnavailable) return 'errors:verify.unavailable';
+	if (code === ErrorCode.BadRequest) return 'errors:verify.invalidTarget';
+	return toErrorKey(error);
 };

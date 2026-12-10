@@ -12,11 +12,11 @@
 			},
 			"contact": {
 				"q": "Agentni qanday sotib olaman?",
-				"a": "Agentni oching, narxi va demosini koʻring, soʻng agent yaratuvchi bilan email yoki Telegram orqali bogʻlaning. Toʻlov va sozlash ular bilan toʻgʻridan-toʻgʻri kelishiladi."
+				"a": "Agentni oching, narxi va demosini koʻring, soʻng agent yaratuvchiga Telegram orqali yozing. Toʻlov va sozlash ular bilan toʻgʻridan-toʻgʻri kelishiladi."
 			},
 			"contacts": {
-				"q": "Email va Telegram manzilimni kim koʻradi?",
-				"a": "Faqat tizimga kirgan aʼzolar. Mehmonlar kontaktlarni hech qachon koʻrmaydi."
+				"q": "Telefon raqamim, emailim va Telegramimni kim koʻradi?",
+				"a": "Telefon raqamingiz va emailingizni hech kim koʻrmaydi: ular faqat roʻyxatdan oʻtish va kod olish uchun. Telegram username faqat tizimga kirgan aʼzolarga koʻrinadi."
 			},
 			"pricing": {
 				"q": "Narx turlari nimani anglatadi?",
@@ -40,7 +40,11 @@
 			},
 			"password": {
 				"q": "Parolimni unutdim.",
-				"a": "Parolni tiklash hozircha yoʻq. Akkauntingizga bogʻlangan email orqali qoʻllab-quvvatlash xizmatiga yozing."
+				"a": "Kirish sahifasidagi “Parolni unutdingizmi?” tugmasini bosing: nikingizni kiriting, tasdiqlangan telefon raqamingizga (Telegramda) yoki emailingizga kelgan kodni yozing va yangi parol tanlang. Hisobingizda ikkalasi ham boʻlmasa, tizimda turganingizda Sozlamalarda bittasini tasdiqlang; tizimga kira olmasangiz, qoʻllab-quvvatlash xizmatiga yozing."
+			},
+			"changeContact": {
+				"q": "Telefon raqam yoki emailni qanday oʻzgartiraman?",
+				"a": "Sozlamalarda, “Telefon va email” boʻlimida: “Oʻzgartirish” yoki “Qoʻshish”ni bosing, yangisini va joriy parolni yozing, keyin unga yuborilgan kodni kiriting. Parolni tiklash kodlari shundan keyin oxirgi tasdiqlanganiga keladi."
 			},
 			"blocked": {
 				"q": "Nega \"bloklangan\" xabari bilan tizimdan chiqarildim?",

@@ -71,7 +71,7 @@ describe('HeroSection (home hero)', () => {
 		renderWithProviders(<HeroSection />);
 		const promises = within(screen.getByRole('list', { name: 'Why AiHubs' })).getAllByRole('listitem');
 		expect(promises.map((item) => item.textContent)).toEqual([
-			'Contacts stay private. Email and Telegram are shown only to signed-in members.',
+			'Contacts stay private. Telegram usernames are shown only to signed-in members. Phone numbers and emails are never shown.',
 			'Clear pricing. Free, one-time, monthly or custom, in USD or soʻm.',
 			'Fair ranking. Real likes and views decide, not volume.',
 		]);

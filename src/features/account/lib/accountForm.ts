@@ -1,31 +1,27 @@
 import * as z from 'zod/mini';
-import { E164_PHONE, NICK_MAX, NICK_MIN, PASSWORD_MAX_BYTES, PASSWORD_MIN, normalizePhone } from '@/features/auth';
+import { NICK_MAX, NICK_MIN, PASSWORD_MAX_BYTES, PASSWORD_MIN, type VerificationChannelValue } from '@/features/auth';
 import type { AccountQuery, MemberUpdate } from '@/gql/graphql';
 import { TELEGRAM_USERNAME, normalizeTelegram } from '@/shared/lib/telegram';
 
 /** §3.1 limits. memberDesc has no documented limit; 500 keeps the profile header readable (UNVERIFIED.md). */
 export const FULL_NAME_MIN = 3;
 export const FULL_NAME_MAX = 100;
-export const EMAIL_MAX = 254;
 export const DESC_MAX = 500;
 
 /** Business messages the forms tell apart (matched, never shown). */
 export const AccountErrorMessage = {
-	Taken: 'Already used member nick or phone',
+	Taken: 'Already used member nick, phone number or email',
 	WrongPassword: 'Wrong password, try again!',
 	SamePassword: 'New password must be different from the current password!',
+	ChannelUnchanged: 'This phone number or email is already confirmed on your account!',
 } as const;
 
-/** The start of the format messages ("Phone number must be in international format, …"). */
-export const PHONE_FORMAT_PREFIX = 'Phone number must be in international format';
+/** The start of the format message ("Telegram username must be …"). */
 export const TELEGRAM_FORMAT_PREFIX = 'Telegram username must be';
-export const EMAIL_INVALID_PREFIX = 'Please provide a valid email';
 
 export type AccountFormValues = {
 	memberNick: string;
 	memberFullName: string;
-	memberPhone: string;
-	memberEmail: string;
 	memberTelegram: string;
 	memberDesc: string;
 	/** Stored path, '' = no picture (D-15). */
@@ -33,17 +29,6 @@ export type AccountFormValues = {
 };
 
 const key = (name: string) => `account:errors.${name}`;
-/** A simple shape check; the API has the final word (≤254, valid). */
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-const phone = (required: boolean, message: string) =>
-	z.pipe(
-		z.pipe(z.string(), z.transform(normalizePhone)),
-		z.string().check(
-			z.refine((value) => !required || value !== '', key('phoneRequired')),
-			z.refine((value) => value === '' || E164_PHONE.test(value), message),
-		),
-	);
 
 export const accountFormSchema = z.object({
 	memberNick: z
@@ -57,10 +42,6 @@ export const accountFormSchema = z.object({
 	memberFullName: z
 		.string()
 		.check(z.trim(), z.refine((value) => value === '' || (value.length >= FULL_NAME_MIN && value.length <= FULL_NAME_MAX), key('fullNameLength'))),
-	memberPhone: phone(true, 'auth:validation.phoneFormat'),
-	memberEmail: z
-		.string()
-		.check(z.trim(), z.refine((value) => value === '' || (value.length <= EMAIL_MAX && EMAIL.test(value)), key('email'))),
 	// "@name" or a t.me link is kept as the bare username (D-59).
 	memberTelegram: z.pipe(
 		z.pipe(z.string(), z.transform(normalizeTelegram)),
@@ -72,11 +53,39 @@ export const accountFormSchema = z.object({
 
 export type ValidAccountForm = z.output<typeof accountFormSchema>;
 
+/** D-68: one row of "Phone and email" in Settings. */
+export type ContactChannel = {
+	channel: VerificationChannelValue;
+	/** The stored phone number or email; null = none yet */
+	value: string | null;
+	/** Proven with a code. Members from before D-68 may have an unverified phone number */
+	verified: boolean;
+	/** Password reset codes go here (the API's resetTarget: memberAuthType's channel first, verified values only) */
+	resetsHere: boolean;
+};
+
+type ContactFields = Pick<
+	AccountQuery['getMe'],
+	'memberAuthType' | 'memberPhone' | 'memberPhoneVerified' | 'memberEmail' | 'memberEmailVerified'
+>;
+
+/** Telegram, then email: what each holds, whether it is verified and which one reset codes go to. */
+export const contactChannels = (member: ContactFields): [ContactChannel, ContactChannel] => {
+	const phoneVerified = !!member.memberPhone && !!member.memberPhoneVerified;
+	const emailVerified = !!member.memberEmail && !!member.memberEmailVerified;
+	const resetChannel: VerificationChannelValue | null =
+		member.memberAuthType === 'EMAIL'
+			? emailVerified ? 'EMAIL' : phoneVerified ? 'TELEGRAM' : null
+			: phoneVerified ? 'TELEGRAM' : emailVerified ? 'EMAIL' : null;
+	return [
+		{ channel: 'TELEGRAM', value: member.memberPhone ?? null, verified: phoneVerified, resetsHere: resetChannel === 'TELEGRAM' },
+		{ channel: 'EMAIL', value: member.memberEmail ?? null, verified: emailVerified, resetsHere: resetChannel === 'EMAIL' },
+	];
+};
+
 export const fromAccount = (member: AccountQuery['getMe']): AccountFormValues => ({
 	memberNick: member.memberNick,
 	memberFullName: member.memberFullName ?? '',
-	memberPhone: member.memberPhone ?? '',
-	memberEmail: member.memberEmail ?? '',
 	memberTelegram: member.memberTelegram ?? '',
 	memberDesc: member.memberDesc ?? '',
 	memberImage: member.memberImage ?? '',
@@ -92,8 +101,6 @@ export const toMemberUpdate = (initial: AccountFormValues, form: ValidAccountFor
 	const optional = (value: string) => (value === '' ? null : value);
 	if (form.memberNick !== initial.memberNick) update.memberNick = form.memberNick;
 	if (form.memberFullName !== initial.memberFullName) update.memberFullName = optional(form.memberFullName);
-	if (form.memberPhone !== initial.memberPhone) update.memberPhone = form.memberPhone;
-	if (form.memberEmail !== initial.memberEmail) update.memberEmail = optional(form.memberEmail);
 	if (form.memberTelegram !== initial.memberTelegram) update.memberTelegram = optional(form.memberTelegram);
 	if (form.memberDesc !== initial.memberDesc) update.memberDesc = optional(form.memberDesc);
 	if (form.memberImage !== initial.memberImage) update.memberImage = form.memberImage;

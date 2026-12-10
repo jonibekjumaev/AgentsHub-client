@@ -38,7 +38,7 @@ const viewerMock = (liked: boolean, delay = 0): MockedResponse => ({
 				_id: AGENT_ID,
 				productViews: 2300,
 				meLiked: liked ? [{ __typename: 'MeLiked', memberId: member._id, likeRefId: AGENT_ID, myFavorite: true }] : [],
-				memberData: { __typename: 'Member', _id: CREATOR_ID, memberEmail: null, memberTelegram: null },
+				memberData: { __typename: 'Member', _id: CREATOR_ID, memberTelegram: null },
 			},
 		},
 	},

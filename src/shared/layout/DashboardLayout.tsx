@@ -30,6 +30,7 @@ import { visuallyHidden } from '@/shared/ui/visuallyHidden';
 import { layout, radiusPx, shadows } from '@/theme/tokens';
 import { DashboardNavCountsQuery } from './graphql';
 import { Header } from './Header';
+import { RecoveryNotice } from './RecoveryNotice';
 import { Seo } from './Seo';
 import { MAIN_CONTENT_ID } from './SkipLink';
 import {
@@ -302,6 +303,7 @@ export const DashboardLayout = ({ roles, children }: DashboardLayoutProps) => (
 				>
 					<DashboardNav />
 					<Box component="main" id={MAIN_CONTENT_ID} tabIndex={-1} sx={{ flex: 1, minWidth: 0, outline: 'none' }}>
+						<RecoveryNotice />
 						{children}
 					</Box>
 				</Box>

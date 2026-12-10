@@ -1,7 +1,7 @@
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
 import { Box, Button, Link, Skeleton, Stack, Typography } from '@mui/material';
-import { LockOutlined as LockOutlinedIcon, MailOutline as MailOutlineIcon, Telegram as TelegramIcon } from '@mui/icons-material';
+import { LockOutlined as LockOutlinedIcon, Telegram as TelegramIcon } from '@mui/icons-material';
 import { useTranslation } from 'next-i18next';
 import { telegramHandle, telegramHref } from '@/shared/lib/telegram';
 import { ErrorState } from '@/shared/ui/ErrorState';
@@ -50,7 +50,7 @@ const GuestPrompt = () => {
 	);
 };
 
-/** Members: the creator's email / Telegram, fetched in the browser with the token (CLAUDE.md rule 11). */
+/** Members: the creator's Telegram (the only public contact, D-68), fetched in the browser with the token (CLAUDE.md rule 11). */
 const MemberContacts = ({ viewer }: { viewer: ReturnType<typeof useAgentViewer> }) => {
 	const { t } = useTranslation('agents');
 	const { data, error, refetch } = viewer;
@@ -60,9 +60,8 @@ const MemberContacts = ({ viewer }: { viewer: ReturnType<typeof useAgentViewer> 
 		return <ErrorState error={error} title={t('agents:detail.contacts.error')} onRetry={() => void refetch()} />;
 	}
 
-	const email = data?.getProduct.memberData?.memberEmail;
 	const telegram = data?.getProduct.memberData?.memberTelegram;
-	if (!email && !telegram) {
+	if (!telegram) {
 		return (
 			<Box sx={boxSx}>
 				<Typography variant="meta" sx={{ color: 'bodySoft' }}>
@@ -89,13 +88,6 @@ const MemberContacts = ({ viewer }: { viewer: ReturnType<typeof useAgentViewer> 
 	return (
 		<Box sx={boxSx}>
 			<Box component="ul" sx={{ m: 0, p: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
-				{email &&
-					row(
-						<MailOutlineIcon aria-hidden="true" sx={{ color: 'success.main', fontSize: 20 }} />,
-						t('agents:detail.contacts.email'),
-						`mailto:${email}`,
-						email,
-					)}
 				{telegram &&
 					row(
 						<TelegramIcon aria-hidden="true" sx={{ color: brands.telegram, fontSize: 20 }} />,

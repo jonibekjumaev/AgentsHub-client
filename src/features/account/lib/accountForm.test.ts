@@ -1,11 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { accountFormSchema, passwordFormSchema, toMemberUpdate, type AccountFormValues } from './accountForm';
+import { accountFormSchema, contactChannels, passwordFormSchema, toMemberUpdate, type AccountFormValues } from './accountForm';
 
 const initial: AccountFormValues = {
 	memberNick: 'nova_labs',
 	memberFullName: 'Nova Labs',
-	memberPhone: '+998901234567',
-	memberEmail: 'hello@nova.test',
 	memberTelegram: '',
 	memberDesc: '',
 	memberImage: 'uploads/member/a.png',
@@ -17,9 +15,8 @@ const issues = (schema: { safeParse: (value: unknown) => { success: boolean; err
 };
 
 describe('accountFormSchema', () => {
-	it('normalizes the phone number and the Telegram username people type (D-25, D-59)', () => {
-		expect(accountFormSchema.parse({ ...initial, memberPhone: '+998 90 123-45-67', memberTelegram: ' https://t.me/JumaevJonibek ' })).toMatchObject({
-			memberPhone: '+998901234567',
+	it('normalizes the Telegram username people type (D-59)', () => {
+		expect(accountFormSchema.parse({ ...initial, memberTelegram: ' https://t.me/JumaevJonibek ' })).toMatchObject({
 			memberTelegram: 'JumaevJonibek',
 		});
 		expect(accountFormSchema.parse({ ...initial, memberTelegram: '@JumaevJonibek' }).memberTelegram).toBe('JumaevJonibek');
@@ -27,12 +24,10 @@ describe('accountFormSchema', () => {
 
 	it('checks every field with its key', () => {
 		expect(
-			issues(accountFormSchema, { ...initial, memberNick: 'ab', memberFullName: 'Al', memberPhone: '010123', memberEmail: 'nope', memberTelegram: '123' }),
+			issues(accountFormSchema, { ...initial, memberNick: 'ab', memberFullName: 'Al', memberTelegram: '123' }),
 		).toEqual({
 			memberNick: 'auth:validation.nickLength',
 			memberFullName: 'account:errors.fullNameLength',
-			memberPhone: 'auth:validation.phoneFormat',
-			memberEmail: 'account:errors.email',
 			memberTelegram: 'account:errors.telegramFormat',
 		});
 	});
@@ -40,9 +35,30 @@ describe('accountFormSchema', () => {
 
 describe('toMemberUpdate', () => {
 	it('sends only changes, null to clear optional text and "" to remove the picture', () => {
-		const form = accountFormSchema.parse({ ...initial, memberEmail: '', memberImage: '' });
-		expect(toMemberUpdate(initial, form)).toEqual({ memberEmail: null, memberImage: '' });
+		const form = accountFormSchema.parse({ ...initial, memberFullName: '', memberImage: '' });
+		expect(toMemberUpdate(initial, form)).toEqual({ memberFullName: null, memberImage: '' });
 		expect(toMemberUpdate(initial, accountFormSchema.parse(initial))).toBeNull();
+	});
+});
+
+describe('contactChannels (D-68)', () => {
+	const base = { memberAuthType: 'TELEGRAM', memberPhone: null, memberPhoneVerified: false, memberEmail: null, memberEmailVerified: false } as const;
+
+	it('marks where reset codes go: the signup channel first, verified values only (like the API)', () => {
+		const both = { ...base, memberPhone: '+998901234567', memberPhoneVerified: true, memberEmail: 'a@b.uz', memberEmailVerified: true };
+		expect(contactChannels(both).map((row) => row.resetsHere)).toEqual([true, false]);
+		expect(contactChannels({ ...both, memberAuthType: 'EMAIL' }).map((row) => row.resetsHere)).toEqual([false, true]);
+		// an email member whose email is gone but phone verified: the phone
+		expect(contactChannels({ ...both, memberAuthType: 'EMAIL', memberEmailVerified: false }).map((row) => row.resetsHere)).toEqual([
+			true,
+			false,
+		]);
+	});
+
+	it('an unverified phone from before D-68 is shown but never gets reset codes', () => {
+		const [phone, email] = contactChannels({ ...base, memberAuthType: 'PHONE', memberPhone: '010-1234-5678' });
+		expect(phone).toEqual({ channel: 'TELEGRAM', value: '010-1234-5678', verified: false, resetsHere: false });
+		expect(email).toEqual({ channel: 'EMAIL', value: null, verified: false, resetsHere: false });
 	});
 });
 

@@ -55,7 +55,7 @@
 		"about": "Biz haqimizda",
 		"copyright": "© {{year}} AiHubs",
 		"prices": "Narxlar USD yoki soʻmda, har bir agent yaratuvchi belgilaganidek.",
-		"tagline": "Bizneslar AI agent topadigan, agent yaratuvchilar ularni yasaydigan joy.",
+		"tagline": "Bizneslar AI agent topadigan, agent yaratuvchilar esa ularni sotadigan marketplace.",
 		"founder": "Asoschi",
 		"contact": "Aloqa",
 		"email": "Email",
@@ -310,5 +310,10 @@
 		"label": "Valyuta",
 		"USD": "USD ($)",
 		"UZS": "UZS (soʻm)"
+	},
+	"recoveryNotice": {
+		"title": "Telefon raqam yoki emailni tasdiqlang",
+		"text": "Hisobingizda tasdiqlangan telefon ham, email ham yoʻq, shuning uchun parolni unutsangiz, uni tiklab boʻlmaydi. Bir daqiqa vaqt oladi.",
+		"link": "Hozir tasdiqlash"
 	}
 }

@@ -92,13 +92,12 @@
 		},
 		"contacts": {
 			"guestTitle": "Kontaktlar faqat aʼzolar uchun",
-			"guestText": "Bu agent yaratuvchining email va Telegram manzilini koʻrish uchun tizimga kiring. Bu ularni spamdan himoya qiladi.",
+			"guestText": "Bu agent yaratuvchining Telegram manzilini koʻrish uchun tizimga kiring. Bu ularni spamdan himoya qiladi.",
 			"login": "Bogʻlanish uchun kirish",
 			"loading": "Kontaktlar yuklanmoqda…",
-			"email": "Email",
 			"telegram": "Telegram",
 			"visible": "Tizimga kirganingiz uchun koʻrinmoqda.",
-			"none": "Bu agent yaratuvchi hali kontakt maʼlumotlarini qoʻshmagan.",
+			"none": "Bu agent yaratuvchi hali Telegram username qoʻshmagan.",
 			"error": "Kontaktlarni yuklab boʻlmadi"
 		},
 		"moreFrom": "@{{nick}} ning boshqa agentlari",

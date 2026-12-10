@@ -310,5 +310,10 @@
 		"label": "Currency",
 		"USD": "USD ($)",
 		"UZS": "UZS (soʻm)"
+	},
+	"recoveryNotice": {
+		"title": "Confirm a phone number or email",
+		"text": "Your account has none, so a forgotten password can’t be reset. It takes a minute.",
+		"link": "Confirm now"
 	}
 }

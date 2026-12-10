@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { loginSchema, meetsPasswordRule, normalizePhone, signupSchema } from './schemas';
+import { loginSchema, meetsPasswordRule, normalizePhone, parseCode, parseTarget, signupSchema } from './schemas';
 
 /** The i18n key of the first issue on `path`, or undefined when that field is valid. */
 const errorOf = (result: { success: boolean; error?: { issues: { path: PropertyKey[]; message: string }[] } }, path: string) =>
@@ -8,7 +8,6 @@ const errorOf = (result: { success: boolean; error?: { issues: { path: PropertyK
 const validSignup = {
 	memberType: 'USER',
 	memberNick: 'dilnoza',
-	memberPhone: '+998901234567',
 	memberPassword: 'bakery2026',
 };
 
@@ -59,27 +58,6 @@ describe('signupSchema', () => {
 		);
 	});
 
-	it('normalizes the phone to E.164 before sending', () => {
-		const result = signupSchema.safeParse({ ...validSignup, memberPhone: '+998 (90) 123-45-67' });
-		expect(result.data?.memberPhone).toBe('+998901234567');
-	});
-
-	it.each([
-		['+9989012', 'auth:validation.phoneFormat'], // 7 digits, at least 8 needed
-		['998901234567', 'auth:validation.phoneFormat'], // no "+"
-		['+0998901234', 'auth:validation.phoneFormat'], // country code starts with 0
-		['+1234567890123456', 'auth:validation.phoneFormat'], // 16 digits
-		['010-1234-5678', 'auth:validation.phoneFormat'], // local Nestar format
-		['+99890abc4567', 'auth:validation.phoneFormat'],
-		['', 'auth:validation.phoneRequired'],
-	])('rejects the phone %j', (memberPhone, key) => {
-		expect(errorOf(signupSchema.safeParse({ ...validSignup, memberPhone }), 'memberPhone')).toBe(key);
-	});
-
-	it.each([['+12345678'], ['+123456789012345']])('accepts the boundary phone %s (8 and 15 digits)', (memberPhone) => {
-		expect(signupSchema.safeParse({ ...validSignup, memberPhone }).success).toBe(true);
-	});
-
 	it('requires at least 8 characters', () => {
 		expect(errorOf(signupSchema.safeParse({ ...validSignup, memberPassword: '1234567' }), 'memberPassword')).toBe(
 			'auth:validation.passwordMin',
@@ -100,6 +78,51 @@ describe('signupSchema', () => {
 
 	it('has no composition rules', () => {
 		expect(signupSchema.safeParse({ ...validSignup, memberPassword: 'aaaaaaaa' }).success).toBe(true);
+	});
+});
+
+describe('parseTarget (D-68)', () => {
+	it('normalizes a Telegram phone number to E.164', () => {
+		expect(parseTarget('TELEGRAM', '+998 (90) 123-45-67')).toEqual({ ok: true, value: '+998901234567' });
+	});
+
+	it.each([
+		['+9989012', 'auth:validation.phoneFormat'], // 7 digits, at least 8 needed
+		['998901234567', 'auth:validation.phoneFormat'], // no "+"
+		['+0998901234', 'auth:validation.phoneFormat'], // country code starts with 0
+		['+1234567890123456', 'auth:validation.phoneFormat'], // 16 digits
+		['010-1234-5678', 'auth:validation.phoneFormat'], // local Nestar format
+		['+99890abc4567', 'auth:validation.phoneFormat'],
+		['', 'auth:validation.phoneRequired'],
+	])('rejects the phone %j', (raw, key) => {
+		expect(parseTarget('TELEGRAM', raw)).toEqual({ ok: false, key });
+	});
+
+	it.each([['+12345678'], ['+123456789012345']])('accepts the boundary phone %s (8 and 15 digits)', (raw) => {
+		expect(parseTarget('TELEGRAM', raw).ok).toBe(true);
+	});
+
+	it('trims and lower-cases an email, like the API', () => {
+		expect(parseTarget('EMAIL', '  Nova@Labs.UZ ')).toEqual({ ok: true, value: 'nova@labs.uz' });
+	});
+
+	it.each([
+		['', 'auth:validation.emailRequired'],
+		['nova', 'auth:validation.emailFormat'],
+		['nova@labs', 'auth:validation.emailFormat'],
+		[`${'a'.repeat(250)}@x.uz`, 'auth:validation.emailFormat'],
+	])('rejects the email %j', (raw, key) => {
+		expect(parseTarget('EMAIL', raw)).toEqual({ ok: false, key });
+	});
+});
+
+describe('parseCode (D-68)', () => {
+	it('takes 6 digits, spaces dropped', () => {
+		expect(parseCode(' 123 456 ')).toEqual({ ok: true, value: '123456' });
+	});
+
+	it.each(['12345', '1234567', '12a456', ''])('rejects %j', (raw) => {
+		expect(parseCode(raw)).toEqual({ ok: false, key: 'auth:validation.codeFormat' });
 	});
 });
 

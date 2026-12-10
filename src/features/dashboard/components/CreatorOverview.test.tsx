@@ -16,7 +16,6 @@ type Stats = {
 	memberImage: string;
 	memberDesc: string | null;
 	memberTelegram: string | null;
-	memberEmail: string | null;
 	memberArticles: number;
 };
 
@@ -31,8 +30,7 @@ const statsMock = (patch: Partial<Stats> = {}): MockedResponse => ({
 				memberFullName: 'Nova Labs',
 				memberImage: 'uploads/member/a.png',
 				memberDesc: 'We build support agents.',
-				memberTelegram: null,
-				memberEmail: 'hi@nova.dev',
+				memberTelegram: 'nova_labs',
 				memberProducts: 4,
 				memberArticles: 2,
 				memberViews: 1284,
@@ -117,7 +115,7 @@ describe('Creator overview (/dashboard)', () => {
 	it('lists the missing profile steps with where to fix them', async () => {
 		renderWithProviders(<DashboardHome />, {
 			auth: { status: 'member', me: creator },
-			mocks: [statsMock({ memberImage: '', memberEmail: null, memberTelegram: null, memberArticles: 0 }), agentsMock(3, 1)],
+			mocks: [statsMock({ memberImage: '', memberTelegram: null, memberArticles: 0 }), agentsMock(3, 1)],
 		});
 
 		const steps = await screen.findByRole('region', { name: 'Next steps' });
@@ -127,7 +125,7 @@ describe('Creator overview (/dashboard)', () => {
 		expect(recent.compareDocumentPosition(steps) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 		expect(screen.queryByRole('region', { name: 'Top agents by views' })).not.toBeInTheDocument();
 		expect(within(steps).getByRole('link', { name: 'Add a profile photo' })).toHaveAttribute('href', '/dashboard/settings');
-		expect(within(steps).getByRole('link', { name: 'Add Telegram or e-mail' })).toHaveAttribute('href', '/dashboard/settings');
+		expect(within(steps).getByRole('link', { name: 'Add your Telegram username' })).toHaveAttribute('href', '/dashboard/settings');
 		expect(within(steps).getByRole('link', { name: 'Write your first article' })).toHaveAttribute('href', '/dashboard/articles/new');
 		// Done steps are text, not links.
 		expect(within(steps).queryByRole('link', { name: 'Write a short bio' })).not.toBeInTheDocument();

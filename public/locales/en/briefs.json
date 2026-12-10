@@ -59,11 +59,10 @@
 			"title": "Contact directly",
 			"loading": "Loading contacts…",
 			"guestTitle": "Contacts are for members",
-			"guestText": "Log in to see the author's email and Telegram.",
+			"guestText": "Log in to see the author's Telegram.",
 			"login": "Log in to see contacts",
 			"error": "Couldn't load the contacts",
 			"none": "The author hasn't added any contacts yet. Ask in the comments.",
-			"email": "Email",
 			"telegram": "Telegram",
 			"visible": "Visible because you are signed in."
 		}

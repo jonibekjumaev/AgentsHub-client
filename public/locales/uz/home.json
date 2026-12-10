@@ -84,7 +84,7 @@
 		"label": "Nega AiHubs",
 		"contacts": {
 			"title": "Kontaktlar maxfiy.",
-			"short": "Email va Telegram faqat tizimga kirgan aʼzolarga koʻrinadi."
+			"short": "Telegram username faqat tizimga kirgan aʼzolarga koʻrinadi. Telefon raqam va email hech kimga koʻrsatilmaydi."
 		},
 		"pricing": {
 			"title": "Aniq narxlar.",
@@ -158,7 +158,7 @@
 			},
 			"step3": {
 				"title": "Agent yaratuvchi bilan bogʻlaning",
-				"text": "Tafsilotlarni email yoki Telegram orqali kelishing."
+				"text": "Tafsilotlarni Telegram yoki saytdagi xabarlar orqali kelishing."
 			},
 			"cta": {
 				"primary": "Agentlarni koʻrish",
@@ -204,8 +204,8 @@
 				"a": "Har bir agent bepul, bir martalik, oylik yoki kelishilgan, agent yaratuvchi belgilaganidek USD yoki soʻmda. Yakuniy tafsilotlarni agent yaratuvchi bilan toʻgʻridan-toʻgʻri kelishasiz."
 			},
 			"contacts": {
-				"q": "Email va Telegramni kim koʻradi?",
-				"a": "Faqat tizimga kirgan aʼzolar. Kirmagan mehmonlar kontaktlaringizni hech qachon koʻrmaydi."
+				"q": "Telefon raqamim, emailim va Telegramimni kim koʻradi?",
+				"a": "Telefon raqamingiz va emailingizni hech kim koʻrmaydi. Telegram username faqat tizimga kirgan aʼzolarga koʻrinadi."
 			},
 			"ranking": {
 				"q": "Agentlar va agent yaratuvchilar qanday baholanadi?",

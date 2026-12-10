@@ -73,7 +73,6 @@
 			"label": "Kontaktlar",
 			"hidden": "Mehmonlar uchun yashirilgan",
 			"telegram": "Telegram",
-			"email": "Email",
 			"copy": "{{label}} ni nusxalash",
 			"copied": "{{label}} nusxalandi"
 		},

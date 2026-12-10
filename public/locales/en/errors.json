@@ -5,7 +5,17 @@
 		"tooMany": "Too many failed tries. Wait a few minutes, then try again."
 	},
 	"signup": {
-		"conflict": "This nickname or phone number is already used. Try another one, or log in."
+		"conflict": "This nickname is already used. Try another one."
+	},
+	"verify": {
+		"notOnTelegram": "This number is not on Telegram. Choose email instead.",
+		"codeInvalid": "Wrong or expired code. Check it, or send a new one.",
+		"expired": "Your confirmation has expired. Confirm your phone number or email again.",
+		"wait": "Wait a minute before asking for a new code.",
+		"tooMany": "Too many codes asked for. Try again later.",
+		"unavailable": "We can't send codes right now. Try again later.",
+		"registered": "An account with this phone number or email already exists. Log in instead.",
+		"invalidTarget": "Check the phone number or email."
 	},
 	"network": "Can't reach the server. Check your connection and try again.",
 	"unauthenticated": "Please log in to continue.",

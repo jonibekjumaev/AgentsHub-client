@@ -9,12 +9,12 @@ export type ChecklistItem = { key: ChecklistKey; done: boolean; href: string };
 
 /**
  * "Next steps" on the overview: what makes a creator profile complete, read from stored fields only.
- * Contact = Telegram or e-mail: the two contacts the public profile card shows (memberPhone is not shown there).
+ * Contact = the Telegram username: the one contact the public profile card shows (phone and email are private, D-68).
  */
 export const profileChecklist = (me: Stats, paths: { newAgent: string; newArticle: string }): ChecklistItem[] => [
 	{ key: 'photo', done: Boolean(me.memberImage), href: SETTINGS_PATH },
 	{ key: 'bio', done: Boolean(me.memberDesc?.trim()), href: SETTINGS_PATH },
-	{ key: 'contact', done: Boolean(me.memberTelegram || me.memberEmail), href: SETTINGS_PATH },
+	{ key: 'contact', done: Boolean(me.memberTelegram), href: SETTINGS_PATH },
 	{ key: 'agent', done: me.memberProducts > 0, href: paths.newAgent },
 	{ key: 'article', done: me.memberArticles > 0, href: paths.newArticle },
 ];

@@ -93,7 +93,6 @@ const viewerMock = (following: boolean): MockedResponse => ({
 				__typename: 'Member',
 				_id: CREATOR_ID,
 				memberViews: 48201,
-				memberEmail: 'hello@novalabs.test',
 				memberTelegram: 'nova_labs_team',
 				meFollowed: following ? [{ __typename: 'MeFollowed', followingId: CREATOR_ID, followerId: VIEWER_ID, myFollowing: true }] : [],
 			},
@@ -141,8 +140,8 @@ describe('MemberProfile (S6)', () => {
 			auth: { status: 'member', me: viewer },
 		});
 
-		expect(await screen.findByRole('link', { name: 'hello@novalabs.test' })).toHaveAttribute('href', 'mailto:hello@novalabs.test');
-		expect(screen.getByRole('link', { name: '@nova_labs_team' })).toHaveAttribute('href', 'https://t.me/nova_labs_team');
+		expect(await screen.findByRole('link', { name: '@nova_labs_team' })).toHaveAttribute('href', 'https://t.me/nova_labs_team');
+		expect(screen.queryByText('Email')).not.toBeInTheDocument(); // private since D-68
 		expect(await screen.findByRole('button', { name: /Following @nova_labs/ })).toHaveAttribute('aria-pressed', 'true');
 	});
 
