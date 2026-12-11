@@ -96,7 +96,7 @@ const fakeDevices = (
 const fakeAssistant = () =>
 	({
 		addTurn: vi.fn(),
-		previousQuestion: vi.fn(() => 'support bot'),
+		history: vi.fn(() => [{ question: 'support bot', answer: 'Which channel?' }]),
 	} as unknown as AssistantState & { addTurn: ReturnType<typeof vi.fn> });
 
 const renderCall = (mocks: MockedResponse[], devices: VoiceDevices, assistant = fakeAssistant()) => {
@@ -131,7 +131,7 @@ describe('useVoiceCall (D-56)', () => {
 		const variables = sent[0] as { audio: File; input: unknown };
 		expect(variables.audio).toBeInstanceOf(File);
 		expect(variables.audio.name).toBe('question.webm');
-		expect(variables.input).toEqual({ locale: 'EN', previousQuestion: 'support bot' });
+		expect(variables.input).toEqual({ locale: 'EN', history: [{ question: 'support bot', answer: 'Which channel?' }] });
 
 		act(() => result.current.stop());
 		expect(result.current.phase).toBe('off');

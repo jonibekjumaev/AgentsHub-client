@@ -84,7 +84,13 @@ export type AllProductsInquiry = {
   sort?: string | null | undefined;
 };
 
+export type AssistantHistoryTurn = {
+  answer: string;
+  question: string;
+};
+
 export type AssistantInput = {
+  history?: Array<AssistantHistoryTurn> | null | undefined;
   locale?: AssistantLocale | null | undefined;
   previousQuestion?: string | null | undefined;
   question: string;
@@ -101,6 +107,7 @@ export type AssistantStatus =
   | 'SEARCH_ONLY';
 
 export type AssistantVoiceInput = {
+  history?: Array<AssistantHistoryTurn> | null | undefined;
   locale?: AssistantLocale | null | undefined;
   previousQuestion?: string | null | undefined;
 };

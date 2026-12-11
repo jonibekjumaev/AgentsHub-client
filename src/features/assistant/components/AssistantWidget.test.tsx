@@ -39,10 +39,14 @@ const answer = (overrides: Partial<AssistantAnswer> = {}): AssistantAnswer =>
 		...overrides,
 	} as AssistantAnswer);
 
-const askMock = (question: string, result: AssistantAnswer, previousQuestion?: string): MockedResponse => ({
+const askMock = (
+	question: string,
+	result: AssistantAnswer,
+	history?: { question: string; answer: string }[],
+): MockedResponse => ({
 	request: {
 		query: AskAssistantMutation,
-		variables: { input: { question, locale: 'EN', ...(previousQuestion ? { previousQuestion } : {}) } },
+		variables: { input: { question, locale: 'EN', ...(history ? { history } : {}) } },
 	},
 	result: { data: { askAssistant: result } },
 });
@@ -115,11 +119,16 @@ describe('AssistantWidget (D-54)', () => {
 		expect(screen.getByText('14 questions left today')).toBeInTheDocument();
 	});
 
-	it('sends the last answered question with a follow-up (review issue 3)', async () => {
+	it('sends the answered turns with a follow-up: the question, the answer and the agents shown (D-71)', async () => {
 		renderWithProviders(<AssistantWidget />, {
 			mocks: [
 				askMock('instagram bot', answer()),
-				askMock('a cheaper one?', answer({ answer: 'This one is free.', remainingToday: 13 }), 'instagram bot'),
+				askMock('a cheaper one?', answer({ answer: 'This one is free.', remainingToday: 13 }), [
+					{
+						question: 'instagram bot',
+						answer: `InstaReply bot answers Instagram orders for cafes.\nAgents shown: ${product.productTitle}`,
+					},
+				]),
 			],
 		});
 		await openPanel();

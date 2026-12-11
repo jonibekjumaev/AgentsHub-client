@@ -102,7 +102,7 @@ export const useVoiceCall = (
 
 				setPhase('thinking');
 				const audio = new File([recording], `question.${recordingExtension(recording.type)}`, { type: recording.type });
-				const previousQuestion = assistantRef.current.previousQuestion();
+				const history = assistantRef.current.history();
 				let voice;
 				try {
 					const { data } = await askByVoice({
@@ -110,7 +110,7 @@ export const useVoiceCall = (
 							audio,
 							input: {
 								locale: toAssistantLocale(localeRef.current),
-								...(previousQuestion ? { previousQuestion } : {}),
+								...(history.length ? { history } : {}),
 							},
 						},
 					});

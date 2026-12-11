@@ -1,4 +1,4 @@
-import type { AskAssistantMutation } from '@/gql/graphql';
+import type { AskAssistantMutation, AssistantHistoryTurn } from '@/gql/graphql';
 import { AssistantLocale } from '@/gql/enums';
 
 export type AssistantAnswer = AskAssistantMutation['askAssistant'];
@@ -14,8 +14,12 @@ export type AssistantTurn = {
 /** The server's limit (D-54); the field stops typing at it. */
 export const ASSISTANT_QUESTION_MAX = 500;
 
-/** Conversations keep their last turns only: the panel stays light, and only the last question is sent back. */
+/** Conversations keep their last turns only, so the panel stays light. */
 export const ASSISTANT_TURNS_KEPT = 10;
+
+/** D-71: the server's limits on the conversation sent with a question (more turns or longer answers are refused). */
+export const ASSISTANT_HISTORY_TURNS = 6;
+export const ASSISTANT_HISTORY_ANSWER_MAX = 600;
 
 /**
  * Public pages that carry the widget (D-54). Login/signup, the dashboard and the admin are left out, and so are pages
@@ -45,16 +49,26 @@ const LOCALES: Record<string, AssistantLocale> = {
 export const toAssistantLocale = (locale: string | undefined): AssistantLocale => LOCALES[locale ?? ''] ?? AssistantLocale.En;
 
 /**
- * The question a follow-up is read against (review issue 3): the last one that got an answer from the assistant. A
- * failed request or a used-up allowance does not count, so "a cheaper one?" still refers to the real question.
+ * What the assistant said in a turn, as the conversation sends it back: its text, and the agents it showed by title, so
+ * "a cheaper one?" or "why this one?" can be read. Cut to the server's limit.
  */
-export const previousQuestionOf = (turns: AssistantTurn[]): string | undefined => {
-	for (let i = turns.length - 1; i >= 0; i--) {
-		const answer = turns[i].answer;
-		if (answer && answer.status !== 'LIMIT_REACHED') return turns[i].question;
-	}
-	return undefined;
+const spokenOf = (answer: AssistantAnswer): string => {
+	const titles = answer.picks.map((pick) => pick.product.productTitle);
+	const text = [answer.answer.trim(), titles.length ? `Agents shown: ${titles.join(', ')}` : ''].filter(Boolean).join('\n');
+	return text.slice(0, ASSISTANT_HISTORY_ANSWER_MAX);
 };
+
+/**
+ * D-71: the conversation a question is read against: the last turns that got an answer from the assistant, oldest
+ * first. A failed request, a turn still waiting or a used-up allowance does not count, so "I said it above" still
+ * refers to what was really answered.
+ */
+export const historyOf = (turns: AssistantTurn[]): AssistantHistoryTurn[] =>
+	turns
+		.flatMap((turn) =>
+			turn.answer && turn.answer.status !== 'LIMIT_REACHED' ? [{ question: turn.question, answer: spokenOf(turn.answer) }] : [],
+		)
+		.slice(-ASSISTANT_HISTORY_TURNS);
 
 /** Questions left today, as the last answer reported it; null before the first answer. */
 export const remainingOf = (turns: AssistantTurn[]): number | null => {
