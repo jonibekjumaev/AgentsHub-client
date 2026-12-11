@@ -47,7 +47,7 @@ These apply to every page. Build them once (API client, error handler, auth stor
   - blocked member → `FORBIDDEN` with `extensions.reason: "MEMBER_BLOCKED"`: clear the token, show the "blocked" screen
 - **Signup** (`signup(input: MemberInput!)`):
   - `memberType` is **required** and must be `USER` or `CREATOR` (D-14). `ADMIN` is rejected. The type can never change later, so a person who wants to both sell and post briefs needs two accounts (D-02). Make the choice explicit in the signup form ("I build AI agents" / "I need an AI agent").
-  - `memberNick` 3–12 characters, `memberPhone` E.164 (see 3.1), `memberPassword` at least 8 characters (see 3.1).
+  - `memberNick` 3–20 characters (D-70), `memberPhone` E.164 (see 3.1), `memberPassword` at least 8 characters (see 3.1).
   - Signup can't set email / Telegram; the member adds them later in the profile.
 - **Login** (`login(input: LoginInput!)`): one error for every failed login (D-27):
   - unknown nick, deleted member or wrong password → `UNAUTHENTICATED`, message `"Wrong member nick or password!"`. There is **no** "unknown nick" state any more (`NO_MEMBER_NICK` is gone). Show one generic message.
@@ -303,7 +303,7 @@ Old values (`propertyLikes`, `propertyViews`, `propertyRank`, `propertyPrice`, `
   - New passwords (`signup.memberPassword`, `changePassword.newPassword`): at least **8 characters**, at most **72 bytes** in UTF-8, no composition rules (no "must contain a digit"). 72 bytes is fewer characters for non-Latin text (e.g. 36 Cyrillic letters, 18 emoji).
   - `login.memberPassword` and `changePassword.currentPassword`: only non-empty, so old 5–7 character passwords still log in. **Don't** apply the 8-character rule on the login form.
   - Client-side check: `password.length >= 8 && new TextEncoder().encode(password).length <= 72`.
-- Other limits: `memberNick` 3–12, `memberFullName` 3–100.
+- Other limits: `memberNick` 3–20 (D-70), `memberFullName` 3–100.
 
 **Errors**
 

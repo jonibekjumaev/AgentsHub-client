@@ -22,14 +22,14 @@ describe('loginSchema', () => {
 		['', 'auth:validation.nickRequired'],
 		['   ', 'auth:validation.nickRequired'],
 		['ab', 'auth:validation.nickLength'],
-		['abcdefghijklm', 'auth:validation.nickLength'],
+		['a'.repeat(21), 'auth:validation.nickLength'],
 	])('rejects the nick %j with %s', (memberNick, key) => {
 		expect(errorOf(loginSchema.safeParse({ memberNick, memberPassword: 'x' }), 'memberNick')).toBe(key);
 	});
 
-	it('accepts nicks of exactly 3 and 12 characters', () => {
+	it('accepts nicks of exactly 3 and 20 characters (D-70)', () => {
 		expect(loginSchema.safeParse({ memberNick: 'abc', memberPassword: 'x' }).success).toBe(true);
-		expect(loginSchema.safeParse({ memberNick: 'abcdefghijkl', memberPassword: 'x' }).success).toBe(true);
+		expect(loginSchema.safeParse({ memberNick: 'a'.repeat(20), memberPassword: 'x' }).success).toBe(true);
 	});
 
 	it('requires a password but does not apply the 8-character rule (D-26)', () => {

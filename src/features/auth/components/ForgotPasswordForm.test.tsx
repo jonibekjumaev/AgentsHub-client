@@ -55,7 +55,7 @@ describe('ForgotPasswordForm (D-68)', { timeout: 15_000 }, () => {
 		await user.paste('ab');
 		await user.click(screen.getByRole('button', { name: 'Send code' }));
 
-		expect(await screen.findByText('Nickname must be 3 to 12 characters.')).toBeInTheDocument();
+		expect(await screen.findByText('Nickname must be 3 to 20 characters.')).toBeInTheDocument();
 	});
 
 	it('says the code went to the confirmed phone or email *if* there is one, and counts down', async () => {

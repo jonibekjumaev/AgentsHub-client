@@ -7,7 +7,7 @@ import { MemberType } from '@/gql/enums';
  * Messages are i18n keys in auth.json; the form translates them.
  */
 export const NICK_MIN = 3;
-export const NICK_MAX = 12;
+export const NICK_MAX = 20; // backend D-70
 export const PASSWORD_MIN = 8; // characters (D-26)
 export const PASSWORD_MAX_BYTES = 72; // UTF-8 bytes: bcrypt ignores the rest (D-26)
 /** E.164: "+", country code without a leading 0, 8–15 digits in total (D-25). */
@@ -18,7 +18,7 @@ const utf8Bytes = (value: string) => new TextEncoder().encode(value).length;
 /** The API doesn't reformat (D-25): strip spaces, dashes, dots and brackets people type. */
 export const normalizePhone = (value: string) => value.replace(/[\s\-().]/g, '');
 
-/** @Length(3, 12) counts UTF-16 units, the same as String.length. */
+/** @Length(3, 20) counts UTF-16 units, the same as String.length. */
 const nick = z
 	.string()
 	.check(
@@ -28,7 +28,7 @@ const nick = z
 		z.maxLength(NICK_MAX, 'auth:validation.nickLength'),
 	);
 
-/** LoginInput: nick 3–12, password only non-empty — old 5–7 character passwords still log in (D-26). */
+/** LoginInput: nick 3–20, password only non-empty — old 5–7 character passwords still log in (D-26). */
 export const loginSchema = z.object({
 	memberNick: nick,
 	memberPassword: z.string().check(z.minLength(1, 'auth:validation.passwordRequired')),

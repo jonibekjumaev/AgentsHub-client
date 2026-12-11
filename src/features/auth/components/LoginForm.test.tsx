@@ -106,7 +106,7 @@ describe('LoginForm', { timeout: 15_000 }, () => {
 		await user.type(screen.getByRole('textbox', { name: 'Nickname' }), 'ab');
 		await user.click(screen.getByRole('button', { name: 'Log in' }));
 
-		expect(await screen.findByText('Nickname must be 3 to 12 characters.')).toBeInTheDocument();
+		expect(await screen.findByText('Nickname must be 3 to 20 characters.')).toBeInTheDocument();
 		expect(screen.getByText('Enter your password.')).toBeInTheDocument();
 		expect(screen.getByRole('textbox', { name: 'Nickname' })).toHaveAttribute('aria-invalid', 'true');
 	});
