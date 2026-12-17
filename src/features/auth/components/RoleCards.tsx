@@ -1,4 +1,5 @@
 import { Box, FormHelperText, Radio, Typography } from '@mui/material';
+import { PersonSearchOutlined as ClientIcon, SmartToyOutlined as CreatorIcon } from '@mui/icons-material';
 import { useController, type Control } from 'react-hook-form';
 import { useTranslation } from 'next-i18next';
 import { MemberType } from '@/gql/enums';
@@ -6,18 +7,25 @@ import { radiusPx } from '@/theme/tokens';
 import type { SignupValues } from '../schemas';
 
 const ROLES = [MemberType.User, MemberType.Creator] as const;
+const ICONS = { [MemberType.User]: ClientIcon, [MemberType.Creator]: CreatorIcon } as const;
 
-/** Signup.html "I want to": two radio cards; selected = 2px accent border + accentSoft (DESIGN §3). */
+/**
+ * The account type, like Upwork's "client or freelancer": a line saying there are two types, then two radio cards
+ * (an icon, who you are, what you do here); selected = 2px accent border + accentSoft (DESIGN §3).
+ */
 export const RoleCards = ({ control }: { control: Control<SignupValues> }) => {
 	const { t } = useTranslation('auth');
 	const { field, fieldState } = useController({ name: 'memberType', control });
 	const error = fieldState.error?.message;
-	const describedBy = error ? 'signup-role-note signup-role-error' : 'signup-role-note';
+	const describedBy = ['signup-role-intro', 'signup-role-note', error && 'signup-role-error'].filter(Boolean).join(' ');
 
 	return (
 		<Box component="fieldset" sx={{ border: 0, m: 0, p: 0, minWidth: 0 }}>
-			<Typography component="legend" sx={{ fontSize: 14, fontWeight: 700, color: 'ink', mb: 2.5, p: 0 }}>
+			<Typography component="legend" sx={{ fontSize: 16, fontWeight: 800, color: 'ink', mb: 1, p: 0 }}>
 				{t('auth:signup.roleLegend')}
+			</Typography>
+			<Typography id="signup-role-intro" sx={{ fontSize: 14, color: 'bodySoft', mb: 3 }}>
+				{t('auth:signup.roleIntro')}
 			</Typography>
 			<Box
 				role="radiogroup"
@@ -27,6 +35,7 @@ export const RoleCards = ({ control }: { control: Control<SignupValues> }) => {
 			>
 				{ROLES.map((role, index) => {
 					const selected = field.value === role;
+					const Icon = ICONS[role];
 					return (
 						<Box
 							key={role}
@@ -56,7 +65,23 @@ export const RoleCards = ({ control }: { control: Control<SignupValues> }) => {
 								sx={{ p: 0, mt: '2px' }}
 							/>
 							<Box component="span">
-								<Box component="span" sx={{ display: 'block', fontWeight: 800, color: 'ink' }}>
+								<Box
+									component="span"
+									aria-hidden="true"
+									sx={{
+										width: 40,
+										height: 40,
+										mb: 2,
+										display: 'grid',
+										placeItems: 'center',
+										borderRadius: radiusPx.md,
+										bgcolor: selected ? 'surface' : 'accentSoft',
+										color: 'primary.main',
+									}}
+								>
+									<Icon fontSize="small" />
+								</Box>
+								<Box component="span" sx={{ display: 'block', fontSize: 16, fontWeight: 800, color: 'ink' }}>
 									{t(`auth:signup.roles.${role}.title`)}
 								</Box>
 								<Box component="span" sx={{ display: 'block', mt: 0.5, fontSize: 13, lineHeight: 1.5, color: 'bodySoft' }}>

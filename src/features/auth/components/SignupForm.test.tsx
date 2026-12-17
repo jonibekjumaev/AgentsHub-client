@@ -7,6 +7,9 @@ import { renderWithProviders } from '@/test/renderWithProviders';
 import { RequestSignupCodeMutation, SignupMutation, VerifySignupCodeMutation } from '../graphql/auth';
 import { SignupForm } from './SignupForm';
 
+// These tests cover both channels: Telegram is paused in SIGNUP_CHANNELS (email only), not removed.
+vi.mock('../lib/signupChannels', () => ({ SIGNUP_CHANNELS: ['TELEGRAM', 'EMAIL'] }));
+
 const PHONE = '+998901234567';
 const TOKEN = 'verification.jwt';
 
@@ -59,7 +62,7 @@ const verifyPhone = async (user: ReturnType<typeof userEvent.setup>, code = '123
 
 /** Step 2: the account. */
 const fillAccount = async (user: ReturnType<typeof userEvent.setup>, { role = true } = {}) => {
-	if (role) await user.click(await screen.findByRole('radio', { name: /Sell agents I build/ }));
+	if (role) await user.click(await screen.findByRole('radio', { name: /I'm a creator, building agents/ }));
 	await user.click(await screen.findByRole('textbox', { name: 'Nickname' }));
 	await user.paste('nova_labs');
 	await user.click(screen.getByLabelText('Password', { selector: 'input' }));
@@ -148,7 +151,10 @@ describe('SignupForm (D-68: verify first, then the account)', { timeout: 15_000 
 		expect(await screen.findByText('+99890***67 confirmed')).toBeInTheDocument();
 		await fillAccount(user, { role: false });
 
-		expect(await screen.findByText('Choose what you want to do on AiHubs.')).toBeInTheDocument();
+		expect(await screen.findByText('Choose an account type to continue.')).toBeInTheDocument();
+		expect(screen.getByRole('group', { name: 'Choose your account type' })).toBeInTheDocument();
+		expect(screen.getByRole('radiogroup')).toHaveAccessibleDescription(/AiHubs has two kinds of accounts/);
+		expect(screen.getByRole('radio', { name: /I'm a client, ordering agents/ })).toBeInTheDocument();
 		expect(screen.getByRole('radiogroup')).toHaveAttribute('aria-invalid', 'true');
 		expect(screen.getByText("You can't switch account type later. To do both, use two accounts.")).toBeInTheDocument();
 	});

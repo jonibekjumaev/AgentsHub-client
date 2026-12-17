@@ -4,12 +4,14 @@ import { useTranslation } from 'next-i18next';
 import { FormTextField } from '@/shared/ui/FormField';
 import { SubmitButton } from '@/shared/ui/SubmitButton';
 import type { SignupVerification } from '../hooks/useSignupVerification';
+import { SIGNUP_CHANNELS } from '../lib/signupChannels';
 import { CODE_LENGTH, type VerificationChannelValue } from '../schemas';
 import { FormAlert } from './FormAlert';
 
 /**
- * D-68, the first signup step's fields, inside the signup AuthCard (its form submits `step.submit`): Telegram or email,
- * the phone number or email, then the 6-digit code with "send again" after the countdown.
+ * D-68, the first signup step's fields, inside the signup AuthCard (its form submits `step.submit`): the channel toggle
+ * (only when SIGNUP_CHANNELS has more than one), the phone number or email,
+ * then the 6-digit code with "send again" after the countdown.
  */
 export const VerifyStep = ({ step }: { step: SignupVerification }) => {
 	const { t } = useTranslation(['auth', 'errors']);
@@ -21,27 +23,31 @@ export const VerifyStep = ({ step }: { step: SignupVerification }) => {
 
 			{step.phase === 'target' ? (
 				<>
-					<Box>
-						<Typography id="verify-channel-label" sx={{ fontSize: 14, fontWeight: 700, mb: 2 }}>
-							{t('auth:verify.channelLegend')}
-						</Typography>
-						<ToggleButtonGroup
-							exclusive
-							fullWidth
-							value={step.channel}
-							onChange={(_, value: VerificationChannelValue | null) => value && step.setChannel(value)}
-							aria-labelledby="verify-channel-label"
-						>
-							<ToggleButton value="TELEGRAM" sx={{ gap: 2 }}>
-								<TelegramIcon fontSize="small" aria-hidden="true" />
-								{t('auth:verify.telegram')}
-							</ToggleButton>
-							<ToggleButton value="EMAIL" sx={{ gap: 2 }}>
-								<EmailIcon fontSize="small" aria-hidden="true" />
-								{t('auth:verify.email')}
-							</ToggleButton>
-						</ToggleButtonGroup>
-					</Box>
+					{SIGNUP_CHANNELS.length > 1 && (
+						<Box>
+							<Typography id="verify-channel-label" sx={{ fontSize: 14, fontWeight: 700, mb: 2 }}>
+								{t('auth:verify.channelLegend')}
+							</Typography>
+							<ToggleButtonGroup
+								exclusive
+								fullWidth
+								value={step.channel}
+								onChange={(_, value: VerificationChannelValue | null) => value && step.setChannel(value)}
+								aria-labelledby="verify-channel-label"
+							>
+								{SIGNUP_CHANNELS.map((channel) => (
+									<ToggleButton key={channel} value={channel} sx={{ gap: 2 }}>
+										{channel === 'TELEGRAM' ? (
+											<TelegramIcon fontSize="small" aria-hidden="true" />
+										) : (
+											<EmailIcon fontSize="small" aria-hidden="true" />
+										)}
+										{t(channel === 'TELEGRAM' ? 'auth:verify.telegram' : 'auth:verify.email')}
+									</ToggleButton>
+								))}
+							</ToggleButtonGroup>
+						</Box>
+					)}
 					<FormTextField
 						key={step.channel}
 						id="verify-target"

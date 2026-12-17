@@ -3,6 +3,7 @@ import { useMutation } from '@apollo/client';
 import type { AuthErrorMode } from '@/apollo/errorLink';
 import { toVerificationErrorKey, type ErrorKey } from '@/shared/lib/errors';
 import { RequestSignupCodeMutation, VerifySignupCodeMutation } from '../graphql/auth';
+import { SIGNUP_CHANNELS } from '../lib/signupChannels';
 import { parseCode, parseTarget, type VerificationChannelValue } from '../schemas';
 
 const context: { authErrors: AuthErrorMode } = { authErrors: 'ignore' };
@@ -17,11 +18,11 @@ export type VerifiedSignup = {
 type Phase = 'target' | 'code';
 
 /**
- * D-68, the first signup step: pick Telegram or email, get a code, type it back. `submit` does whatever the current
+ * D-68, the first signup step: pick a channel (SIGNUP_CHANNELS: email only for now), get a code, type it back. `submit` does whatever the current
  * phase needs (send the code, or check it), so Enter in either field works. Field errors are i18n keys.
  */
 export const useSignupVerification = (onVerified: (verified: VerifiedSignup) => void) => {
-	const [channel, setChannelState] = useState<VerificationChannelValue>('TELEGRAM');
+	const [channel, setChannelState] = useState<VerificationChannelValue>(SIGNUP_CHANNELS[0]);
 	const [target, setTarget] = useState('');
 	const [code, setCode] = useState('');
 	const [phase, setPhase] = useState<Phase>('target');
