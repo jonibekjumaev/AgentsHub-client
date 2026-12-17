@@ -39,10 +39,10 @@ Implement as `src/theme/tokens.ts`; the MUI theme (`src/theme/theme.ts`) reads o
 | `border` | `#E3E7EE` | Card and header borders |
 | `borderSoft` | `#EEF1F5` | Dividers inside cards |
 | `inputBorder` | `#CBD2DC` | Form controls |
-| `accent` | `#4338CA` | Primary actions, links, active nav |
-| `accentHover` | `#312E81` | Hover/pressed for accent |
-| `accentSoft` | `#EEF0FF` | Category chips, active sidebar item, selected cards |
-| `accentBorder` | `#C7CCFF` | Soft secondary buttons (Follow, Reopen) |
+| `accent` | `#334155` | Primary actions, links, active nav |
+| `accentHover` | `#1E293B` | Hover/pressed for accent |
+| `accentSoft` | `#F1F5F9` | Category chips, active sidebar item, selected cards |
+| `accentBorder` | `#CBD5E1` | Soft secondary buttons (Follow, Reopen) |
 | `success` / `successSoft` | `#0F766E` / `#E6F4F2` | OPEN status, "Free", contacts icon |
 | `warning` / `warningSoft` | `#92400E` / `#FEF3C7` | PAUSED status, rank top-3, deadline-passed hint |
 | `danger` | `#B91C1C` | Destructive text, field error text |
