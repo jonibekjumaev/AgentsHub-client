@@ -1,15 +1,15 @@
 {
-	"follow": "Kuzatish",
-	"following": "Kuzatilmoqda",
-	"unfollow": "Bekor qilish",
-	"followLabel": "@{{nick}} ni kuzatish",
-	"followingLabel": "@{{nick}} kuzatilmoqda, bekor qilish uchun bosing",
+	"follow": "Follow",
+	"following": "Following",
+	"unfollow": "Unfollow",
+	"followLabel": "Follow @{{nick}}",
+	"followingLabel": "Following @{{nick}}, bekor qilish uchun bosing",
 	"followed": "Endi @{{nick}} ni kuzatyapsiz.",
 	"unfollowed": "@{{nick}} ni kuzatish bekor qilindi.",
 	"loading": "Aʼzolar yuklanmoqda…",
 	"errorTitle": "Roʻyxatni yuklab boʻlmadi",
-	"followers_one": "{{formatted}} ta kuzatuvchi",
-	"followers_other": "{{formatted}} ta kuzatuvchi",
+	"followers_one": "{{formatted}} follower",
+	"followers_other": "{{formatted}} followers",
 	"listLabel": {
 		"followers": "Kuzatuvchilar",
 		"following": "Kuzatayotganlari"

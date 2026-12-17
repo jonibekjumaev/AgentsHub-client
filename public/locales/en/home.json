@@ -226,8 +226,6 @@
 		"all": "All creators",
 		"position": "Rank {{position}}",
 		"agents_one": "agent",
-		"agents_other": "agents",
-		"followers_one": "follower",
-		"followers_other": "followers"
+		"agents_other": "agents"
 	}
 }

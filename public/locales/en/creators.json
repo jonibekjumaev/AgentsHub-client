@@ -2,11 +2,7 @@
 	"rank": "#{{rank}}",
 	"stats": {
 		"agents_one": "agent",
-		"agents_other": "agents",
-		"followers_one": "follower",
-		"followers_other": "followers",
-		"likes_one": "like",
-		"likes_other": "likes"
+		"agents_other": "agents"
 	},
 	"list": {
 		"searchLabel": "Search creators",

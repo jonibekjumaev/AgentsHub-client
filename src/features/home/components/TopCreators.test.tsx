@@ -38,7 +38,7 @@ describe('TopCreators', () => {
 		expect(topCreatorsVariables().input).toMatchObject({ page: 1, limit: 8, sort: 'memberRank', direction: 'DESC' });
 	});
 
-	it('shows two rows of four: each creator with a profile link, rank, bio and counts, then "All creators"', async () => {
+	it('shows two rows of four short cards: profile link, rank, bio and the agent count, no Follow, then "All creators"', async () => {
 		const list = Array.from({ length: HOME_CREATORS }, (_, index) => creator(index));
 		renderWithProviders(<TopCreators />, { auth: { status: 'guest' }, mocks: [creatorsMock(list)] });
 
@@ -50,7 +50,8 @@ describe('TopCreators', () => {
 		expect(within(items[0]).getByText('@creator_0')).toBeInTheDocument();
 		expect(within(items[0]).getByText('Builds support bots, number 0.')).toBeInTheDocument();
 		expect(items[0]).toHaveTextContent('3 agents');
-		expect(items[0]).toHaveTextContent('12 followers');
+		expect(items[0]).not.toHaveTextContent('follower');
+		expect(within(items[0]).queryByRole('button')).not.toBeInTheDocument();
 		expect(screen.getByRole('link', { name: 'All creators' })).toHaveAttribute('href', '/creators');
 	});
 

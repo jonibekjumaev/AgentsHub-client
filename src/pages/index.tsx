@@ -35,7 +35,7 @@ export const getStaticProps: GetStaticProps = async ({ locale }) => {
 		client.query({ query: CreatorsCatalogQuery, variables: topCreatorsVariables() }).catch(() => undefined),
 	]);
 	return addApolloState(client, {
-		props: { ...(await serverSideTranslations(locale ?? 'en', ['common', 'home', 'briefs', 'follows', 'errors'])) },
+		props: { ...(await serverSideTranslations(locale ?? 'en', ['common', 'home', 'briefs', 'errors'])) },
 		revalidate: REVALIDATE_SECONDS,
 	});
 };

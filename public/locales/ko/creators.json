@@ -2,11 +2,7 @@
 	"rank": "#{{rank}}",
 	"stats": {
 		"agents_one": "에이전트",
-		"agents_other": "에이전트",
-		"followers_one": "팔로워",
-		"followers_other": "팔로워",
-		"likes_one": "좋아요",
-		"likes_other": "좋아요"
+		"agents_other": "에이전트"
 	},
 	"list": {
 		"searchLabel": "크리에이터 검색",

@@ -226,8 +226,6 @@
 		"all": "모든 크리에이터",
 		"position": "{{position}}위",
 		"agents_one": "에이전트",
-		"agents_other": "에이전트",
-		"followers_one": "팔로워",
-		"followers_other": "팔로워"
+		"agents_other": "에이전트"
 	}
 }

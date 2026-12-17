@@ -2,7 +2,6 @@ import NextLink from 'next/link';
 import { Box, Link, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import { useTranslation } from 'next-i18next';
-import { FollowButton } from '@/features/follows';
 import type { CatalogCreatorFragment } from '@/gql/graphql';
 import { useFormat } from '@/shared/lib/format';
 import { mediaUrl } from '@/shared/lib/media';
@@ -20,6 +19,9 @@ const NEUTRAL: readonly [string, string] = categoryTint('OTHER');
 type CreatorProduct = NonNullable<CatalogCreatorFragment['memberTopProducts']>[number];
 
 const agentHref = (productId: string) => `/agents/${productId}`;
+
+/** Lines of bio a card shows (the bio is up to 500 characters, D-35); the full text is on the profile. */
+const BIO_LINES = 6;
 
 /** "$29 / mo", "$79", "Free" (green) or "Custom". */
 const ProductPrice = ({ product }: { product: CreatorProduct }) => {
@@ -42,45 +44,12 @@ const ProductPrice = ({ product }: { product: CreatorProduct }) => {
 	);
 };
 
-/** One stat of the strip: a big number over a small label ("1 follower", "3 followers"). */
-const Stat = ({ value, label, divider }: { value: string; label: string; divider: boolean }) => (
-	<Box
-		component="span"
-		sx={{
-			display: 'flex',
-			flexDirection: 'column',
-			alignItems: 'center',
-			gap: 0.25,
-			px: 1,
-			py: 2.5,
-			borderLeft: divider ? 1 : 0,
-			borderColor: 'border',
-		}}
-	>
-		<Box
-			component="span"
-			sx={{
-				fontFamily: fonts.display,
-				fontSize: 22,
-				fontWeight: 800,
-				letterSpacing: '-0.02em',
-				color: 'ink',
-				lineHeight: 1.1,
-			}}
-		>
-			{value}
-		</Box>
-		<Box component="span" sx={{ fontSize: 12, color: 'bodySoft' }}>
-			{label}
-		</Box>
-	</Box>
-);
-
 type CreatorCardProps = { creator: CatalogCreatorFragment; index: number };
 
 /**
  * One creator of /creators (agentshub-creators design, D-45): a cover in the main category's tint with the rank,
- * the avatar over it next to Follow, name and @handle, a 2-line bio, the stats strip, up to 2 agents, then the
+ * the avatar over it, name and @handle, the bio (up to 6 lines: creators write about their experience), how many
+ * agents they built, up to 2 of them, then the
  * categories the creator builds in. The #1 creator's card stands out.
  */
 export const CreatorCard = ({ creator, index }: CreatorCardProps) => {
@@ -93,7 +62,6 @@ export const CreatorCard = ({ creator, index }: CreatorCardProps) => {
 	const top = creator.memberTopProducts ?? [];
 	const image = mediaUrl(creator.memberImage);
 	const first = creator.memberRankPosition === 1;
-	const following = (creator.meFollowed ?? []).some((item) => item.myFollowing);
 
 	return (
 		<Box
@@ -153,7 +121,6 @@ export const CreatorCard = ({ creator, index }: CreatorCardProps) => {
 					>
 						{!image && initialsOf(name)}
 					</Box>
-					<FollowButton memberId={creator._id} nick={creator.memberNick} following={following} variant="pill" />
 				</Box>
 
 				<Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5, minWidth: 0 }}>
@@ -185,12 +152,13 @@ export const CreatorCard = ({ creator, index }: CreatorCardProps) => {
 
 				<Typography
 					sx={{
-						minHeight: '3em',
+						minHeight: '4.5em',
 						fontSize: 15,
 						lineHeight: 1.5,
+						whiteSpace: 'pre-line',
 						color: creator.memberDesc ? 'bodySoft' : creatorCard.emptyBio,
 						display: '-webkit-box',
-						WebkitLineClamp: 2,
+						WebkitLineClamp: BIO_LINES,
 						WebkitBoxOrient: 'vertical',
 						overflow: 'hidden',
 						overflowWrap: 'anywhere',
@@ -199,26 +167,26 @@ export const CreatorCard = ({ creator, index }: CreatorCardProps) => {
 					{creator.memberDesc || t('creators:card.noBio')}
 				</Typography>
 
-				<Box
+				<Typography
 					sx={{
-						display: 'grid',
-						gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-						borderRadius: '14px',
+						m: 0,
+						alignSelf: 'flex-start',
+						display: 'inline-flex',
+						alignItems: 'baseline',
+						gap: 1,
+						px: 2.5,
+						py: 1,
+						borderRadius: radiusPx.pill,
 						bgcolor: 'ground',
+						fontSize: 13,
+						color: 'bodySoft',
 					}}
 				>
-					<Stat value={format.number(agents)} label={t('creators:stats.agents', { count: agents })} divider={false} />
-					<Stat
-						value={format.number(creator.memberFollowers)}
-						label={t('creators:stats.followers', { count: creator.memberFollowers })}
-						divider
-					/>
-					<Stat
-						value={format.number(creator.memberLikes)}
-						label={t('creators:stats.likes', { count: creator.memberLikes })}
-						divider
-					/>
-				</Box>
+					<Box component="span" sx={{ fontFamily: fonts.display, fontSize: 15, fontWeight: 800, color: 'ink' }}>
+						{format.number(agents)}
+					</Box>
+					<span>{t('creators:stats.agents', { count: agents })}</span>
+				</Typography>
 
 				{agents > 0 ? (
 					<Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>

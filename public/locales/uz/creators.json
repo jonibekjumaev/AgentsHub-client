@@ -2,11 +2,7 @@
 	"rank": "#{{rank}}",
 	"stats": {
 		"agents_one": "agent",
-		"agents_other": "agent",
-		"followers_one": "kuzatuvchi",
-		"followers_other": "kuzatuvchi",
-		"likes_one": "layk",
-		"likes_other": "layk"
+		"agents_other": "agent"
 	},
 	"list": {
 		"searchLabel": "Agent yaratuvchilarni qidirish",

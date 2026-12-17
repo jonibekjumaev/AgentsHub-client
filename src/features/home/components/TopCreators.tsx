@@ -5,7 +5,6 @@ import { ArrowForwardRounded as ArrowForwardRoundedIcon } from '@mui/icons-mater
 import { useTranslation } from 'next-i18next';
 import { agentGridSx } from '@/features/agents';
 import { CreatorsCatalogQuery, memberHref } from '@/features/creators';
-import { FollowButton } from '@/features/follows';
 import type { CatalogCreatorFragment } from '@/gql/graphql';
 import { useFormat } from '@/shared/lib/format';
 import { Avatar } from '@/shared/ui/Avatar';
@@ -15,18 +14,9 @@ import { useInView } from '../hooks/useInView';
 import { topCreatorsVariables } from '../lib/home';
 import { Reveal, SectionTitle, displaySx, focusRingSx, frameSx, outlineButtonSx, revealSx } from './kit';
 
-const Stat = ({ value, label }: { value: string; label: string }) => (
-	<span>
-		<Box component="b" sx={{ color: 'ink', fontWeight: 700 }}>
-			{value}
-		</Box>{' '}
-		{label}
-	</span>
-);
-
 type CardProps = { creator: CatalogCreatorFragment; index: number; inView: boolean };
 
-/** One creator: avatar, name and nick, the nightly rank, two lines of bio, agents and followers, Follow. */
+/** One creator, kept short: avatar, name and nick, the nightly rank, two lines of bio, how many agents. */
 const TopCreatorCard = ({ creator, index, inView }: CardProps) => {
 	const { t } = useTranslation('home');
 	const format = useFormat();
@@ -93,35 +83,22 @@ const TopCreatorCard = ({ creator, index, inView }: CardProps) => {
 				</Typography>
 			)}
 			<Box
-				sx={{
-					mt: 'auto',
-					pt: 3,
-					borderTop: 1,
-					borderColor: 'borderSoft',
-					display: 'flex',
-					flexWrap: 'wrap',
-					alignItems: 'center',
-					justifyContent: 'space-between',
-					gap: 2.5,
-				}}
+				component="span"
+				sx={{ mt: 'auto', pt: 3, borderTop: 1, borderColor: 'borderSoft', fontSize: 13, color: 'bodySoft' }}
 			>
-				<Box component="span" sx={{ display: 'flex', flexWrap: 'wrap', columnGap: 3, rowGap: 1, fontSize: 13, color: 'bodySoft' }}>
-					<Stat value={format.compact(agents)} label={t('home:creators.agents', { count: agents })} />
-					<Stat
-						value={format.compact(creator.memberFollowers)}
-						label={t('home:creators.followers', { count: creator.memberFollowers })}
-					/>
-				</Box>
-				<FollowButton memberId={creator._id} nick={creator.memberNick} size="small" />
+				<Box component="b" sx={{ color: 'ink', fontWeight: 700 }}>
+					{format.compact(agents)}
+				</Box>{' '}
+				{t('home:creators.agents', { count: agents })}
 			</Box>
 		</Box>
 	);
 };
 
 /**
- * "Top Creators", after "How it works": the eight best-ranked creators, two rows of four (the agents' grid).
- * The list is in the build-time cache (pages/index getStaticProps). Nothing to show, or the list failed → the
- * block is left out: the rest of the page does not depend on it.
+ * "Top creators", after "How it works": the eight best-ranked creators, two rows of four (the agents' grid), in
+ * short cards (the full card with agents is on /creators). The list is in the build-time cache (pages/index
+ * getStaticProps). Nothing to show, or the list failed → the block is left out.
  */
 export const TopCreators = () => {
 	const { t } = useTranslation('home');

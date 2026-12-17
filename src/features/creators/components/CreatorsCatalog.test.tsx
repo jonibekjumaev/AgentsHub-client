@@ -144,7 +144,7 @@ describe('CreatorsCatalog (agentshub-creators design, D-45)', () => {
 		expect(screen.getByRole('heading', { name: 'Build AI agents?' })).toBeInTheDocument();
 	});
 
-	it('renders a card as the design: rank, name link, handle, bio, stats, 2 agents, "See all", specialty tags', async () => {
+	it('renders a card as the design: rank, name link, handle, bio, agent count, 2 agents, "See all", specialty tags', async () => {
 		const creators = [
 			makeCatalogCreator({ memberActiveProducts: 3 }, 0),
 			makeCatalogCreator(
@@ -170,9 +170,7 @@ describe('CreatorsCatalog (agentshub-creators design, D-45)', () => {
 			'/members/6ac7992dd87bde19b9216c99',
 		);
 		expect(within(first).getByText('@nova_labs')).toBeInTheDocument();
-		expect(within(first).getByText('agents')).toBeInTheDocument();
-		expect(within(first).getByText('followers')).toBeInTheDocument();
-		expect(within(first).getByText('like')).toBeInTheDocument();
+		expect(within(first).getByText('agents').parentElement).toHaveTextContent('3agents');
 		expect(within(first).getByRole('heading', { name: 'Agents by Nova Labs' })).toBeInTheDocument();
 		expect(within(first).getByRole('link', { name: /HelpDesk Copilot/ })).toHaveTextContent('$49 / mo');
 		expect(within(first).getByRole('link', { name: /FAQ Bot Starter/ })).toHaveTextContent('Free');
@@ -187,31 +185,20 @@ describe('CreatorsCatalog (agentshub-creators design, D-45)', () => {
 		expect(within(second).getByText('#7')).toBeInTheDocument();
 		expect(within(second).getByText('This creator has not added a bio yet.')).toBeInTheDocument();
 		expect(within(second).getByText('No agents listed yet.')).toBeInTheDocument();
-		expect(within(second).getByText('follower')).toBeInTheDocument();
+		expect(within(second).getByText('agents')).toBeInTheDocument();
 		expect(within(second).queryByRole('link', { name: /See all/ })).not.toBeInTheDocument();
 		// Both agents already shown: no "See all".
 		expect(within(third).getAllByRole('link', { name: /HelpDesk Copilot|FAQ Bot Starter/ })).toHaveLength(2);
 		expect(within(third).queryByRole('link', { name: /^See / })).not.toBeInTheDocument();
 	});
 
-	it('sends a guest who clicks Follow to login and back', async () => {
-		const user = userEvent.setup();
+	it('a card has no Follow button, no followers and no likes: those live on the profile', async () => {
 		renderCatalog([listMock(at('/creators'), creatorsOf(1))]);
 
-		await user.click(within(await grid()).getByRole('button', { name: 'Follow @nova_labs' }));
-		expect(mockRouter.asPath).toBe(`/login?next=${encodeURIComponent('/creators')}`);
-	});
-
-	it('starts Follow from meFollowed for a member', async () => {
-		const followed = makeCatalogCreator({
-			meFollowed: [
-				{ __typename: 'MeFollowed', followerId: user._id, followingId: '6ac7992dd87bde19b9216c99', myFollowing: true },
-			],
-		});
-		renderCatalog([listMock(at('/creators'), [followed])], { auth: { status: 'member', me: user } });
-
-		const button = await within(await grid()).findByRole('button', { name: 'Following @nova_labs, click to unfollow' });
-		expect(button).toHaveAttribute('aria-pressed', 'true');
+		const [card] = within(await grid()).getAllByRole('article');
+		expect(within(card).queryByRole('button', { name: /Follow/ })).not.toBeInTheDocument();
+		expect(within(card).queryByText(/^followers?$/)).not.toBeInTheDocument();
+		expect(within(card).queryByText(/^likes?$/)).not.toBeInTheDocument();
 	});
 
 	it('shows the live counts; an empty category is disabled; the switch is on by default', async () => {
