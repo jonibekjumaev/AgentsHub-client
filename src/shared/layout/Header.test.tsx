@@ -108,7 +108,7 @@ describe('Header mobile drawer', () => {
 		expect(within(nav).getByRole('link', { name: 'Briefs' })).toHaveAttribute('aria-current', 'page');
 		expect(within(nav).getAllByRole('link')).toHaveLength(4);
 		expect(within(drawer).getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/login');
-		expect(within(drawer).getByRole('button', { name: 'Language: English' })).toBeInTheDocument();
+		expect(within(drawer).getByRole('button', { name: 'Language: Oʻzbekcha' })).toBeInTheDocument();
 
 		await user.click(within(drawer).getByRole('button', { name: 'Close menu' }));
 		await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());

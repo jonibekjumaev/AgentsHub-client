@@ -4,10 +4,10 @@ import { buildRobots, buildSitemap, localizedUrl } from './sitemap';
 const SITE = 'https://agentshub.test';
 
 describe('sitemap (S10)', () => {
-	it('localizes paths like Seo does (en without a prefix)', () => {
-		expect(localizedUrl(SITE, '/', 'en')).toBe('https://agentshub.test/');
+	it('localizes paths like Seo does (uz, the default, without a prefix)', () => {
+		expect(localizedUrl(SITE, '/', 'uz')).toBe('https://agentshub.test/');
 		expect(localizedUrl(SITE, '/', 'ko')).toBe('https://agentshub.test/ko');
-		expect(localizedUrl(SITE, '/agents/1', 'uz')).toBe('https://agentshub.test/uz/agents/1');
+		expect(localizedUrl(SITE, '/agents/1', 'en')).toBe('https://agentshub.test/en/agents/1');
 	});
 
 	it('lists each URL once with hreflang alternates and escapes it', () => {

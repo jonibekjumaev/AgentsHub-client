@@ -14,7 +14,7 @@ Backend (NestJS + GraphQL) lives in a separate repo: `C:\Users\jonik\Desktop\Age
 
 ## Stack
 Next.js 14 **Pages Router** (no App Router) · React 18 · TypeScript (strict) · MUI 5 + Emotion ·
-Apollo Client 3 · next-i18next (`en` default, `ko`, `uz`) · yarn.
+Apollo Client 3 · next-i18next (`uz` default, `en`, `ko`) · yarn.
 
 ## Naming (important)
 - Nestar "property" = AgentsHub **agent** (product). Nestar "agent" (person) = AgentsHub **creator**.

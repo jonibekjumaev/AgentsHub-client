@@ -1,10 +1,12 @@
 /**
  * sitemap.xml and robots.txt builders (S10). Pure functions: the pages fetch the ids and pass them in.
- * Every URL is listed once in the default locale with hreflang alternates for ko and uz (the same
- * scheme as shared/layout/Seo: en has no prefix).
+ * Every URL is listed once in the default locale with hreflang alternates for the others (the same
+ * scheme as shared/layout/Seo: the default, uz, has no prefix).
  */
-export const SITEMAP_LOCALES = ['en', 'ko', 'uz'] as const;
-export const DEFAULT_LOCALE = 'en';
+import { DEFAULT_LOCALE, LOCALES } from '@/shared/lib/locale';
+
+export { DEFAULT_LOCALE };
+export const SITEMAP_LOCALES = LOCALES;
 
 export const STATIC_PATHS = ['/', '/agents', '/briefs', '/creators', '/community', '/faq', '/about'] as const;
 

@@ -51,9 +51,9 @@ describe('Seo', () => {
 		expect(attr('meta[property="og:url"]', 'content')).toBe(`${SITE}/ko/agents/abc`);
 		expect(document.querySelectorAll('link[rel="alternate"]')).toHaveLength(4);
 		expect(alternates()).toEqual({
-			en: `${SITE}/agents/abc`,
+			en: `${SITE}/en/agents/abc`,
 			ko: `${SITE}/ko/agents/abc`,
-			uz: `${SITE}/uz/agents/abc`,
+			uz: `${SITE}/agents/abc`,
 			'x-default': `${SITE}/agents/abc`,
 		});
 		expect(document.querySelector('meta[name="robots"]')).toBeNull();
@@ -61,11 +61,11 @@ describe('Seo', () => {
 
 	it('uses canonicalPath (with its query) for the canonical and alternate URLs', () => {
 		mockRouter.setCurrentUrl('/agents?category=sales&sort=rank&page=3');
-		mockRouter.locale = 'uz';
+		mockRouter.locale = 'en';
 		renderWithProviders(<Seo title="Sales AI agents" canonicalPath="/agents?category=sales" />, { auth: {} });
 
-		expect(attr('link[rel="canonical"]', 'href')).toBe(`${SITE}/uz/agents?category=sales`);
-		expect(alternates()).toMatchObject({ en: `${SITE}/agents?category=sales`, ko: `${SITE}/ko/agents?category=sales` });
+		expect(attr('link[rel="canonical"]', 'href')).toBe(`${SITE}/en/agents?category=sales`);
+		expect(alternates()).toMatchObject({ uz: `${SITE}/agents?category=sales`, ko: `${SITE}/ko/agents?category=sales` });
 	});
 
 	it('links the home page without a trailing slash in other locales', () => {
@@ -73,7 +73,7 @@ describe('Seo', () => {
 		renderWithProviders(<Seo />, { auth: {} });
 
 		expect(attr('link[rel="canonical"]', 'href')).toBe(`${SITE}/`);
-		expect(alternates()).toMatchObject({ ko: `${SITE}/ko`, uz: `${SITE}/uz` });
+		expect(alternates()).toMatchObject({ ko: `${SITE}/ko`, en: `${SITE}/en`, uz: `${SITE}/`, 'x-default': `${SITE}/` });
 	});
 
 	it('noindex pages get robots noindex and no canonical or alternates', () => {

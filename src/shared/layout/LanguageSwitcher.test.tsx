@@ -19,15 +19,16 @@ describe('LanguageSwitcher', () => {
 		const { menu } = await openMenu();
 		expect(within(menu).getByRole('menuitem', { name: 'English' })).toHaveAttribute(
 			'href',
-			'/agents?category=SALES&page=2',
+			'/en/agents?category=SALES&page=2',
 		);
 		expect(within(menu).getByRole('menuitem', { name: '한국어' })).toHaveAttribute(
 			'href',
 			'/ko/agents?category=SALES&page=2',
 		);
+		// Uzbek is the default: no prefix
 		expect(within(menu).getByRole('menuitem', { name: 'Oʻzbekcha' })).toHaveAttribute(
 			'href',
-			'/uz/agents?category=SALES&page=2',
+			'/agents?category=SALES&page=2',
 		);
 		expect(within(menu).getByRole('menuitem', { name: 'Oʻzbekcha' })).toHaveAttribute('hreflang', 'uz');
 	});
@@ -40,8 +41,8 @@ describe('LanguageSwitcher', () => {
 		expect(screen.getByRole('button', { name: 'Language: 한국어' })).toHaveTextContent('KO');
 		const { menu } = await openMenu();
 		expect(within(menu).getByRole('menuitem', { name: '한국어' })).toHaveAttribute('aria-current', 'true');
-		expect(within(menu).getByRole('menuitem', { name: 'English' })).toHaveAttribute('href', '/');
-		expect(within(menu).getByRole('menuitem', { name: 'Oʻzbekcha' })).toHaveAttribute('href', '/uz');
+		expect(within(menu).getByRole('menuitem', { name: 'English' })).toHaveAttribute('href', '/en');
+		expect(within(menu).getByRole('menuitem', { name: 'Oʻzbekcha' })).toHaveAttribute('href', '/');
 		mockRouter.locale = undefined;
 	});
 
@@ -50,9 +51,9 @@ describe('LanguageSwitcher', () => {
 		renderWithProviders(<LanguageSwitcher />, { auth: {} });
 
 		const { user, menu } = await openMenu();
-		await user.click(within(menu).getByRole('menuitem', { name: 'Oʻzbekcha' }));
+		await user.click(within(menu).getByRole('menuitem', { name: 'English' }));
 
-		expect(mockRouter.locale).toBe('uz');
+		expect(mockRouter.locale).toBe('en');
 		expect(mockRouter.asPath).toBe('/briefs?status=OPEN');
 		mockRouter.locale = undefined;
 	});

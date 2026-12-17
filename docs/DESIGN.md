@@ -187,7 +187,7 @@ the header "Dashboard" button leads ADMIN to `/admin/members`.
 
 ## 6. i18n
 
-- Library: `next-i18next`. Locales: `en` (default, no URL prefix), `ko`, `uz`. `localeDetection: false`.
+- Library: `next-i18next`. Locales: `uz` (default, no URL prefix: `aihubs.uz` opens in Uzbek), `en` (`/en`), `ko` (`/ko`). `localeDetection: false`. `fallbackLng: 'en'` is set explicitly, because next-i18next otherwise falls back to the default locale.
 - Files: `public/locales/{en,ko,uz}/{common,auth,agents,briefs,creators,community,dashboard,admin,errors}.json`.
 - No hard-coded UI strings in components — always `t('namespace:key')`. User content is never translated.
 - Backend errors map by code/message to keys in `errors.json`; raw backend text is never shown.
