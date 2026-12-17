@@ -220,5 +220,14 @@
 				"a": "Yes. Create a listing with a clear description, a demo link and a price, and it appears in the marketplace."
 			}
 		}
+	},
+	"creators": {
+		"title": "Top Creators",
+		"all": "All creators",
+		"position": "Rank {{position}}",
+		"agents_one": "agent",
+		"agents_other": "agents",
+		"followers_one": "follower",
+		"followers_other": "followers"
 	}
 }

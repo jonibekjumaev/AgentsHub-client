@@ -220,5 +220,14 @@
 				"a": "Ha. Agentingizni aniq tavsif, demo havola va narx bilan joylang — u marketplace da chiqadi."
 			}
 		}
+	},
+	"creators": {
+		"title": "Top kreatorlar",
+		"all": "Barcha kreatorlar",
+		"position": "{{position}}-oʻrin",
+		"agents_one": "agent",
+		"agents_other": "agent",
+		"followers_one": "kuzatuvchi",
+		"followers_other": "kuzatuvchi"
 	}
 }

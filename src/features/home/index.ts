@@ -6,4 +6,5 @@ export {
 	categoryAgentsVariables,
 	homeAgentsVariables,
 	latestBriefsVariables,
+	topCreatorsVariables,
 } from './lib/home';

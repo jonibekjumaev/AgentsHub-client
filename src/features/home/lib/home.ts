@@ -61,3 +61,11 @@ export const categoryAgentsVariables = (category: AgentCategory) => ({
 		search: { categoryList: [category] },
 	},
 });
+
+/** "Top Creators" (home): two rows of four. */
+export const HOME_CREATORS = 8;
+
+/** The best-ranked creators: the nightly rank from likes and views by other members (D-22), as /creators sorts. */
+export const topCreatorsVariables = () => ({
+	input: { page: 1, limit: HOME_CREATORS, sort: 'memberRank', direction: Direction.Desc, search: {} },
+});

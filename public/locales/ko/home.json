@@ -220,5 +220,14 @@
 				"a": "네. 명확한 설명, 데모 링크, 가격으로 등록하면 마켓플레이스에 표시됩니다."
 			}
 		}
+	},
+	"creators": {
+		"title": "최고의 크리에이터",
+		"all": "모든 크리에이터",
+		"position": "{{position}}위",
+		"agents_one": "에이전트",
+		"agents_other": "에이전트",
+		"followers_one": "팔로워",
+		"followers_other": "팔로워"
 	}
 }
