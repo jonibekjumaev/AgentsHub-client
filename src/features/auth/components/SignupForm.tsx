@@ -11,12 +11,16 @@ import { SubmitButton } from '@/shared/ui/SubmitButton';
 import { useGuestOnly } from '../hooks/useGuestOnly';
 import { useSignup } from '../hooks/useSignup';
 import { useSignupVerification, type VerifiedSignup } from '../hooks/useSignupVerification';
+import { SIGNUP_CHANNELS } from '../lib/signupChannels';
 import { meetsPasswordRule, signupSchema, type SignupData, type SignupValues } from '../schemas';
 import { AuthCard, AuthCardSkeleton } from './AuthCard';
 import { FormAlert } from './FormAlert';
 import { RoleCards } from './RoleCards';
 import { VerifyStep } from './VerifyStep';
 import { WhyAgentsHub } from './WhyAgentsHub';
+
+// Telegram is paused (SIGNUP_CHANNELS): the page then speaks of the email alone, not "a phone number or an email".
+const EMAIL_ONLY = !SIGNUP_CHANNELS.includes('TELEGRAM');
 
 /**
  * Signup.html in two steps (D-68): first a phone number (code in Telegram) or an email is proven, then role cards
@@ -63,7 +67,7 @@ export const SignupForm = () => {
 				{showForm && !verified ? (
 					<AuthCard
 						title={t('auth:signup.title')}
-						subtitle={t('auth:verify.subtitle')}
+						subtitle={t(EMAIL_ONLY ? 'auth:verify.subtitleEmail' : 'auth:verify.subtitle')}
 						onSubmit={(event) => {
 							event.preventDefault();
 							void step.submit();
@@ -71,7 +75,7 @@ export const SignupForm = () => {
 					>
 						<VerifyStep step={step} />
 						<Typography variant="caption" component="p" sx={{ lineHeight: 1.6 }}>
-							{t('auth:signup.privacy')}
+							{t(EMAIL_ONLY ? 'auth:signup.privacyEmail' : 'auth:signup.privacy')}
 						</Typography>
 					</AuthCard>
 				) : showForm && verified ? (
@@ -123,7 +127,7 @@ export const SignupForm = () => {
 							{t('auth:signup.submit')}
 						</SubmitButton>
 						<Typography variant="caption" component="p" sx={{ lineHeight: 1.6 }}>
-							{t('auth:signup.privacy')}
+							{t(EMAIL_ONLY ? 'auth:signup.privacyEmail' : 'auth:signup.privacy')}
 						</Typography>
 					</AuthCard>
 				) : (
