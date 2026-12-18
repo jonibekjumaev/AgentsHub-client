@@ -113,7 +113,8 @@ export const CreatorsCatalog = () => {
 	const hiddenEmpty = facets.data?.getCreatorFacets.withoutAgents ?? 0;
 
 	const canFollow = member && me?.memberType !== 'ADMIN';
-	const showBecome = status === 'guest' || (member && me?.memberType === 'USER');
+	// "Become a creator" is a signup: only a guest can take it (a member's account type can't change, D-14)
+	const showBecome = status === 'guest';
 	const canPost = canPostBrief(status, me?.memberType);
 	const creators = data?.getCreators.list ?? [];
 	const total = data?.getCreators.metaCounter?.[0]?.total ?? 0;

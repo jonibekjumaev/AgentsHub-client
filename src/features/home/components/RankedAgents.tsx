@@ -12,6 +12,7 @@ import { ErrorState } from '@/shared/ui/ErrorState';
 import { colors, home } from '@/theme/tokens';
 import { HomeAgentsQuery } from '../graphql/home';
 import { useInView } from '../hooks/useInView';
+import { canSellFrom, sellHrefFor, useHomeAudience } from '../lib/audience';
 import { HOME_AGENT_TABS, homeAgentsVariables, type HomeAgentTab } from '../lib/home';
 import { Reveal, SectionTitle, focusRingSx, frameSx, outlineButtonSx, revealSx } from './kit';
 
@@ -28,7 +29,7 @@ const RankedAgentItem = ({ agent, index, showPosition, inView }: ItemProps) => (
 );
 
 /** A short list ends with this card: an invitation to list an agent, in the empty grid spot. */
-const SlotCard = ({ tab }: { tab: HomeAgentTab }) => {
+const SlotCard = ({ tab, href }: { tab: HomeAgentTab; href: string }) => {
 	const { t } = useTranslation('home');
 	return (
 		<Box
@@ -51,7 +52,7 @@ const SlotCard = ({ tab }: { tab: HomeAgentTab }) => {
 				{t(tab === 'free' ? 'home:agents.slot.free' : 'home:agents.slot.any')}
 			</Typography>
 			<Typography sx={{ maxWidth: 260, fontSize: 14, color: 'bodySoft' }}>{t('home:agents.slot.text')}</Typography>
-			<Button component={NextLink} href="/signup" sx={{ mt: 2, minHeight: 42, px: 5, ...focusRingSx }}>
+			<Button component={NextLink} href={href} sx={{ mt: 2, minHeight: 42, px: 5, ...focusRingSx }}>
 				{t('home:sellAgent')}
 			</Button>
 		</Box>
@@ -66,6 +67,9 @@ export const RankedAgents = () => {
 	const { t } = useTranslation('home');
 	const format = useFormat();
 	const [tab, setTab] = useState<HomeAgentTab>('top');
+	// the "list your agent" invitations are for guests and creators only
+	const audience = useHomeAudience();
+	const sells = canSellFrom(audience);
 	// All three lists are in the build-time cache; switching only reads it.
 	const { data, loading, error, refetch } = useQuery(HomeAgentsQuery, { variables: homeAgentsVariables(tab) });
 	// The unfiltered list's total names the "all agents" button on every tab.
@@ -105,10 +109,14 @@ export const RankedAgents = () => {
 					<Typography variant="h3" sx={{ fontSize: 28, fontWeight: 700 }}>
 						{t('home:agents.emptyTitle')}
 					</Typography>
-					<Typography sx={{ maxWidth: 440, fontSize: 16, color: 'bodySoft' }}>{t('home:agents.emptyText')}</Typography>
-					<Button component={NextLink} href="/signup" sx={{ mt: 2, minHeight: 46, px: 5.5, ...focusRingSx }}>
-						{t('home:sellAgent')}
-					</Button>
+					{sells && (
+						<>
+							<Typography sx={{ maxWidth: 440, fontSize: 16, color: 'bodySoft' }}>{t('home:agents.emptyText')}</Typography>
+							<Button component={NextLink} href={sellHrefFor(audience)} sx={{ mt: 2, minHeight: 46, px: 5.5, ...focusRingSx }}>
+								{t('home:sellAgent')}
+							</Button>
+						</>
+					)}
 				</Box>
 			);
 		}
@@ -118,7 +126,7 @@ export const RankedAgents = () => {
 				{agents.map((agent, index) => (
 					<RankedAgentItem key={agent._id} agent={agent} index={index} showPosition={tab === 'top'} inView={inView} />
 				))}
-				{agents.length % GRID_COLUMNS !== 0 && <SlotCard tab={tab} />}
+				{sells && agents.length % GRID_COLUMNS !== 0 && <SlotCard tab={tab} href={sellHrefFor(audience)} />}
 			</Box>
 		);
 	};

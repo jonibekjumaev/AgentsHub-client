@@ -294,11 +294,23 @@ describe('CreatorsCatalog (agentshub-creators design, D-45)', () => {
 		expect(screen.queryByRole('link', { name: 'Post a brief instead' })).not.toBeInTheDocument();
 	});
 
-	it('hides "Become a creator" from creators', async () => {
-		renderCatalog([listMock(at('/creators'), creatorsOf(1))], { auth: { status: 'member', me: creatorMe } });
+	it('hides "Become a creator" from creators and from agent buyers: their account type is set', async () => {
+		const creator = renderCatalog([listMock(at('/creators'), creatorsOf(1))], { auth: { status: 'member', me: creatorMe } });
 		await grid();
-
 		expect(screen.queryByRole('link', { name: /Become a creator/ })).not.toBeInTheDocument();
+		creator.unmount();
+
+		renderCatalog([listMock(at('/creators'), creatorsOf(1))], { auth: { status: 'member', me: user } });
+		await grid();
+		expect(screen.queryByRole('link', { name: /Become a creator/ })).not.toBeInTheDocument();
+	});
+
+	it('sends a guest from "Become a creator" to signup with the creator card picked', async () => {
+		renderCatalog([listMock(at('/creators'), creatorsOf(1))], { auth: { status: 'guest' } });
+		await grid();
+		for (const link of screen.getAllByRole('link', { name: /Become a creator/ })) {
+			expect(link).toHaveAttribute('href', '/signup?role=CREATOR');
+		}
 	});
 
 	it('shows the error state with a working retry', async () => {

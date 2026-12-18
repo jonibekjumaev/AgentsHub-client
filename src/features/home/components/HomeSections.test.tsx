@@ -117,7 +117,7 @@ describe('RankedAgents', () => {
 		const top = await screen.findByRole('list', { name: 'Top-ranked' });
 		expect(within(top).getAllByRole('listitem')).toHaveLength(6);
 		expect(within(top).getByRole('heading', { name: 'Built an agent?' })).toBeInTheDocument();
-		expect(within(top).getByRole('link', { name: 'Sell your agent' })).toHaveAttribute('href', '/signup');
+		expect(within(top).getByRole('link', { name: 'Sell your agent' })).toHaveAttribute('href', '/signup?role=CREATOR');
 		expect(screen.getByRole('link', { name: 'Browse all 5 agents' })).toHaveAttribute('href', '/agents?sort=rank');
 
 		await user.click(screen.getByRole('tab', { name: 'Free' }));
@@ -143,7 +143,7 @@ describe('RankedAgents', () => {
 	it('invites creators when a list is empty', async () => {
 		renderWithProviders(<RankedAgents />, { mocks: [tabMock('top', [])], auth: { status: 'guest' } });
 		expect(await screen.findByRole('heading', { name: 'No agents in this list yet' })).toBeInTheDocument();
-		expect(screen.getByRole('link', { name: 'Sell your agent' })).toHaveAttribute('href', '/signup');
+		expect(screen.getByRole('link', { name: 'Sell your agent' })).toHaveAttribute('href', '/signup?role=CREATOR');
 		expect(screen.getByRole('link', { name: 'Browse all agents' })).toBeInTheDocument();
 	});
 });
@@ -187,7 +187,7 @@ describe('HowItWorks', () => {
 		await user.click(screen.getByRole('tab', { name: 'For creators' }));
 		expect(screen.getByRole('tab', { name: 'For creators' })).toHaveAttribute('aria-selected', 'true');
 		expect(within(panel).getByRole('heading', { name: 'List your agent' })).toBeInTheDocument();
-		expect(within(panel).getByRole('link', { name: 'Sell your agent' })).toHaveAttribute('href', '/signup');
+		expect(within(panel).getByRole('link', { name: 'Sell your agent' })).toHaveAttribute('href', '/signup?role=CREATOR');
 		expect(within(panel).getByRole('link', { name: 'Open briefs' })).toHaveAttribute('href', '/briefs');
 		expect(panel).toHaveTextContent('Listing is free.');
 	});
@@ -223,6 +223,44 @@ describe('BriefsList', () => {
 		expect(within(list).getAllByRole('listitem')).toHaveLength(1);
 		expect(within(list).getByRole('heading', { name: 'Need an agent too?' })).toBeInTheDocument();
 		expect(screen.queryByText(/open now/)).not.toBeInTheDocument();
+	});
+});
+
+describe('home invitations follow the account type', () => {
+	const me = (memberType: 'USER' | 'CREATOR') => ({
+		status: 'member' as const,
+		me: {
+			_id: '6ac7992dd87bde19b9216c8b',
+			memberType,
+			memberStatus: 'ACTIVE' as const,
+			memberNick: 'aria',
+			memberFullName: null,
+			memberImage: '',
+			memberPhone: null,
+			memberEmail: 'aria@example.com',
+			memberTelegram: null,
+		},
+	});
+
+	it('gives a buyer no "Sell your agent" slot in the agents list', async () => {
+		renderWithProviders(<RankedAgents />, { mocks: [tabMock('top', [agent(1), agent(2), agent(3)])], auth: me('USER') });
+		const top = await screen.findByRole('list', { name: 'Top-ranked' });
+		expect(within(top).getAllByRole('listitem')).toHaveLength(3);
+		expect(screen.queryByRole('link', { name: 'Sell your agent' })).not.toBeInTheDocument();
+	});
+
+	it('sends a creator from the slot to the new agent form, and gives them no "Post a brief" row', async () => {
+		renderWithProviders(<RankedAgents />, { mocks: [tabMock('top', [agent(1)])], auth: me('CREATOR') });
+		const top = await screen.findByRole('list', { name: 'Top-ranked' });
+		expect(within(top).getByRole('link', { name: 'Sell your agent' })).toHaveAttribute('href', '/dashboard/agents/new');
+	});
+
+	it('leaves the "Need an agent too?" row out for a creator', async () => {
+		renderWithProviders(<BriefsList />, { mocks: briefsMocks([brief(0)], 1, 1200), auth: me('CREATOR') });
+		const list = screen.getByRole('list', { name: 'Open briefs' });
+		await within(list).findByRole('link', { name: /Brief 0/ });
+		expect(within(list).queryByRole('heading', { name: 'Need an agent too?' })).not.toBeInTheDocument();
+		expect(within(list).queryByRole('link', { name: 'Post a brief' })).not.toBeInTheDocument();
 	});
 });
 

@@ -46,12 +46,13 @@ describe('RequireRole', () => {
 		expect(screen.queryByText('Creator content')).not.toBeInTheDocument();
 	});
 
-	it('shows 404 for a member with the wrong role', () => {
+	it('tells a member with the wrong role that the page is for another account type, not that it is missing', () => {
 		renderGuarded({ status: 'member', me: member('USER') });
 
-		expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeInTheDocument();
-		expect(screen.getByText('404')).toBeInTheDocument();
-		expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/');
+		expect(screen.getByRole('heading', { level: 1, name: 'This page is not for your account type' })).toBeInTheDocument();
+		expect(screen.getByText('403')).toBeInTheDocument();
+		expect(screen.queryByText('Page not found')).not.toBeInTheDocument();
+		expect(screen.getByRole('link', { name: 'Go to my dashboard' })).toHaveAttribute('href', '/dashboard');
 		expect(screen.queryByText('Creator content')).not.toBeInTheDocument();
 	});
 

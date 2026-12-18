@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Button, Typography } from '@mui/material';
 import { CheckCircle as CheckCircleIcon } from '@mui/icons-material';
 import { useTranslation } from 'next-i18next';
+import { MemberType } from '@/gql/enums';
 import { RHFPasswordField, RHFTextField } from '@/shared/ui/RHFTextField';
 import { SubmitButton } from '@/shared/ui/SubmitButton';
 import { useGuestOnly } from '../hooks/useGuestOnly';
@@ -39,12 +41,20 @@ export const SignupForm = () => {
 	const {
 		control,
 		handleSubmit,
+		setValue,
 		formState: { isSubmitting },
 	} = useForm<SignupValues, unknown, SignupData>({
 		resolver: zodResolver(signupSchema),
-		// memberType starts unselected: the choice must be explicit (FRONTEND_MIGRATION §1.1).
+		// memberType starts unselected: the choice must be explicit (FRONTEND_MIGRATION §1.1) ...
 		defaultValues: { memberNick: '', memberPassword: '' },
 	});
+	// ... unless the visitor came from a "Sell your agent" link (/signup?role=CREATOR): that click was the choice.
+	// The other card stays one tap away. The query is there only once the router is ready (static page).
+	const { isReady, query } = useRouter();
+	useEffect(() => {
+		if (!isReady) return;
+		if (query.role === MemberType.Creator || query.role === MemberType.User) setValue('memberType', query.role);
+	}, [isReady, query.role, setValue]);
 	const password = useWatch({ control, name: 'memberPassword' }) ?? '';
 
 	return (

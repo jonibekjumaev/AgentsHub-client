@@ -15,6 +15,7 @@ import {
 import type { BriefCardFragment } from '@/gql/graphql';
 import { useFormat } from '@/shared/lib/format';
 import { colors, home } from '@/theme/tokens';
+import { canPostBriefFrom, useHomeAudience } from '../lib/audience';
 import { latestBriefsVariables } from '../lib/home';
 import { Reveal, SectionTitle, categoryTint, focusRingSx, frameSx, outlineButtonSx } from './kit';
 
@@ -136,6 +137,8 @@ const BriefItem = ({ brief, index }: { brief: BriefCardFragment; index: number }
  */
 export const BriefsList = () => {
 	const { t } = useTranslation('home');
+	// the "post yours" row is for guests and USERs: a creator can't post a brief
+	const posts = canPostBriefFrom(useHomeAudience());
 	const { data } = useQuery(BriefsListQuery, { variables: latestBriefsVariables() });
 	const stats = useQuery(OpenBriefStatsQuery);
 	const briefs = data?.getBriefs.list ?? [];
@@ -167,32 +170,34 @@ export const BriefsList = () => {
 				{briefs.map((brief, index) => (
 					<BriefItem key={brief._id} brief={brief} index={index} />
 				))}
-				<Reveal
-					component="li"
-					delay={briefs.length * 0.1}
-					sx={{
-						display: 'flex',
-						flexWrap: 'wrap',
-						alignItems: 'center',
-						justifyContent: 'space-between',
-						gap: '14px 24px',
-						px: { xs: 5, sm: 5.5 },
-						py: 4.5,
-						border: `1.5px dashed ${home.dashedBorder}`,
-						borderRadius: '18px',
-						bgcolor: alpha(colors.accentSoft, 0.55),
-					}}
-				>
-					<Box>
-						<Typography component="h3" sx={{ fontSize: 16, fontWeight: 800, color: 'ink' }}>
-							{t('home:briefs.invite.title')}
-						</Typography>
-						<Typography sx={{ fontSize: 14, color: 'bodySoft' }}>{t('home:briefs.invite.text')}</Typography>
-					</Box>
-					<Button component={NextLink} href={POST_BRIEF_HREF} sx={{ minHeight: 42, px: 5, ...focusRingSx }}>
-						{t('home:hero.postBrief')}
-					</Button>
-				</Reveal>
+				{posts && (
+					<Reveal
+						component="li"
+						delay={briefs.length * 0.1}
+						sx={{
+							display: 'flex',
+							flexWrap: 'wrap',
+							alignItems: 'center',
+							justifyContent: 'space-between',
+							gap: '14px 24px',
+							px: { xs: 5, sm: 5.5 },
+							py: 4.5,
+							border: `1.5px dashed ${home.dashedBorder}`,
+							borderRadius: '18px',
+							bgcolor: alpha(colors.accentSoft, 0.55),
+						}}
+					>
+						<Box>
+							<Typography component="h3" sx={{ fontSize: 16, fontWeight: 800, color: 'ink' }}>
+								{t('home:briefs.invite.title')}
+							</Typography>
+							<Typography sx={{ fontSize: 14, color: 'bodySoft' }}>{t('home:briefs.invite.text')}</Typography>
+						</Box>
+						<Button component={NextLink} href={POST_BRIEF_HREF} sx={{ minHeight: 42, px: 5, ...focusRingSx }}>
+							{t('home:hero.postBrief')}
+						</Button>
+					</Reveal>
+				)}
 			</Box>
 		</Box>
 	);

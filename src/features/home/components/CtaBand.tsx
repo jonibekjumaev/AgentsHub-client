@@ -4,15 +4,22 @@ import { keyframes } from '@mui/material/styles';
 import { useTranslation } from 'next-i18next';
 import { POST_BRIEF_HREF } from '@/features/briefs';
 import { colors, home } from '@/theme/tokens';
+import { canSellFrom, sellHrefFor, useHomeAudience } from '../lib/audience';
 import { Reveal, SectionTitle, focusRingSx, frameSx, noMotionSx } from './kit';
 
 const spin = keyframes`
 	to { transform: rotate(360deg); }
 `;
 
-/** The page's one strong block, after the FAQ: an indigo band with one headline, two paths (post a brief / sell an agent) and a slowly turning orbit. */
+/**
+ * The page's one strong block, after the FAQ: a band with one headline ("Tell creators what to build next"), the
+ * paths and a slowly turning orbit. Its headline asks for a brief, so it is for guests (both paths) and USERs (post
+ * a brief only); a CREATOR or an admin doesn't get it.
+ */
 export const CtaBand = () => {
 	const { t } = useTranslation('home');
+	const audience = useHomeAudience();
+	if (audience === 'creator' || audience === 'none') return null;
 	return (
 		<Box component="section" aria-labelledby="home-cta" sx={{ ...frameSx, pb: { xs: 16, md: 24 } }}>
 			<Reveal
@@ -60,7 +67,7 @@ export const CtaBand = () => {
 					{t('home:cta.title')}
 				</SectionTitle>
 				<Box sx={{ position: 'relative', display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 7, rowGap: 3.5 }}>
-					<Typography sx={{ maxWidth: 460, fontSize: 18, lineHeight: 1.55, color: home.ctaText }}>{t('home:cta.text')}</Typography>
+					<Typography sx={{ maxWidth: 460, fontSize: 18, lineHeight: 1.55, color: home.ctaText }}>{t(audience === 'buyer' ? 'home:cta.textBuyer' : 'home:cta.text')}</Typography>
 					<Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
 						<Button
 							component={NextLink}
@@ -69,24 +76,26 @@ export const CtaBand = () => {
 						>
 							{t('home:cta.action')}
 						</Button>
-						<Button
-							component={NextLink}
-							href="/signup"
-							variant="outlined"
-							sx={{
-								minHeight: 54,
-								px: 7,
-								borderRadius: '14px',
-								border: `1.5px solid ${home.ctaOutline}`,
-								bgcolor: 'transparent',
-								color: colors.white,
-								fontSize: 17,
-								'&:hover': { border: `1.5px solid ${colors.white}`, bgcolor: home.nightFillStrong },
-								...focusRingSx,
-							}}
-						>
-							{t('home:sellAgent')}
-						</Button>
+						{canSellFrom(audience) && (
+							<Button
+								component={NextLink}
+								href={sellHrefFor(audience)}
+								variant="outlined"
+								sx={{
+									minHeight: 54,
+									px: 7,
+									borderRadius: '14px',
+									border: `1.5px solid ${home.ctaOutline}`,
+									bgcolor: 'transparent',
+									color: colors.white,
+									fontSize: 17,
+									'&:hover': { border: `1.5px solid ${colors.white}`, bgcolor: home.nightFillStrong },
+									...focusRingSx,
+								}}
+							>
+								{t('home:sellAgent')}
+							</Button>
+						)}
 					</Box>
 				</Box>
 			</Reveal>

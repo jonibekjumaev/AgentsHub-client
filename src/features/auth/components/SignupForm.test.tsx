@@ -144,6 +144,20 @@ describe('SignupForm (D-68: verify first, then the account)', { timeout: 15_000 
 		expect(screen.getByRole('textbox', { name: 'Code' })).toBeInTheDocument();
 	});
 
+	it('has "Agent creator" picked when the visitor came from "Sell your agent" (?role=CREATOR), and lets them switch', async () => {
+		mockRouter.setCurrentUrl('/signup?role=CREATOR');
+		renderWithProviders(<SignupForm />, { mocks: [requestMock('TELEGRAM', PHONE), verifyMock('123456')], auth: { status: 'guest' } });
+		const user = userEvent.setup({ delay: null });
+		await verifyPhone(user);
+
+		const creator = await screen.findByRole('radio', { name: /I'm a creator, building agents/ });
+		expect(creator).toBeChecked();
+		const client = screen.getByRole('radio', { name: /I'm a client, ordering agents/ });
+		await user.click(client);
+		expect(client).toBeChecked();
+		expect(creator).not.toBeChecked();
+	});
+
 	it('requires choosing an account type and sends nothing without it', async () => {
 		renderWithProviders(<SignupForm />, { mocks: [requestMock('TELEGRAM', PHONE), verifyMock('123456')], auth: { status: 'guest' } });
 		const user = userEvent.setup({ delay: null });

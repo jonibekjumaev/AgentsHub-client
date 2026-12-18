@@ -8,6 +8,7 @@ import { agentsHref, parseAgentFilters } from '@/features/agents';
 import { POST_BRIEF_HREF } from '@/features/briefs';
 import { colors, hero, radiusPx } from '@/theme/tokens';
 import { HeroSamples } from './HeroSamples';
+import { canPostBriefFrom, canSellFrom, sellHrefFor, useHomeAudience } from '../lib/audience';
 import { TrustLine } from './TrustLine';
 
 /** Slow drift of the two blurred "aurora" blobs behind the text. */
@@ -34,6 +35,7 @@ const SEARCH_MAX = 100;
  */
 export const HeroSection = () => {
 	const { t } = useTranslation('home');
+	const audience = useHomeAudience();
 	const router = useRouter();
 	const [text, setText] = useState('');
 	const [paused, setPaused] = useState(false);
@@ -169,12 +171,16 @@ export const HeroSection = () => {
 					</Button>
 				</Box>
 				<Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 7, rowGap: 2 }}>
-					<Link component={NextLink} href={POST_BRIEF_HREF} sx={{ fontSize: 17, fontWeight: 600 }}>
-						{t('home:hero.postBrief')}
-					</Link>
-					<Link component={NextLink} href="/signup" sx={{ fontSize: 17, fontWeight: 600 }}>
-						{t('home:hero.sell')}
-					</Link>
+					{canPostBriefFrom(audience) && (
+						<Link component={NextLink} href={POST_BRIEF_HREF} sx={{ fontSize: 17, fontWeight: 600 }}>
+							{t('home:hero.postBrief')}
+						</Link>
+					)}
+					{canSellFrom(audience) && (
+						<Link component={NextLink} href={sellHrefFor(audience)} sx={{ fontSize: 17, fontWeight: 600 }}>
+							{t('home:hero.sell')}
+						</Link>
+					)}
 				</Box>
 			</Box>
 

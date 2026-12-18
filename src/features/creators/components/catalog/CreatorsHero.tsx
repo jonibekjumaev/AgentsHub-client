@@ -14,8 +14,8 @@ import type { CreatorFilterPatch } from '../../hooks/useCreatorFilters';
 import { CREATOR_SEARCH_MAX, type CreatorFilters } from '../../lib/creatorsQuery';
 
 export const CREATOR_EXAMPLE_COUNT = 3;
-/** Where "Become a creator" goes: the signup form, where the creator role is picked (§1.1). */
-export const BECOME_CREATOR_HREF = '/signup';
+/** Where "Become a creator" goes: the signup form with "Agent creator" already picked (§1.1). */
+export const BECOME_CREATOR_HREF = '/signup?role=CREATOR';
 
 /** "Try:" pills set the category filter (the creators design). */
 const SUGGESTIONS: AgentCategory[] = [

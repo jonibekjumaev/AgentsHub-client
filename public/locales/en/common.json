@@ -111,10 +111,20 @@
 			"title": "Page not found",
 			"text": "The page you are looking for doesn't exist or has moved."
 		},
+		"wrongRole": {
+			"title": "This page is not for your account type",
+			"text": "Each account type has its own tools: briefs are posted by agent buyer accounts, agents are listed by agent creator accounts. Your dashboard has everything your account can do.",
+			"action": "Go to my dashboard"
+		},
 		"serverError": {
 			"title": "Something went wrong on our side",
 			"text": "Please try again in a moment. If it keeps happening, come back a little later."
 		}
+	},
+	"crash": {
+		"title": "Something went wrong on this page",
+		"text": "The page stopped working in your browser. We've been told about it. Reload the page, or go back to the home page.",
+		"reload": "Reload the page"
 	},
 	"status": {
 		"loading": "Loading…"

@@ -106,7 +106,8 @@ export const ConversationThread = ({ conversationId, meId }: { conversationId: s
 	}, [messages.length]);
 
 	const catchUp = useCallback(async () => {
-		let last = messages.filter((m) => !m._id.startsWith('pending:')).at(-1)?._id;
+		const sent = messages.filter((m) => !m._id.startsWith('pending:'));
+		let last = sent[sent.length - 1]?._id; // not Array.prototype.at: Safari before 15.4 has none (D-72)
 		for (let round = 0; round < 10; round++) {
 			const { data } = await client.query({
 				query: MessagesQuery,

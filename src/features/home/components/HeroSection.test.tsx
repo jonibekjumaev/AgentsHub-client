@@ -42,7 +42,7 @@ describe('HeroSection (home hero)', () => {
 		expect(within(title).getByText('AI agents.')).toBeInTheDocument();
 		expect(screen.getByText('Marketplace for AI agents')).toHaveAttribute('lang', 'en');
 		expect(screen.getByRole('link', { name: 'Post a brief' })).toHaveAttribute('href', '/dashboard/briefs/new');
-		expect(screen.getByRole('link', { name: 'Sell your agent' })).toHaveAttribute('href', '/signup');
+		expect(screen.getByRole('link', { name: 'Sell your agent' })).toHaveAttribute('href', '/signup?role=CREATOR');
 	});
 
 	it('searches the agents catalog with the typed text', async () => {

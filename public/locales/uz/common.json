@@ -111,10 +111,20 @@
 			"title": "Sahifa topilmadi",
 			"text": "Siz qidirayotgan sahifa mavjud emas yoki boshqa joyga koʻchirilgan."
 		},
+		"wrongRole": {
+			"title": "Bu sahifa sizning hisob turingiz uchun emas",
+			"text": "Har bir hisob turining oʻz imkoniyatlari bor: buyurtmani agent buyurtma beruvchilar joylaydi, agentni agent yaratuvchilar joylaydi. Hisobingiz qila oladigan hamma narsa dashboardʼingizda.",
+			"action": "Dashboardʼga oʻtish"
+		},
 		"serverError": {
 			"title": "Bizning tomonda nimadir notoʻgʻri ketdi",
 			"text": "Birozdan keyin qayta urinib koʻring. Muammo takrorlansa, keyinroq qaytib keling."
 		}
+	},
+	"crash": {
+		"title": "Bu sahifada nimadir xato ketdi",
+		"text": "Sahifa brauzeringizda ishlamay qoldi. Bu haqda bizga xabar bordi. Sahifani qayta yuklang yoki bosh sahifaga qayting.",
+		"reload": "Sahifani qayta yuklash"
 	},
 	"status": {
 		"loading": "Yuklanmoqda…"

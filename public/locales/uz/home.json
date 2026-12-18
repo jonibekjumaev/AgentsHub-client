@@ -191,6 +191,7 @@
 	"cta": {
 		"title": "Agent yaratuvchilarga nima kerakligini ayting.",
 		"text": "Ikki daqiqada buyurtma bering — agent yaratuvchilar bugunoq koʻradi. Agent yaratib boʻlganmisiz? Joylang va topilsin.",
+		"textBuyer": "Ikki daqiqada buyurtma bering — agent yaratuvchilar bugunoq koʻradi.",
 		"action": "Buyurtma berish"
 	},
 	"sellAgent": "Agentingizni soting",

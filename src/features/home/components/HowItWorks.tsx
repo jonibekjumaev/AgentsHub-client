@@ -1,21 +1,28 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import NextLink from 'next/link';
 import { Box, Button, ButtonBase, Typography } from '@mui/material';
 import { useTranslation } from 'next-i18next';
 import { agentsHref, parseAgentFilters } from '@/features/agents';
 import { POST_BRIEF_HREF } from '@/features/briefs';
 import { colors, home } from '@/theme/tokens';
+import { canPostBriefFrom, canSellFrom, sellHrefFor, useHomeAudience, type HomeAudience } from '../lib/audience';
 import { Reveal, SectionTitle, displaySx, focusRingSx, frameSx, outlineButtonSx } from './kit';
 
 export const HOW_SIDES = ['business', 'creator'] as const;
 export type HowSide = typeof HOW_SIDES[number];
 const STEPS = [1, 2, 3] as const;
 
-/** Where each side's two buttons go. */
-const ACTIONS: Record<HowSide, { primary: string; secondary: string }> = {
-	business: { primary: agentsHref(parseAgentFilters({})), secondary: POST_BRIEF_HREF },
-	creator: { primary: '/signup', secondary: '/briefs' },
-};
+/**
+ * Where each side's two buttons go, for this visitor; null = not shown. Posting a brief is for guests and USERs,
+ * listing an agent for guests and CREATORs (a creator goes straight to the new agent form).
+ */
+const actionsFor = (audience: HomeAudience): Record<HowSide, { primary: string | null; secondary: string | null }> => ({
+	business: {
+		primary: agentsHref(parseAgentFilters({})),
+		secondary: canPostBriefFrom(audience) ? POST_BRIEF_HREF : null,
+	},
+	creator: { primary: canSellFrom(audience) ? sellHrefFor(audience) : null, secondary: '/briefs' },
+});
 
 /**
  * "How AgentsHub works for you": one light panel, pick a side, read its three steps in a row, act. (It used to
@@ -24,6 +31,12 @@ const ACTIONS: Record<HowSide, { primary: string; secondary: string }> = {
 export const HowItWorks = () => {
 	const { t } = useTranslation('home');
 	const [side, setSide] = useState<HowSide>('business');
+	const audience = useHomeAudience();
+	const actions = actionsFor(audience)[side];
+	// a creator opens on their own side, once the session says who they are
+	useEffect(() => {
+		if (audience === 'creator') setSide('creator');
+	}, [audience]);
 
 	return (
 		<Box component="section" aria-labelledby="home-how" sx={{ ...frameSx, pb: { xs: 14, md: 18 } }}>
@@ -170,20 +183,27 @@ export const HowItWorks = () => {
 							gap: 3.5,
 						}}
 					>
-						<Button component={NextLink} href={ACTIONS[side].primary} sx={{ minHeight: 44, px: 5, ...focusRingSx }}>
-							{t(`home:how.${side}.cta.primary`)}
-						</Button>
-						<Button
-							component={NextLink}
-							href={ACTIONS[side].secondary}
-							variant="outlined"
-							sx={{ ...outlineButtonSx, ...focusRingSx }}
-						>
-							{t(`home:how.${side}.cta.secondary`)}
-						</Button>
-						<Typography component="span" sx={{ fontSize: 14, color: 'muted' }}>
-							{t(`home:how.${side}.cta.note`)}
-						</Typography>
+						{actions.primary && (
+							<Button component={NextLink} href={actions.primary} sx={{ minHeight: 44, px: 5, ...focusRingSx }}>
+								{t(`home:how.${side}.cta.primary`)}
+							</Button>
+						)}
+						{actions.secondary && (
+							<Button
+								component={NextLink}
+								href={actions.secondary}
+								variant="outlined"
+								sx={{ ...outlineButtonSx, ...focusRingSx }}
+							>
+								{t(`home:how.${side}.cta.secondary`)}
+							</Button>
+						)}
+						{/* "Signing up is free" / "Listing is free": news only to a guest */}
+						{audience === 'guest' && (
+							<Typography component="span" sx={{ fontSize: 14, color: 'muted' }}>
+								{t(`home:how.${side}.cta.note`)}
+							</Typography>
+						)}
 					</Box>
 				</Box>
 			</Reveal>

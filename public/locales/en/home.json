@@ -191,6 +191,7 @@
 	"cta": {
 		"title": "Tell creators what to build next.",
 		"text": "Post a brief in two minutes and creators see it today. Already built an agent? List it and get found.",
+		"textBuyer": "Post a brief in two minutes and creators see it today.",
 		"action": "Post a brief"
 	},
 	"sellAgent": "Sell your agent",
