@@ -12,6 +12,9 @@ const uploadsPattern = () => {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	reactStrictMode: true,
+	// The browser tests (yarn e2e) build into their own folder, so they never touch the .next/ a running `yarn dev` uses
+	// (CLAUDE.md rule 14). Unset: the default.
+	distDir: process.env.NEXT_DIST_DIR || '.next',
 	// Docker (docs/DEPLOY.md in the API repo): `next build` also writes .next/standalone, a minimal server.js with only
 	// the node_modules it uses, so the production image needs no `yarn install`. `next dev` and `next start` ignore it.
 	output: 'standalone',

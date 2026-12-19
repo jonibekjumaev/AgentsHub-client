@@ -12,3 +12,8 @@ docs
 .env
 .env.*
 !.env.example
+.next-e2e
+e2e
+playwright.config.ts
+test-results
+playwright-report
