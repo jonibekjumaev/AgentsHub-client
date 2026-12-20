@@ -18,6 +18,7 @@ const valid: AgentFormValues = {
 	productCurrency: 'USD' as const,
 	productDemoUrl: '',
 	productTags: ['telegram'],
+	productImages: [],
 	productDesc: 'Answers customer questions in Telegram.',
 };
 
@@ -193,6 +194,7 @@ describe('fromAgent', () => {
 				productCurrency: 'USD' as const,
 				productDemoUrl: null,
 				productTags: null,
+				productImages: [],
 				productDesc: 'D',
 				productLikes: 0,
 				productViews: 0,

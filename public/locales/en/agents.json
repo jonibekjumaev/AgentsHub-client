@@ -166,6 +166,17 @@
 			"label": "Description",
 			"hint": "What the agent does, who it is for and how setup works. Plain text."
 		},
+		"images": {
+			"label": "Cover photos (optional)",
+			"hint": "Up to {{max}} images: a screenshot of the agent, a result it produced, anything that shows what it does. The first is the cover shown on cards.",
+			"full": "You’ve added {{max}} images, the maximum.",
+			"cover": "Cover",
+			"add": "Add photo",
+			"addMore": "Add more",
+			"remove": "Remove image {{position}}",
+			"type": "Images must be PNG or JPEG.",
+			"size": "Each image must be 15 MB or smaller."
+		},
 		"errors": {
 			"titleRequired": "Enter a title.",
 			"titleLength": "The title must be 3 to 100 characters.",
@@ -179,6 +190,7 @@
 			"demoUrlLength": "The demo URL can be at most 500 characters.",
 			"tagsMax": "You can add up to 10 tags.",
 			"tagLength": "A tag can be 1 to {{max}} characters.",
+			"imagesMax": "You can add up to 5 images.",
 			"descRequired": "Enter a description.",
 			"descLength": "The description must be 20 to 3000 characters.",
 			"server": "This value was not accepted. Check it and try again.",

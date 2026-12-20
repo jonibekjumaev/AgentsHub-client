@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import NextLink from 'next/link';
+import Image from 'next/image';
 import { Box, Typography } from '@mui/material';
 import {
 	ArrowForwardRounded as ArrowForwardRoundedIcon,
@@ -8,11 +10,12 @@ import {
 } from '@mui/icons-material';
 import { useTranslation } from 'next-i18next';
 import type { CatalogAgentFragment } from '@/gql/graphql';
+import { mediaUrl } from '@/shared/lib/media';
 import { useFormat } from '@/shared/lib/format';
 import { Avatar } from '@/shared/ui/Avatar';
-import { CategoryIcon, categoryTint } from '@/shared/ui/CategoryIcon';
+import { categoryTint } from '@/shared/ui/CategoryIcon';
 import { enterSx, focusRingSx } from '@/shared/ui/catalog';
-import { fonts, radiusPx } from '@/theme/tokens';
+import { catalog, fonts, radiusPx } from '@/theme/tokens';
 import { agentHref } from '../AgentCard';
 import { CardLikeButton } from './CardLikeButton';
 
@@ -108,30 +111,139 @@ const Meta = ({ agent }: { agent: CatalogAgentFragment }) => {
 	);
 };
 
-type RowProps = { agent: CatalogAgentFragment; index: number; likesReady: boolean };
+/** The category pill, inline (no cover) or as a dark overlay on a cover photo. */
+const CategoryPill = ({ agent, overlay }: { agent: CatalogAgentFragment; overlay?: boolean }) => {
+	const { t } = useTranslation('common');
+	const [tint, ink] = categoryTint(agent.productCategory);
+	return (
+		<Box
+			component="span"
+			sx={{
+				px: 2.5,
+				py: 0.75,
+				borderRadius: radiusPx.pill,
+				fontSize: 12,
+				fontWeight: 700,
+				whiteSpace: 'nowrap',
+				...(overlay ? { bgcolor: catalog.cardOverlay, color: 'white' } : { bgcolor: tint, color: ink }),
+			}}
+		>
+			{t(`common:enums.AgentCategory.${agent.productCategory}`)}
+		</Box>
+	);
+};
+
+const DemoBadge = () => {
+	const { t } = useTranslation('agents');
+	return (
+		<Box
+			component="span"
+			sx={{
+				display: 'inline-flex',
+				alignItems: 'center',
+				gap: 0.5,
+				pl: 1.25,
+				pr: 2.25,
+				py: 0.5,
+				borderRadius: '8px',
+				bgcolor: 'successSoft',
+				color: 'success.main',
+				fontSize: 12,
+				fontWeight: 700,
+			}}
+		>
+			<PlayArrowRoundedIcon aria-hidden="true" sx={{ fontSize: 16 }} />
+			{t('agents:catalog.row.demo')}
+		</Box>
+	);
+};
 
 /**
- * One agent per row: an agent is read before it is bought, so the row carries what a card cannot. Left: the
- * category tile. Middle: title, category, "Live demo", up to three lines of description, every tag, then
- * creator, last update and comments. Right: like, price with its model in words, and a "View details" cue
- * (the title link covers the whole row). Under 720px the right column moves below the text.
+ * The card's header: always the same reserved spot, same height, right above the title and description. The
+ * creator's real cover photo (D-74, optional) fills it when there is one and it actually loads, with the
+ * category as a dark overlay pill; otherwise it's plain white with the agent's own name — a stand-in cover,
+ * not a painted placeholder. A stale or broken path (the file was removed, or never really uploaded) falls
+ * back to that same name-as-cover look instead of an empty gray box, via `onError`.
  */
-export const CatalogRow = ({ agent, index, likesReady }: RowProps) => {
+const CardCover = ({ agent, broken, onBroken }: { agent: CatalogAgentFragment; broken: boolean; onBroken: () => void }) => {
+	const cover = broken ? null : mediaUrl(agent.productImages[0]);
+	if (!cover) {
+		return (
+			<Box
+				aria-hidden="true"
+				sx={{
+					flex: 'none',
+					height: catalog.cardCoverHeight,
+					display: 'flex',
+					alignItems: 'center',
+					justifyContent: 'center',
+					textAlign: 'center',
+					px: 5,
+					bgcolor: 'surface',
+					borderBottom: 1,
+					borderColor: 'border',
+				}}
+			>
+				<Box
+					sx={{
+						fontFamily: fonts.display,
+						fontSize: 23,
+						lineHeight: 1.3,
+						fontWeight: 700,
+						letterSpacing: '-0.015em',
+						color: 'ink',
+						display: '-webkit-box',
+						WebkitLineClamp: 3,
+						WebkitBoxOrient: 'vertical',
+						overflow: 'hidden',
+						overflowWrap: 'anywhere',
+					}}
+				>
+					{agent.productTitle}
+				</Box>
+			</Box>
+		);
+	}
+	return (
+		<Box sx={{ position: 'relative', flex: 'none', height: catalog.cardCoverHeight }}>
+			<Image
+				src={cover}
+				alt=""
+				fill
+				sizes="(min-width: 1200px) 33vw, (min-width: 900px) 50vw, 100vw"
+				style={{ objectFit: 'cover' }}
+				onError={onBroken}
+			/>
+			<Box sx={{ position: 'absolute', top: 14, left: 14 }}>
+				<CategoryPill agent={agent} overlay />
+			</Box>
+		</Box>
+	);
+};
+
+type CardProps = { agent: CatalogAgentFragment; index: number; likesReady: boolean };
+
+/**
+ * One agent per card (D-74 replaces the old one-per-row layout): a real cover photo on top when the creator
+ * uploaded one (CardCover), title, category, "Live demo", two lines of description, every tag, then creator,
+ * last update and comments. The footer: like, price with its model in words, and a "View details" cue (the
+ * title link covers the whole card).
+ */
+export const CatalogCard = ({ agent, index, likesReady }: CardProps) => {
 	const { t } = useTranslation(['agents', 'common']);
-	const [tint, ink] = categoryTint(agent.productCategory);
 	const tags = agent.productTags ?? [];
+	const [broken, setBroken] = useState(false);
+	const hasCover = agent.productImages.length > 0 && !broken;
 
 	return (
 		<Box
 			component="article"
 			sx={{
 				position: 'relative',
-				display: 'grid',
-				gridTemplateColumns: '52px minmax(0, 1fr) 200px',
-				columnGap: 5,
-				rowGap: 4,
-				px: { xs: 4.5, sm: 6 },
-				py: { xs: 4.5, sm: 5.5 },
+				height: '100%',
+				display: 'flex',
+				flexDirection: 'column',
+				overflow: 'hidden',
 				borderRadius: '18px',
 				bgcolor: 'surface',
 				border: 1,
@@ -139,7 +251,6 @@ export const CatalogRow = ({ agent, index, likesReady }: RowProps) => {
 				transition: 'border-color 200ms, transform 200ms, box-shadow 200ms',
 				'&:hover': { borderColor: 'accentBorder', transform: 'translateY(-2px)' },
 				'&:hover .agent-title': { color: 'primary.main' },
-				'@media (max-width: 720px)': { gridTemplateColumns: '44px minmax(0, 1fr)' },
 				animation: enterSx(index).animation,
 				'@media (prefers-reduced-motion: reduce)': {
 					animation: 'none',
@@ -148,82 +259,42 @@ export const CatalogRow = ({ agent, index, likesReady }: RowProps) => {
 				},
 			}}
 		>
-			<Box
-				aria-hidden="true"
-				sx={{
-					width: { xs: 44, sm: 52 },
-					height: { xs: 44, sm: 52 },
-					display: 'grid',
-					placeItems: 'center',
-					borderRadius: '15px',
-					bgcolor: tint,
-					color: ink,
-				}}
-			>
-				<CategoryIcon category={agent.productCategory} size={24} />
-			</Box>
+			<CardCover agent={agent} broken={broken} onBroken={() => setBroken(true)} />
 
-			<Box sx={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
-				<Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 2.5, rowGap: 1.5 }}>
-					<Typography
-						variant="h2"
-						sx={{
-							fontFamily: fonts.display,
-							fontSize: 21,
-							lineHeight: 1.2,
-							fontWeight: 700,
-							letterSpacing: '-0.015em',
-							overflowWrap: 'anywhere',
-						}}
-					>
-						<Box component={NextLink} href={agentHref(agent._id)} className="agent-title" sx={stretchedLinkSx}>
-							{agent.productTitle}
-						</Box>
-					</Typography>
-					<Box
-						component="span"
-						sx={{
-							px: 2.5,
-							py: 0.75,
-							borderRadius: radiusPx.pill,
-							bgcolor: tint,
-							color: ink,
-							fontSize: 12,
-							fontWeight: 700,
-							whiteSpace: 'nowrap',
-						}}
-					>
-						{t(`common:enums.AgentCategory.${agent.productCategory}`)}
+			<Box sx={{ minWidth: 0, flex: 1, display: 'flex', flexDirection: 'column', gap: 2, px: 5, py: 4.5 }}>
+				{!hasCover && (
+					<Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1.5 }}>
+						<CategoryPill agent={agent} />
+						{agent.productDemoUrl && <DemoBadge />}
 					</Box>
-					{agent.productDemoUrl && (
-						<Box
-							component="span"
-							sx={{
-								display: 'inline-flex',
-								alignItems: 'center',
-								gap: 0.5,
-								pl: 1.25,
-								pr: 2.25,
-								py: 0.5,
-								borderRadius: '8px',
-								bgcolor: 'successSoft',
-								color: 'success.main',
-								fontSize: 12,
-								fontWeight: 700,
-							}}
-						>
-							<PlayArrowRoundedIcon aria-hidden="true" sx={{ fontSize: 16 }} />
-							{t('agents:catalog.row.demo')}
-						</Box>
-					)}
-				</Box>
+				)}
+				<Typography
+					variant="h2"
+					sx={{
+						fontFamily: fonts.display,
+						fontSize: 19,
+						lineHeight: 1.25,
+						fontWeight: 700,
+						letterSpacing: '-0.015em',
+						overflowWrap: 'anywhere',
+					}}
+				>
+					<Box component={NextLink} href={agentHref(agent._id)} className="agent-title" sx={stretchedLinkSx}>
+						{agent.productTitle}
+					</Box>
+				</Typography>
+				{hasCover && agent.productDemoUrl && (
+					<Box sx={{ display: 'flex' }}>
+						<DemoBadge />
+					</Box>
+				)}
 				<Typography
 					sx={{
-						fontSize: 15,
-						lineHeight: 1.6,
+						fontSize: 14,
+						lineHeight: 1.55,
 						color: 'bodySoft',
 						display: '-webkit-box',
-						WebkitLineClamp: 3,
+						WebkitLineClamp: 2,
 						WebkitBoxOrient: 'vertical',
 						overflow: 'hidden',
 						overflowWrap: 'anywhere',
@@ -235,7 +306,7 @@ export const CatalogRow = ({ agent, index, likesReady }: RowProps) => {
 					<Box
 						component="ul"
 						aria-label={t('common:agentCard.tags')}
-						sx={{ m: 0, mt: 1, p: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: 1.5 }}
+						sx={{ m: 0, p: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: 1.5 }}
 					>
 						{tags.map((tag) => (
 							<Box
@@ -256,46 +327,26 @@ export const CatalogRow = ({ agent, index, likesReady }: RowProps) => {
 						))}
 					</Box>
 				)}
-				<Box sx={{ mt: 1.5 }}>
-					<Meta agent={agent} />
-				</Box>
-			</Box>
+				<Meta agent={agent} />
 
-			<Box
-				sx={{
-					display: 'flex',
-					flexDirection: 'column',
-					alignItems: 'flex-end',
-					justifyContent: 'space-between',
-					gap: 3,
-					pl: 5,
-					borderLeft: 1,
-					borderColor: 'borderSoft',
-					'@media (max-width: 720px)': {
-						gridColumn: '1 / -1',
-						flexDirection: 'row',
-						alignItems: 'center',
-						pl: 0,
-						pt: 4,
-						borderLeft: 0,
-						borderTop: 1,
-						borderColor: 'borderSoft',
-					},
-				}}
-			>
-				<CardLikeButton agent={agent} ready={likesReady} variant="outlined" />
 				<Box
 					sx={{
+						mt: 'auto',
+						pt: 3.5,
 						display: 'flex',
-						flexDirection: 'column',
-						alignItems: 'flex-end',
-						gap: 0.5,
-						'@media (max-width: 720px)': { mr: 'auto', order: -1, alignItems: 'flex-start' },
+						alignItems: 'center',
+						justifyContent: 'space-between',
+						gap: 2.5,
+						borderTop: 1,
+						borderColor: 'borderSoft',
 					}}
 				>
-					<Price agent={agent} />
-					<Box component="span" sx={{ fontSize: 12.5, color: 'muted' }}>
-						{t(`agents:catalog.row.pricing.${agent.productPricing}`)}
+					<CardLikeButton agent={agent} ready={likesReady} variant="outlined" />
+					<Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 0.5 }}>
+						<Price agent={agent} />
+						<Box component="span" sx={{ fontSize: 12.5, color: 'muted' }}>
+							{t(`agents:catalog.row.pricing.${agent.productPricing}`)}
+						</Box>
 					</Box>
 				</Box>
 				<Box
@@ -305,14 +356,13 @@ export const CatalogRow = ({ agent, index, likesReady }: RowProps) => {
 						display: 'inline-flex',
 						alignItems: 'center',
 						gap: 1,
-						fontSize: 14,
+						fontSize: 13,
 						fontWeight: 700,
 						color: 'primary.main',
-						'@media (max-width: 720px)': { display: 'none' },
 					}}
 				>
 					{t('agents:catalog.row.details')}
-					<ArrowForwardRoundedIcon sx={{ fontSize: 17 }} />
+					<ArrowForwardRoundedIcon sx={{ fontSize: 16 }} />
 				</Box>
 			</Box>
 		</Box>

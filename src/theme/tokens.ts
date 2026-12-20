@@ -226,6 +226,11 @@ export const catalog = {
 	/** Faded, disabled filter option (0 results). */
 	disabledOpacity: 0.45,
 	heart: '#C01048',
+	/** D-74: the category pill over a card's cover photo (`colors.ink` at 72% so light and dark covers both read). */
+	cardOverlay: 'rgba(15, 23, 42, 0.72)',
+	/** Height of a catalog card's photo header. No painted fallback behind it: a broken/missing file falls back
+	 * to the no-cover layout instead (CatalogCards.tsx's `onBroken`), so nothing is ever shown but the photo. */
+	cardCoverHeight: 196,
 } as const;
 
 /**

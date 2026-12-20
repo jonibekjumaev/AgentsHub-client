@@ -32,6 +32,7 @@ import {
 import { AGENT_CATEGORIES, AGENT_PRICINGS } from '../../lib/listQuery';
 import { MY_AGENTS_PATH, agentPreviewHref } from '../../lib/myAgents';
 import { AgentCard } from '../AgentCard';
+import { AgentImagesField } from './AgentImagesField';
 import { TagsField } from './TagsField';
 
 type AgentFormProps = {
@@ -51,6 +52,7 @@ const FIELDS: FieldPath<AgentFormValues>[] = [
 	'productCurrency',
 	'productDemoUrl',
 	'productTags',
+	'productImages',
 	'productDesc',
 ];
 
@@ -72,7 +74,7 @@ type LivePreviewProps = {
  */
 const LivePreview = ({ control, agentId, creator }: LivePreviewProps) => {
 	const { t } = useTranslation('agents');
-	const [title, category, pricing, price, currency, desc, tags, demoUrl] = useWatch({
+	const [title, category, pricing, price, currency, desc, tags, demoUrl, images] = useWatch({
 		control,
 		name: [
 			'productTitle',
@@ -83,6 +85,7 @@ const LivePreview = ({ control, agentId, creator }: LivePreviewProps) => {
 			'productDesc',
 			'productTags',
 			'productDemoUrl',
+			'productImages',
 		],
 	});
 
@@ -106,6 +109,7 @@ const LivePreview = ({ control, agentId, creator }: LivePreviewProps) => {
 						productCurrency: currency,
 						productDesc: desc.trim(),
 						productTags: tags,
+						productImages: images,
 						productDemoUrl: demoUrl.trim() || null,
 						productLikes: 0,
 						productViews: 0,
@@ -132,7 +136,7 @@ const Section = ({ title, id, children }: { title: string; id: string; children:
 
 /**
  * AgentForm.html, for create and edit. Validation mirrors the API (agentFormSchema); the API stays the
- * final judge and its field errors are mapped back onto the fields. Agents have no images (D-61).
+ * final judge and its field errors are mapped back onto the fields. Cover photos are optional (D-74).
  */
 export const AgentForm = ({ mode, agentId, initialValues, creator }: AgentFormProps) => {
 	const { t } = useTranslation(['agents', 'common', 'errors']);
@@ -384,6 +388,18 @@ export const AgentForm = ({ mode, agentId, initialValues, creator }: AgentFormPr
 						multiline
 						minRows={8}
 						required
+					/>
+					<Controller
+						control={control}
+						name="productImages"
+						render={({ field, fieldState }) => (
+							<AgentImagesField
+								id="productImages"
+								value={field.value}
+								onChange={field.onChange}
+								error={fieldState.error?.message ? t(fieldState.error.message) : undefined}
+							/>
+						)}
 					/>
 				</Section>
 

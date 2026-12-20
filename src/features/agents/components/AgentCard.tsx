@@ -108,8 +108,9 @@ const Tags = ({ tags, shown }: { tags: readonly string[]; shown: number }) => {
 
 /**
  * Text-first agent card for the home showcase, saved agents and creator profiles (/agents lists the richer
- * CatalogRow). No cover: creators rarely upload one, and a picture says less about an agent than what it
- * does. Top: category tile and name, and the rank on a ranked list. Then title, two lines of description, "Demo" (when there is a demo link) and tags.
+ * CatalogCard, with its own cover photo when the creator uploaded one, D-74). No cover here: a picture says
+ * less about an agent than what it does. Top: category tile and name, and the rank on a ranked list. Then
+ * title, two lines of description, "Demo" (when there is a demo link) and tags.
  * Bottom: creator and price. The title link stretches over the whole card, so the card is one tab stop and
  * one click target.
  */

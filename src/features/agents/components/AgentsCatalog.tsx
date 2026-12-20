@@ -16,14 +16,19 @@ import { AgentsCatalogQuery, ProductFacetsQuery } from '../graphql/agents';
 import { useAgentFilters } from '../hooks/useAgentFilters';
 import { AGENTS_PAGE_SIZE, agentFacetsVariables, agentsListVariables } from '../lib/listQuery';
 import { ActiveFilters } from './ActiveFilters';
-import { CatalogRow } from './catalog/CatalogCards';
+import { agentGridSx } from './AgentCard';
+import { CatalogCard } from './catalog/CatalogCards';
 import { FilterToolbar, type FacetCounts } from './catalog/FilterToolbar';
 import { SearchHero } from './catalog/SearchHero';
 
-/** One rounded block the size of a result row, so the layout does not jump when the results arrive. */
-const SkeletonRow = () => <Skeleton variant="rounded" height={190} aria-hidden="true" sx={{ borderRadius: '18px' }} />;
+/** One rounded block the size of a result card, so the layout does not jump when the results arrive. */
+const SkeletonRow = () => <Skeleton variant="rounded" height={360} aria-hidden="true" sx={{ borderRadius: '18px' }} />;
 
-const listSx = { m: 0, p: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 3.5 } as const;
+/**
+ * The catalog's own column count: 3 at the widest, not agentGridSx's 4 (home/rankings keep 4 — their AgentCard has
+ * no cover photo and is shorter, so it reads fine denser; CatalogCard's photo header needs the extra width).
+ */
+const catalogGridSx = { ...agentGridSx, gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' };
 
 /** Under the list, a row of its own: briefs are the way to get an agent that doesn't exist yet. */
 const BriefTile = ({ text }: { text: string }) => {
@@ -58,8 +63,9 @@ const BriefTile = ({ text }: { text: string }) => {
 
 /**
  * /agents (agentshub-agents design): dark search band, sticky filter toolbar with live counts (D-43),
- * the result summary with removable chips, then 15 agents per page, one per row (each is read in full),
- * the brief tile and the page links. Filters live in the URL.
+ * the result summary with removable chips, then 15 agents per page in a responsive card grid (D-74;
+ * each CatalogCard shows its own cover photo when the creator uploaded one), the brief tile and the
+ * page links. Filters live in the URL.
  */
 export const AgentsCatalog = () => {
 	const { t } = useTranslation('agents');
@@ -99,7 +105,7 @@ export const AgentsCatalog = () => {
 	const renderResults = () => {
 		if (showSkeleton) {
 			return (
-				<Box role="status" aria-busy="true" aria-label={t('agents:list.loading')} sx={listSx}>
+				<Box role="status" aria-busy="true" aria-label={t('agents:list.loading')} sx={catalogGridSx}>
 					{Array.from({ length: 4 }, (_, index) => (
 						<SkeletonRow key={index} />
 					))}
@@ -159,10 +165,10 @@ export const AgentsCatalog = () => {
 
 		return (
 			<>
-				<Box key={resultKey} component="ul" aria-label={t('agents:list.resultsLabel')} sx={listSx}>
+				<Box key={resultKey} component="ul" aria-label={t('agents:list.resultsLabel')} sx={catalogGridSx}>
 					{agents.map((agent, index) => (
 						<li key={agent._id}>
-							<CatalogRow agent={agent} index={index} likesReady={likesReady} />
+							<CatalogCard agent={agent} index={index} likesReady={likesReady} />
 						</li>
 					))}
 				</Box>

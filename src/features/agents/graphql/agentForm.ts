@@ -17,6 +17,7 @@ export const OwnerAgentQuery = graphql(`
 			productCurrency
 			productDemoUrl
 			productTags
+			productImages
 			productDesc
 			productLikes
 			productViews
@@ -48,8 +49,16 @@ export const UpdateAgentMutation = graphql(`
 			productCurrency
 			productDemoUrl
 			productTags
+			productImages
 			productDesc
 			updatedAt
 		}
+	}
+`);
+
+/** The create/edit form's image step (D-74): at most productImagesMaxCount (5) images, "product" target. */
+export const UploadAgentImagesMutation = graphql(`
+	mutation UploadAgentImages($files: [Upload!]!) {
+		imagesUploader(files: $files, target: "product")
 	}
 `);

@@ -58,7 +58,7 @@ describe('AgentsCatalog', () => {
 		mockRouter.setCurrentUrl('/agents');
 	});
 
-	it('shows skeletons while loading, then the whole page, one agent per row, with the total', async () => {
+	it('shows skeletons while loading, then the whole page, one agent per card, with the total', async () => {
 		renderCatalog([listMock(at('/agents'), agentsOf(14), 14, { delay: 30 })]);
 
 		expect(screen.getByRole('status', { name: 'Loading agents…' })).toHaveAttribute('aria-busy', 'true');
@@ -75,7 +75,7 @@ describe('AgentsCatalog', () => {
 		expect(screen.queryByRole('navigation', { name: 'Pagination' })).not.toBeInTheDocument();
 	});
 
-	it('shows a row with the full detail: category, demo, every tag, creator, update, comments, price model', async () => {
+	it('shows a card with the full detail: category, demo, every tag, creator, update, comments, price model', async () => {
 		renderCatalog([
 			listMock(at('/agents'), [
 				makeCatalogAgent({ productTags: ['support', 'tickets', 'zendesk', 'slack'], productComments: 2 }),

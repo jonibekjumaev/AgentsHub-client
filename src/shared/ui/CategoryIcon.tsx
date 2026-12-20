@@ -41,8 +41,8 @@ export const categoryTint = (category: AgentCategory) => home.categories[categor
 type CategoryBadgeProps = { category: AgentCategory; size?: number; iconSize?: number; radius?: string };
 
 /**
- * The category icon on its tint in a square: an agent's picture everywhere it is shown (cards, rows, thumbnails),
- * since agents have no images (D-61). Decorative: the agent's title is always next to it.
+ * The category icon on its tint in a square: an agent's stand-in picture wherever it has no cover photo of its
+ * own (D-74). Decorative: the agent's title is always next to it.
  */
 export const CategoryBadge = ({ category, size = 40, iconSize = 21, radius = '11px' }: CategoryBadgeProps) => {
 	const [tint, ink] = categoryTint(category);

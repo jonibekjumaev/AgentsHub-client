@@ -25,6 +25,7 @@ const stored = {
 	productCurrency: 'USD' as const,
 	productDemoUrl: 'https://demo.example.com',
 	productTags: ['telegram'],
+	productImages: [] as string[],
 	productDesc: 'Answers customer questions in Telegram.',
 	productLikes: 3,
 	productViews: 10,
